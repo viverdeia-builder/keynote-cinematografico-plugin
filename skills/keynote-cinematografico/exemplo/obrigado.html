@@ -1,0 +1,31 @@
+<!doctype html><html lang="pt-BR" data-era="pleno"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obrigado · Palestra exemplo</title><link rel="stylesheet" href="assets/kit.css"><style>
+  /* ele, grande, à direita, de cima a baixo, fundindo no azul */
+  .ft{left:980px;top:0;width:860px;height:1080px;
+    -webkit-mask-image:radial-gradient(ellipse 50% 56% at 50% 54%,#000 46%,rgba(0,0,0,.5) 74%,transparent 100%);mask-image:radial-gradient(ellipse 50% 56% at 50% 54%,#000 46%,rgba(0,0,0,.5) 74%,transparent 100%)}
+  .ft img{object-position:50% 30%;filter:saturate(.82) contrast(1.03)}
+  .ft::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,22,42,.36),rgba(8,22,42,.04) 46%,rgba(8,22,42,.16));pointer-events:none}
+  .kk{left:140px;top:318px}
+  .ob{left:126px;top:356px;font-style:italic;font-weight:330;font-size:230px;line-height:1.02;letter-spacing:-.04em;white-space:nowrap;padding-right:.06em;
+    background:linear-gradient(92deg,#fff 30%,var(--frost) 78%,var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nm{left:140px;top:650px;display:flex;align-items:baseline;gap:26px;white-space:nowrap}
+  .nm b{font-size:46px;font-weight:620;letter-spacing:-.03em}
+  .nm span{font-family:var(--mono);font-size:30px;font-weight:500;letter-spacing:.06em;color:var(--ice)}
+</style></head>
+<body>
+<div class="palco">
+  <div class="luz" data-in="0" style="left:1040px;top:-200px;width:900px;height:900px;--o:.46;--d:.1s"></div>
+  <div class="luz deriva" data-in="0" style="left:-200px;top:520px;width:1000px;height:700px;--o:.26;--d:.4s;--t:24s"></div>
+
+  <div class="foto ft rv assenta" data-in="0" style="--d:.2s"><img src="assets/fotos/foto-retrato.jpg" alt=""></div>
+
+  <div class="marca rv so-fade" data-in="0" style="--d:.2s"><img src="assets/logos/viver-de-ia.svg" alt="Viver de IA"></div>
+  <div class="kick kk rv" data-in="0" style="--d:.5s">comece pelo número que dói</div>
+  <div class="ob rv" data-in="0" style="--d:.7s">Obrigado.</div>
+  <div class="nm rv" data-in="0" style="--d:1.3s"><b>Nome Sobrenome</b><span>@seuperfil</span></div>
+</div>
+<script src="assets/kit.js"></script>
+<script>
+V.cena({ beats: 1 });
+</script>
+</body></html>

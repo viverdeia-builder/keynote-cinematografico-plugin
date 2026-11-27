@@ -1,0 +1,13 @@
+{
+  "name": "viver-de-ia-keynote",
+  "owner": {
+    "name": "Viver de IA"
+  },
+  "plugins": [
+    {
+      "name": "keynote-cinematografico",
+      "source": "./",
+      "description": "Apresentações de palco em web cinematográfico 3D no formato cinematográfico da casa: skill com método completo, templates de cena e orquestrador, e comando /keynote"
+    }
+  ]
+}

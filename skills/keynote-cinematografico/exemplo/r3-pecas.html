@@ -1,0 +1,111 @@
+<!doctype html><html lang="pt-BR" data-era="dia"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 · Peça pronta antes de projeto · Palestra exemplo</title><link rel="stylesheet" href="assets/kit.css"><style>
+  .n3{left:0;width:1920px;top:130px;text-align:center;font-family:var(--mono);font-size:30px;line-height:1;font-weight:500;letter-spacing:.2em;padding-left:.2em;color:var(--ice)}
+  .tt{left:0;width:1920px;top:168px;text-align:center;font-size:78px;line-height:1.04;font-weight:700;letter-spacing:-.04em}
+  .tt .it{font-size:1em}
+  .sb{left:0;width:1920px;top:264px;text-align:center}
+  .fe{left:0;width:1920px;top:258px;text-align:center;font-size:54px;line-height:1.1;font-weight:650;letter-spacing:-.034em}
+  .fe .it{font-size:1em}
+  /* no centro, a Ana: uma esfera de pontos. Embaixo, o nome dela */
+  .md{left:0;width:1920px;top:770px;display:flex;justify-content:center}
+  .md .chip{height:62px;font-size:30px;padding:0 30px}
+  .md .chip .mk{display:flex;width:26px;height:26px;color:var(--frost)}
+  .md .chip .mk svg{width:100%;height:100%}
+
+  /* as seis peças */
+  .pc{width:548px;height:158px;--r:40px;display:flex;align-items:center;gap:24px;padding:0 24px 0 26px;transition:opacity .7s var(--fluido)}
+  .pc .gota{width:90px;height:90px;flex:none;position:relative}
+  .pc .app{width:90px;height:90px;flex:none}
+  .pc .n{font-family:var(--mono);font-size:19px;font-weight:500;letter-spacing:.2em;color:var(--ice);margin-bottom:6px}
+  .pc .nm{font-size:43px;line-height:1.05;font-weight:620;letter-spacing:-.03em;color:var(--tinta);white-space:nowrap}
+  .pc .fn{margin-top:6px;font-size:29px;line-height:1.14;font-weight:450;letter-spacing:-.014em;color:var(--tinta2);text-wrap:balance}
+  /* a peça da vez fala alto; as que já chegaram assentam; no fim, todas acesas */
+  .pc.rv.on:not(.at){opacity:.5}
+  .pc .gota::after,.pc .app::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+  .pc .app{position:relative}
+  .pc.at .gota::after,.pc.at .app::after{animation:anel 1.6s var(--fluido) both calc(var(--d,0s) + .3s)}
+  @keyframes anel{0%{box-shadow:0 0 0 0 rgba(159,190,223,.5)}100%{box-shadow:0 0 0 28px rgba(159,190,223,0)}}
+  body.direto .palco *{--d:0s !important}
+</style></head>
+<body>
+<div class="palco">
+  <div class="luz deriva" data-in="0" style="left:600px;top:320px;width:720px;height:620px;--o:.34;--t:19s"></div>
+
+  <div class="n3 rv so-fade" data-in="0" style="--d:.1s">03</div>
+  <div class="tt rv" data-in="0" style="--d:.15s">Peça pronta <span class="it cor">antes de projeto.</span></div>
+  <div class="sb lead rv" data-in="0" data-out="4" style="--d:.7s">Um funcionário de IA se monta com seis peças.</div>
+  <div class="fe pal" data-in="4" style="--d:.5s">Todas já existem prontas. <span class="it cor">Comece por elas.</span></div>
+  <div class="md rv pousa" data-in="0" style="--d:1.1s"><span class="chip"><span class="mk" data-ico="ia"></span>a Ana</span></div>
+
+  <!-- esquerda -->
+  <div class="pc vd claro rv de-lado" data-in="1" data-at="1 4" style="left:126px;top:338px;--d:.3s">
+    <div class="app"><img src="assets/logos/whatsapp.png" alt="WhatsApp"></div>
+    <div><div class="n">01</div><div class="nm">O canal</div><div class="fn">onde o cliente já está</div></div>
+  </div>
+  <div class="pc vd claro rv de-lado" data-in="2" data-at="2 4" style="left:70px;top:512px;--d:.3s">
+    <div class="gota" data-ico="livro"></div>
+    <div><div class="n">03</div><div class="nm">O conhecimento</div><div class="fn">catálogo, preço e regra</div></div>
+  </div>
+  <div class="pc vd claro rv de-lado" data-in="3" data-at="3 4" style="left:126px;top:686px;--d:.3s">
+    <div class="gota" data-ico="tomada"></div>
+    <div><div class="n">05</div><div class="nm">As conexões</div><div class="fn">agenda e sistema de vendas</div></div>
+  </div>
+  <!-- direita -->
+  <div class="pc vd claro rv da-direita" data-in="1" data-at="1 4" style="left:1246px;top:338px;--d:.7s">
+    <div class="gota" data-ico="doc"></div>
+    <div><div class="n">02</div><div class="nm">O cérebro</div><div class="fn">quem ela é e como fala, por escrito</div></div>
+  </div>
+  <div class="pc vd claro rv da-direita" data-in="2" data-at="2 4" style="left:1302px;top:512px;--d:.7s">
+    <div class="gota" data-ico="camada"></div>
+    <div><div class="n">04</div><div class="nm">A memória</div><div class="fn">lembra de cada conversa</div></div>
+  </div>
+  <div class="pc vd claro rv da-direita" data-in="3" data-at="3 4" style="left:1246px;top:686px;--d:.7s">
+    <div class="gota" data-ico="escudo"></div>
+    <div><div class="n">06</div><div class="nm">Os freios</div><div class="fn">o que ela nunca faz, e quando chama gente</div></div>
+  </div>
+</div>
+<script src="assets/kit.js"></script>
+<script>
+V.regras(3);
+/* a Ana: uma esfera de pontos, parte na cor da luz, parte em tinta */
+var N = 5200, rnd = V.prng(2026);
+var ESFERA = V.formas.semente(45).esfera({ n: N, raio: .9 });
+ESFERA.forEach(function(q){ if (rnd() < .34) q[3] = 0; });
+var corpo = V.corpo({ n: N, seed: 4545 });
+var C0 = [960, 596], RAIO = 138;
+
+/* cada peça liga na Ana por um rio de pontos que corre do centro pra peça */
+var PECAS = [].slice.call(document.querySelectorAll('.pc')).map(function(el){
+  var x = parseFloat(el.style.left), y = parseFloat(el.style.top), esq = x < 960;
+  return { el: el, quando: +el.dataset.in, alvo: [esq ? x + 548 + 14 : x - 14, y + 79], f: 0 };
+});
+var beat = 0;
+function rio(ctx, Fd, m, t, P1, fo, fase){
+  if (fo < .02) return;
+  var dx = P1[0] - C0[0], dy = P1[1] - C0[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+  var x0 = C0[0] + ux * RAIO, y0 = C0[1] + uy * RAIO, S = L - RAIO;
+  var mx = (x0 + P1[0]) / 2 - uy * S * .12, my = (y0 + P1[1]) / 2 + ux * S * .12;
+  var n = Math.max(5, Math.round(S / 22)), vel = 70 / S;
+  for (var i = 0; i < n; i++){
+    var u = ((i / n) + t * vel + fase) % 1, al = Math.sin(Math.PI * u) * .95 * fo; if (al < .02) continue;
+    var a = (1 - u) * (1 - u), b = 2 * u * (1 - u), c = u * u;
+    var s = Fd.p2s(a * x0 + b * mx + c * P1[0], a * y0 + b * my + c * P1[1]), r = (3 + 3.2 * u) * m.k;
+    ctx.fillStyle = 'rgba(203,220,238,' + (al * .22).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(s[0], s[1], r * 2.4, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = 'rgba(203,220,238,' + al.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(s[0], s[1], r, 0, 6.2832); ctx.fill();
+  }
+}
+V.fundo({ corpo: corpo, desenha: function(ctx, t, dt, Fd, m){
+  var e = Math.min(1, dt * 2.4);
+  PECAS.forEach(function(p, i){
+    var alvo = p.quando > beat ? 0 : (p.quando === beat || beat === 4 ? 1 : .3);
+    p.f += (alvo - p.f) * e; rio(ctx, Fd, m, t, p.alvo, p.f, i * .17);
+  });
+}});
+
+V.cena({ beats: 5, on: function(b, prev){
+  beat = b;
+  document.body.classList.toggle('direto', prev !== b - 1);
+  corpo.vista({ f: ESFERA, cx: C0[0], cy: C0[1], R: 148, tilt: .32, modo: 'gira', spin: .36, pulse: b === 4 ? 1 : .5, al: 1 });
+}});
+</script>
+</body></html>

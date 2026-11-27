@@ -1,0 +1,111 @@
+<!doctype html><html lang="pt-BR" data-era="aurora"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A pergunta · Palestra exemplo</title><link rel="stylesheet" href="assets/kit.css"><style>
+  /* clique 0: o bastidor do palestrante, grande à esquerda, dissolvendo pra direita */
+  .ft{left:-40px;top:0;width:1000px;height:1080px;
+    -webkit-mask-image:linear-gradient(90deg,#000 58%,transparent 97%),linear-gradient(180deg,#000 78%,transparent 100%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,#000 58%,transparent 97%),linear-gradient(180deg,#000 78%,transparent 100%);mask-composite:intersect}
+  .ft img{object-position:50% 30%;filter:saturate(.5) hue-rotate(-18deg) contrast(1.04)}
+  .ft::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,22,42,.30),rgba(8,22,42,.10) 60%,rgba(8,22,42,.34));pointer-events:none}
+  .dt{left:1020px;top:300px}
+  .t0{left:1020px;top:392px;width:800px}
+  /* clique 1: a conversa à esquerda, a frase do lado */
+  .cv{left:150px;top:112px;width:800px;padding:32px 36px 36px}
+  .cv .topo{display:flex;align-items:center;gap:16px;padding-bottom:22px}
+  .cv .av{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--navy);background:linear-gradient(135deg,var(--frost),var(--ice))}
+  .cv .av svg{width:26px;height:26px}
+  .cv .nm{font-size:26px;font-weight:600;letter-spacing:-.014em}
+  .cv .st{font-size:20px;font-weight:500;color:var(--tinta3)}
+  .cv .chat{gap:13px}
+  .cv .chat .eu{font-size:27px;padding:16px 28px;max-width:92%}
+  .cv .k{display:block;font-family:var(--mono);font-size:15px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;opacity:.78;margin-bottom:8px}
+  .t1{left:1040px;top:330px;width:780px}
+  /* clique 2: a pergunta, sozinha no meio */
+  .pk{left:0;width:1920px;top:232px;text-align:center}
+  .pg{left:0;width:1920px;top:296px;text-align:center}
+  .pg .q{font-style:italic;font-weight:330;font-size:118px;line-height:1.08;letter-spacing:-.03em;padding-right:.06em;background:linear-gradient(92deg,#fff,var(--frost) 55%,var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .pg .q .w{background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em;margin-right:-.06em}
+  /* clique 3: a resposta embaixo da ponte de luz */
+  .cid{left:0;width:1920px;top:548px;text-align:center}
+  .cid .c{display:inline-block;font-weight:200;font-size:230px;line-height:1;letter-spacing:-.06em;padding:.08em .05em .26em;margin-bottom:-.2em;color:transparent;background:linear-gradient(180deg,#fff 0%,var(--frost) 55%,rgba(159,190,223,.5) 100%);-webkit-background-clip:text;background-clip:text}
+  .fe{left:0;width:1920px;top:820px;text-align:center}
+  /* clique 4: o princípio */
+  .p1{left:0;width:1920px;top:380px;text-align:center;font-size:150px;line-height:.98;font-weight:700;letter-spacing:-.05em}
+  .p2{left:0;width:1920px;top:548px;text-align:center;font-size:150px;line-height:1.04}
+  .p2 .it{font-size:1em}
+</style></head>
+<body>
+<div class="palco">
+  <div class="luz deriva" data-in="0" style="left:1040px;top:520px;width:1000px;height:760px;--o:.24;--t:21s"></div>
+
+  <!-- 0 · quem estava ali -->
+  <div class="foto ft rv assenta" data-in="0" data-out="1" style="--d:.1s"><img src="assets/fotos/foto-bastidor.webp" alt=""></div>
+  <div class="dt rv" data-in="0" data-out="1" style="--d:.45s"><span class="data"><span class="d">março de 2022</span><span class="m">Campinas</span></span></div>
+  <div class="t0 h-l pal" data-in="0" data-out="1" style="--d:.7s">Eu dei tudo que eu era <span class="it cor">a uma inteligência.</span></div>
+
+  <!-- 1 · o contexto e o objetivo -->
+  <div class="vd cv rv de-lado" data-in="1" data-out="2" style="--d:.2s">
+    <div class="topo"><div class="av" data-ico="chat"></div><div><div class="nm">minha IA</div><div class="st">março de 2022</div></div></div>
+    <div class="chat">
+      <div class="eu" data-in="1" style="--d:.6s">Vou te dar todo o contexto de quem eu sou.</div>
+      <div class="eu" data-in="1" style="--d:1.2s"><span class="k">contexto</span>O que eu gosto, o que eu não gosto e o que me faz feliz.</div>
+      <div class="eu" data-in="1" style="--d:2s"><span class="k">objetivo</span>Quero prosperar.</div>
+      <div class="eu" data-in="1" style="--d:2.4s">Ensinar o que eu sei.</div>
+      <div class="eu" data-in="1" style="--d:2.8s">Empreender com IA.</div>
+      <div class="eu" data-in="1" style="--d:3.2s">Tempo pra família.</div>
+    </div>
+  </div>
+  <div class="t1 h-l pal" data-in="1" data-out="2" style="--d:.4s">Entreguei <span class="it cor">todo o meu contexto.</span></div>
+
+  <!-- 2 · a pergunta -->
+  <div class="pk kick rv so-fade" data-in="2" data-out="3" style="--d:.2s">e então, a pergunta</div>
+  <div class="pg pal" data-in="2" data-out="3" style="--d:.45s"><div class="q">Que negócio eu deveria<br>começar?</div></div>
+
+  <!-- 3 · a resposta -->
+  <div class="cid rv sobe" data-in="3" data-out="4" style="--d:.9s"><div class="c">Uma escola.</div></div>
+  <div class="fe h-s pal" data-in="3" data-out="4" style="--d:1.9s">Mudou o meu trabalho. <span class="it cor">E a minha vida.</span></div>
+
+  <!-- 4 · o princípio -->
+  <div class="p1 pal" data-in="4" style="--d:.3s">Contexto + objetivo.</div>
+  <div class="p2 pal" data-in="4" style="--d:.9s"><span class="it cor">O resto é execução.</span></div>
+</div>
+<script src="assets/kit.js"></script>
+<script>
+/* Um corpo de luz só: nada atrás da foto e da conversa · a inteligência pensando · uma ponte pênsil · a ponte ao fundo. */
+var N = 7000, HZ = 300;
+var NUVEM = V.formas.semente(23).nuvem({ n: N, rx: 2.6, ry: 1.2, rz: 1.4, cor: .3 });
+var NUCLEO = V.formas.semente(24).esfera({ n: N, raio: .86 });
+var PONTE = V.formas.semente(25).silhueta(960, 360, function(o){
+  [[30,14,30],[52,12,48],[70,18,24],[96,14,60],[118,20,36],[144,12,46],[168,16,26],[778,16,34],[800,12,54],[820,18,28],[846,20,46],[872,12,38],[892,16,56]].forEach(function(b){ o.fillRect(b[0], HZ - b[2], b[1], b[2]); });
+  o.lineWidth = 3; o.beginPath(); o.moveTo(0, HZ); o.lineTo(960, HZ); o.stroke();
+  function torre(tx){
+    o.lineWidth = 11; o.beginPath(); o.moveTo(tx - 30, HZ); o.lineTo(tx - 9, 40); o.lineTo(tx + 9, 40); o.lineTo(tx + 30, HZ); o.stroke();
+    o.lineWidth = 5; o.beginPath(); o.moveTo(tx - 24, 150); o.lineTo(tx + 24, 150); o.moveTo(tx - 16, 86); o.lineTo(tx + 16, 86); o.stroke();
+  }
+  torre(348); torre(612);
+  var SEG = [[[112,HZ-14],[252,150],[348,42]], [[348,42],[408,190],[480,200]], [[480,200],[552,190],[612,42]], [[612,42],[708,150],[848,HZ-14]]];
+  o.lineWidth = 6; o.beginPath(); o.moveTo(SEG[0][0][0], SEG[0][0][1]);
+  SEG.forEach(function(s){ o.quadraticCurveTo(s[1][0], s[1][1], s[2][0], s[2][1]); }); o.stroke();
+  function deck(x){ var t = (x - 96) / 768; return (1 - t) * (1 - t) * 238 + 2 * t * (1 - t) * 220 + t * t * 238; }
+  o.lineWidth = 7; o.beginPath(); o.moveTo(96, 238); o.quadraticCurveTo(480, 220, 864, 238); o.stroke();
+  o.lineWidth = 2.4;
+  SEG.forEach(function(s){
+    for (var t = .1; t < .96; t += .125){
+      var x = (1 - t) * (1 - t) * s[0][0] + 2 * t * (1 - t) * s[1][0] + t * t * s[2][0];
+      var y = (1 - t) * (1 - t) * s[0][1] + 2 * t * (1 - t) * s[1][1] + t * t * s[2][1];
+      var yd = deck(x); if (y < yd - 8 && x > 120 && x < 840){ o.beginPath(); o.moveTo(x, y); o.lineTo(x, yd); o.stroke(); }
+    }
+  });
+}, { n: N, prof: .1 });
+
+var corpo = V.corpo({ n: N, seed: 2022 });
+V.fundo({ corpo: corpo });
+var VISTAS = [
+  { f: NUVEM, cx: 960, cy: 540, R: 900, al: 0, modo: 'gira', spin: .02 },
+  { f: NUVEM, cx: 1400, cy: 760, R: 760, al: .16, modo: 'gira', spin: .03, zonas: [[1000, 300, 860, 300], [130, 100, 840, 900]] },
+  { f: NUCLEO, cx: 960, cy: 790, R: 180, tilt: .32, modo: 'gira', spin: .42, pulse: .8, al: 1, zonas: [[200, 270, 1520, 290]] },
+  { f: PONTE, cx: 960, cy: 320, R: 470, tilt: .04, modo: 'balanca', amp: .06, al: 1, zonas: [[300, 548, 1320, 250], [200, 810, 1520, 100]] },
+  { f: PONTE, cx: 960, cy: 190, R: 300, tilt: .04, modo: 'balanca', amp: .05, al: .42, zonas: [[160, 370, 1600, 360]] }
+];
+V.cena({ beats: 5, on: function(n){ corpo.vista(VISTAS[n]); } });
+</script>
+</body></html>

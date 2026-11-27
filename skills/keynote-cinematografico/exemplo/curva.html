@@ -1,0 +1,123 @@
+<!doctype html><html lang="pt-BR" data-era="manha"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A curva · Palestra exemplo</title><link rel="stylesheet" href="assets/kit.css"><style>
+  /* o gráfico: quatro barras de vidro que sobem uma por vez; em cada clique ele muda de lugar e de tamanho */
+  .kk{left:0;width:1920px;top:104px;text-align:center}
+  .gr{left:370px;top:210px;width:1180px;height:640px;transform-origin:0 100%;transition:transform 1.3s var(--entra),opacity .8s var(--fluido),filter .8s var(--fluido)}
+  .gr .col{position:absolute;bottom:0;width:220px;display:flex;flex-direction:column;align-items:center}
+  .gr .v{font-size:86px;line-height:1;font-weight:260;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--tinta);white-space:nowrap;margin-bottom:18px;
+    opacity:0;transform:translateY(14px);transition:opacity .3s var(--fluido),transform .4s var(--fluido)}
+  .gr .col.on .v{opacity:1;transform:none;transition:opacity .7s var(--fluido) calc(var(--d,0s) + .5s),transform .9s var(--entra) calc(var(--d,0s) + .5s)}
+  .gr .bar{width:220px;height:var(--h);border-radius:16px 16px 0 0;transform:scaleY(0);transform-origin:50% 100%;transition:transform .4s var(--fluido);
+    background:rgb(var(--dado2))}
+  .gr .col.on .bar{transform:none;transition:transform 1.3s var(--entra) var(--d,0s)}
+  /* o mês em destaque: o mesmo azul, um degrau mais claro, com um sopro de luz atrás */
+  .gr .col.topo .bar{background:#7FB0EE;box-shadow:0 0 110px -18px rgba(92,155,234,.62)}
+  .gr .col.topo .v{font-weight:300;color:#fff}
+  .gr .m{opacity:0;transition:opacity .3s var(--fluido);margin-top:20px;font-family:var(--mono);font-size:25px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(159,190,223,.8);white-space:nowrap}
+  .gr .col.on .m{opacity:1;transition:opacity .7s var(--fluido) calc(var(--d,0s) + .3s)}
+  /* as duas de depois (agosto e outubro): só contorno, pra não confundir com a subida */
+  .gr .col.dp .bar{background:rgba(var(--dado),.42)}
+  /* a linha de base: toda barra nasce do zero */
+  .gr .eixo{position:absolute;left:-36px;bottom:47px;width:1252px;height:2px;border-radius:1px;background:rgba(159,190,223,.26);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s var(--entra) .2s,width 1.2s var(--entra)}
+  body[data-b] .gr .eixo{transform:none}
+  body[data-b="2"] .gr .eixo,body[data-b="3"] .gr .eixo{width:1952px}
+  .gr .col.dp .v{color:var(--frost)}
+  .gr .pts{position:absolute;bottom:150px;left:1218px;width:84px;display:flex;justify-content:space-between;opacity:0;transition:opacity .4s var(--fluido)}
+  .gr .pts i{width:12px;height:12px;border-radius:50%;background:rgba(159,190,223,.4)}
+  body[data-b="1"] .gr{transform:translate3d(-250px,0,0) scale(.74)}
+  body[data-b="2"] .gr{transform:translate3d(-190px,0,0) scale(.82)}
+  body[data-b="2"] .gr .pts{opacity:1;transition:opacity .8s var(--fluido) .4s}
+  body[data-b="3"] .gr{transform:translate3d(-190px,0,0) scale(.82);opacity:0;filter:blur(8px)}
+
+  /* clique 1: bem menos marcadas, mais reuniões acontecendo */
+  .h1{left:0;width:1920px;top:92px;text-align:center;font-size:84px;line-height:1.06;font-weight:700;letter-spacing:-.042em}
+  .h1 .it{font-size:1em}
+  .cmp{left:1040px;top:384px;width:800px;display:flex;flex-direction:column;gap:38px}
+  .cmp .ln{opacity:0;transition:opacity .3s var(--fluido)}
+  .cmp .ln.on{opacity:1;transition:opacity .6s var(--fluido) var(--d,0s)}
+  .cmp .ln .mes{font-family:var(--mono);font-size:23px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(159,190,223,.8);margin-bottom:14px}
+  .cmp .tr{position:relative;height:66px;border-radius:20px;width:var(--w);background:rgba(159,190,223,.09);box-shadow:inset 0 0 0 1px rgba(159,190,223,.2);
+    transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--fluido)}
+  .cmp .ln.on .tr{transform:none;transition:transform 1.2s var(--entra) var(--d,0s)}
+  .cmp .tr i{position:absolute;left:0;top:0;bottom:0;width:var(--a);border-radius:20px;background:#7FB0EE;box-shadow:0 0 44px -8px rgba(92,155,234,.6)}
+  .cmp .lg{display:flex;gap:34px;margin-top:14px;white-space:nowrap}
+  .cmp .lg span{font-size:36px;font-weight:500;letter-spacing:-.02em;color:var(--tinta3)}
+  .cmp .lg b{font-size:36px;font-weight:620;letter-spacing:-.02em;color:#fff}
+  .cmp .lg span,.cmp .lg b{opacity:0;transition:opacity .3s var(--fluido)}
+  .cmp .ln.on .lg span,.cmp .ln.on .lg b{opacity:1;transition:opacity .8s var(--fluido) calc(var(--d,0s) + .7s)}
+
+  /* clique 2: e oscila */
+  .os{left:140px;top:108px;font-size:112px;line-height:1;font-weight:700;letter-spacing:-.046em}
+  .oq{left:1010px;top:124px;width:780px;text-align:right}
+
+  /* clique 3: a mídia */
+  .mk{left:0;width:1920px;top:212px;text-align:center}
+  .md{left:0;width:1920px;top:292px;display:flex;justify-content:center;align-items:center;gap:60px}
+  .md .de{position:relative;font-size:118px;font-weight:300;letter-spacing:-.05em;color:var(--tinta3);white-space:nowrap}
+  .md .de::after{content:'';position:absolute;left:-10px;right:-10px;top:54%;height:5px;border-radius:3px;background:rgba(159,190,223,.6);transform:scaleX(0);transform-origin:0 50%}
+  .md.on .de::after{transform:none;transition:transform .9s var(--entra) 1s}
+  .md .st{width:86px;height:86px;color:var(--ice)}
+  .md .st svg{width:100%;height:100%}
+  .md .pa{display:flex;align-items:baseline;gap:20px;white-space:nowrap}
+  .md .pa .rs{font-size:96px;font-weight:300;letter-spacing:-.04em;color:var(--tinta2)}
+  .md .pa .numero{font-size:300px}
+  .md .pa .un{font-size:130px;line-height:1}
+  .mf{left:0;width:1920px;top:668px;text-align:center}
+</style></head>
+<body>
+<div class="palco">
+  <div class="luz deriva" data-in="0" style="left:520px;top:300px;width:1000px;height:720px;--o:.3;--t:22s"></div>
+
+  <div class="kick kk rv so-fade" data-in="0" data-out="1" style="--d:.2s">de cada 100 reuniões marcadas, quantas aconteceram</div>
+
+  <!-- o gráfico -->
+  <div class="gr">
+    <div class="col" data-in="0" style="left:0;--h:264px;--d:.4s"><div class="v" id="v0">24,0%</div><div class="bar"></div><div class="m">março</div></div>
+    <div class="col" data-in="0" style="left:320px;--h:325px;--d:1.1s"><div class="v" id="v1">29,5%</div><div class="bar"></div><div class="m">abril</div></div>
+    <div class="col" data-in="0" style="left:640px;--h:387px;--d:1.8s"><div class="v" id="v2">35,2%</div><div class="bar"></div><div class="m">maio</div></div>
+    <div class="col topo" data-in="0" style="left:960px;--h:460px;--d:2.5s"><div class="v" id="v3">41,8%</div><div class="bar"></div><div class="m">junho</div></div>
+    <div class="eixo"></div>
+    <div class="pts"><i></i><i></i><i></i></div>
+    <div class="col dp" data-in="2" data-out="4" style="left:1340px;--h:506px;--d:.5s"><div class="v">46%</div><div class="bar"></div><div class="m">agosto</div></div>
+    <div class="col dp" data-in="2" data-out="4" style="left:1660px;--h:473px;--d:.9s"><div class="v">43%</div><div class="bar"></div><div class="m">outubro</div></div>
+  </div>
+
+  <!-- 1 · bem menos marcadas, mais reuniões acontecendo -->
+  <div class="h1 pal" data-in="1" data-out="2" style="--d:.3s">Bem menos reuniões marcadas.<br><span class="it cor">Mais reuniões acontecendo.</span></div>
+  <div class="cmp">
+    <div class="ln" data-in="1" data-out="2" style="--w:700px;--a:168px;--d:1.1s">
+      <div class="mes">março</div><div class="tr"><i></i></div>
+      <div class="lg"><b>1.536 aconteceram</b><span>de 6.400 marcadas</span></div>
+    </div>
+    <div class="ln" data-in="1" data-out="2" style="--w:438px;--a:183px;--d:1.7s">
+      <div class="mes">junho</div><div class="tr"><i></i></div>
+      <div class="lg"><b>1.672 aconteceram</b><span>de 4.000 marcadas</span></div>
+    </div>
+  </div>
+
+  <!-- 2 · e oscila -->
+  <div class="os rv" data-in="2" data-out="3" style="--d:.2s">E <span class="it cor">oscila.</span></div>
+  <div class="oq h-xs pal" data-in="2" data-out="3" style="--d:1.5s">A queda veio do lead que chega, <span class="it cor">não da régua.</span></div>
+
+  <!-- 3 · a mídia -->
+  <div class="kick mk rv so-fade" data-in="3" style="--d:.2s">mídia paga · por mês</div>
+  <div class="md rv so-fade" data-in="3" style="--d:.4s">
+    <div class="de">R$ 800 mil</div>
+    <div class="st" data-ico="seta"></div>
+    <div class="pa"><span class="rs">R$</span><span class="numero">300</span><span class="un it cor">mil</span></div>
+  </div>
+  <div class="mf h-s pal" data-in="3" style="--d:1.9s">E as vendas <span class="it cor">subiram.</span></div>
+</div>
+<script src="assets/kit.js"></script>
+<script>
+var VAL = [24.0, 29.5, 35.2, 41.8], EL = [0, 1, 2, 3].map(function(i){ return document.getElementById('v' + i); });
+function fim(){ EL.forEach(function(e, i){ V.para(e); e.textContent = V.fmt(VAL[i], 1) + '%'; }); }
+V.cena({ beats: 4, on: function(n, prev){
+  /* os valores contam junto com a barra só na chegada pela frente; em qualquer outro caminho já estão no valor final */
+  if (n === 0 && prev < 0){
+    EL.forEach(function(e, i){ V.para(e); e.textContent = '0,0%';
+      V.depois(900 + i * 700, function(){ V.conta(e, VAL[i], { dur: 1100, casas: 1, suf: '%' }); }); });
+  } else fim();
+}});
+</script>
+</body></html>

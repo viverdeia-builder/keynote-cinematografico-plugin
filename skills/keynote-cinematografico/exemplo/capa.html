@@ -1,0 +1,38 @@
+<!doctype html><html lang="pt-BR" data-era="noite"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capa · Palestra exemplo</title><link rel="stylesheet" href="assets/kit.css"><style>
+  /* o palestrante no palco: a foto (fundo de palco escuro), grande à direita, fundindo no navy pela esquerda e por baixo.
+     O fundo desta tela é o mais escuro da casa, então o preto do palco some nele. */
+  .eu{left:900px;top:0;width:1020px;height:1080px;overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 15%),linear-gradient(180deg,#000 64%,transparent 98%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0%,#000 15%),linear-gradient(180deg,#000 64%,transparent 98%);mask-composite:intersect}
+  .eu img{width:100%;height:100%;object-fit:cover;object-position:48% 22%;animation:ken 24s ease-in-out infinite alternate}
+  @keyframes ken{from{transform:scale(1.02)}to{transform:scale(1.07)}}
+  .spot{left:1180px;top:120px;width:760px;height:760px}
+  .kk{left:138px;top:204px}
+  /* o título em três linhas: deixa a metade direita inteira pra foto */
+  .t1{left:128px;top:248px;font-size:138px;line-height:1;font-weight:680;letter-spacing:-.052em;white-space:nowrap}
+  .t2{left:124px;top:524px;font-size:138px;line-height:1.04;white-space:nowrap}
+  .t2 .it{font-size:1em;letter-spacing:-.034em}
+  .sb{left:138px;top:706px;width:780px;font-size:36px;line-height:1.32;font-weight:400;letter-spacing:-.018em;color:var(--tinta2)}
+  .as{left:138px;top:836px;display:flex;align-items:baseline;gap:22px;white-space:nowrap}
+  .as b{font-size:38px;font-weight:620;letter-spacing:-.028em}
+  .as span{font-size:28px;font-weight:400;letter-spacing:-.012em;color:var(--tinta3)}
+</style></head>
+<body>
+<div class="palco">
+  <div class="luz deriva" data-in="0" style="left:-240px;top:560px;width:1000px;height:700px;--o:.26;--d:.4s;--t:24s"></div>
+
+  <div class="eu rv so-fade" data-in="0" style="--d:.1s"><img src="assets/fotos/foto-palco.jpg" alt=""></div>
+
+  <div class="marca rv so-fade" data-in="0" style="--d:.2s"><img src="assets/logos/viver-de-ia.svg" alt="Viver de IA"></div>
+  <div class="kick kk rv" data-in="0" style="--d:.4s">Evento Exemplo · Sua cidade · data do evento</div>
+  <div class="t1 pal" data-in="0" style="--d:.6s">Comece<br>pelo número</div>
+  <div class="t2 pal" data-in="0" style="--d:1s"><span class="it cor">que dói.</span></div>
+  <div class="sb rv" data-in="0" style="--d:1.5s">Empresa Exemplo por dentro: o que roda com IA, o que quebrou e as cinco regras que sobraram.</div>
+  <div class="as rv" data-in="0" style="--d:1.8s"><b>Nome Sobrenome</b><span>Fundador · Empresa Exemplo</span></div>
+</div>
+<script src="assets/kit.js"></script>
+<script>
+V.cena({ beats: 1 });
+</script>
+</body></html>

@@ -1,0 +1,110 @@
+<!doctype html><html lang="pt-BR" data-era="manha"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O foco · Palestra exemplo</title><link rel="stylesheet" href="assets/kit.css"><style>
+  body.direto .palco *{--d:0s !important;--d2:0s !important}
+  /* a cartela: nasce enorme no centro; no clique 1 sobe, encolhe e vira o cabeçalho das duas metades */
+  .ct{left:0;top:0;width:1920px;height:1080px;display:flex;justify-content:center;align-items:flex-start;pointer-events:none}
+  .ct .mv{margin-top:372px;text-align:center;transform-origin:50% 0;transition:transform 1.3s var(--entra),opacity .6s var(--fluido)}
+  .ct .t{font-size:126px;line-height:1.03;font-weight:720;letter-spacing:-.046em;color:var(--tinta);white-space:nowrap}
+  body[data-b="1"] .ct .mv,body[data-b="2"] .ct .mv{transform:translate3d(0,-290px,0) scale(.47)}
+  body[data-b="2"] .ct .mv{opacity:0}
+
+  /* clique 1 · as duas metades: o desenho em cima (corpo de pontos), o nome embaixo */
+  .lb{top:628px;width:800px;text-align:center}
+  .lb .reg-n{font-size:30px}
+  .lb .nm{margin-top:10px;font-size:112px;line-height:1;font-weight:700;letter-spacing:-.042em;color:var(--tinta);white-space:nowrap}
+  .lb .sl{margin-top:20px;display:flex;justify-content:center}
+  .lb .selo{height:58px;padding:0 30px;font-size:28px;color:var(--frost)}
+
+  /* clique 2 · a frase e a troca de pergunta */
+  .fr{left:0;width:1920px;top:236px;text-align:center;font-size:138px;line-height:1.2;font-weight:720;letter-spacing:-.046em;color:var(--tinta);white-space:nowrap}
+  .q0{left:0;width:1920px;top:496px;text-align:center}
+  .q0 .tx{position:relative;display:inline-block;font-size:60px;line-height:1.1;font-weight:500;letter-spacing:-.028em;color:var(--tinta);transition:color .3s}
+  .q0 .tx::after{content:'';position:absolute;left:-18px;right:-18px;top:56%;height:4px;border-radius:2px;background:var(--frost);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s}
+  .q0.on .tx{color:rgba(159,190,223,.62);transition:color .9s var(--fluido) var(--d2,0s)}
+  .q0.on .tx::after{transform:scaleX(1);transition:transform .7s var(--entra) var(--d2,0s)}
+  .q1w{left:0;width:1920px;top:620px;display:flex;justify-content:center}
+  .q1{height:140px;padding:0 64px;display:flex;align-items:center;font-size:66px;font-weight:620;letter-spacing:-.034em;white-space:nowrap}
+</style></head>
+<body>
+<div class="palco">
+  <div class="luz deriva" data-in="0" data-out="1" style="left:440px;top:170px;width:1040px;height:760px;--o:.3;--t:22s"></div>
+  <div class="luz deriva" data-in="1" data-out="2" style="left:110px;top:150px;width:740px;height:620px;--o:.3;--t:21s"></div>
+  <div class="luz deriva" data-in="1" data-out="2" style="left:1070px;top:150px;width:740px;height:620px;--o:.24;--t:24s;--dx:-26px"></div>
+  <div class="luz deriva" data-in="2" style="left:500px;top:340px;width:920px;height:620px;--o:.26;--t:23s"></div>
+
+  <!-- 0 · a cartela (vira cabeçalho no clique 1) -->
+  <div class="ct"><div class="mv"><div class="t pal" data-in="0" style="--d:.2s">Aqui dentro, IA só serve pra<br><span class="it cor">uma de duas coisas.</span></div></div></div>
+
+  <!-- 1 · as duas metades -->
+  <div class="lb" style="left:80px">
+    <div class="reg-n rv so-fade" data-in="1" data-out="2" style="--d:.8s">01</div>
+    <div class="nm rv" data-in="1" data-out="2" style="--d:.9s">Vender <span class="it cor">mais.</span></div>
+  </div>
+  <div class="lb" style="left:1040px">
+    <div class="reg-n rv so-fade" data-in="1" data-out="2" style="--d:1.1s">02</div>
+    <div class="nm rv" data-in="1" data-out="2" style="--d:1.2s">Gastar <span class="it cor">menos.</span></div>
+    <div class="sl rv so-fade" data-in="1" data-out="2" style="--d:1.7s"><span class="selo">tempo ou dinheiro</span></div>
+  </div>
+
+  <!-- 2 · todo o resto -->
+  <div class="fr pal" data-in="2" style="--d:.25s">Todo o resto é <span class="it cor">distração.</span></div>
+  <div class="q0 rv" data-in="2" style="--d:.9s;--d2:1.7s"><span class="tx">Como eu uso IA?</span></div>
+  <div class="q1w"><div class="q1 vd tinto pilula rv sobe" data-in="2" style="--d:2s">Qual problema eu quero resolver?</div></div>
+</div>
+<script src="assets/kit.js"></script>
+<script>
+/* Dois corpos de pontos, um por metade: a seta (na luz) sobre as barras (no cinza do contexto).
+   Vender mais: barras subindo, seta pra cima. Gastar menos: barras descendo, seta pra baixo. */
+function forma(cima, seed){
+  var A = V.formas.semente(seed);
+  var seta = A.silhueta(520, 400, function(o){
+    o.strokeStyle = '#fff'; o.lineWidth = 17; o.beginPath();
+    if (cima){ o.moveTo(260, 384); o.lineTo(260, 24); o.moveTo(162, 122); o.lineTo(260, 24); o.lineTo(358, 122); }
+    else { o.moveTo(260, 16); o.lineTo(260, 376); o.moveTo(162, 278); o.lineTo(260, 376); o.lineTo(358, 278); }
+    o.stroke();
+  }, { n: 3000, prof: .08 });
+  var barras = A.silhueta(520, 400, function(o){
+    var H = cima ? [96, 160, 236, 300] : [300, 236, 160, 96], X = [44, 122, 398, 476];
+    o.fillStyle = '#777';
+    for (var i = 0; i < 4; i++){ o.beginPath(); o.roundRect(X[i] - 23, 390 - H[i], 46, H[i], 7); o.fill(); }
+  }, { n: 2600, prof: .04 });
+  return seta.concat(barras);
+}
+var SOBE = forma(true, 401), DESCE = forma(false, 402);
+var NUV_E = V.formas.semente(11).nuvem({ n: 4200, rx: 1.5, ry: .9, rz: 1.1, cor: .5 });
+var NUV_D = V.formas.semente(12).nuvem({ n: 4200, rx: 1.5, ry: .9, rz: 1.1, cor: .5 });
+var esq = V.corpo({ n: 4800, seed: 401 }), dir = V.corpo({ n: 4800, seed: 402 });
+var COR = '222,233,246', NEU = '159,190,223', CY = 418, RR = 262;
+var VE = [
+  { f: NUV_E, cx: 480, cy: 520, R: 460, al: 0, modo: 'gira', spin: .04 },
+  { f: SOBE, cx: 480, cy: CY, R: RR, tilt: .03, modo: 'balanca', amp: .2, al: 1, cor: COR, neutro: NEU },
+  { f: SOBE, cx: 206, cy: 690, R: 132, tilt: .03, modo: 'balanca', amp: .12, al: .3, cor: COR, neutro: NEU }
+];
+var VD = [
+  { f: NUV_D, cx: 1440, cy: 520, R: 460, al: 0, modo: 'gira', spin: .04 },
+  { f: DESCE, cx: 1440, cy: CY, R: RR, tilt: .03, modo: 'balanca', amp: .2, al: 1, cor: COR, neutro: NEU },
+  { f: DESCE, cx: 1714, cy: 690, R: 132, tilt: .03, modo: 'balanca', amp: .12, al: .3, cor: COR, neutro: NEU }
+];
+/* o sentido de cada seta: pontos de luz que sobem por uma e descem pela outra */
+var beat = 0, fo = 0;
+function fluxo(ctx, F, m, t, x, y0, y1, fase){
+  for (var i = 0; i < 9; i++){
+    var u = ((i / 9) + t * .16 + fase) % 1, al = Math.sin(Math.PI * u) * fo; if (al < .02) continue;
+    var s = F.p2s(x + Math.sin(i * 2.4) * 3, y0 + (y1 - y0) * u), r = (1.5 + 1.5 * u) * m.k;
+    ctx.fillStyle = 'rgba(255,255,255,' + (al * .9).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(s[0], s[1], r, 0, 6.2832); ctx.fill();
+  }
+}
+V.fundo({ corpo: esq, desenha: function(ctx, t, dt, F, m){
+  dir.desenha(ctx, t, dt, F, m);
+  fo += ((beat === 1 ? 1 : 0) - fo) * Math.min(1, dt * (beat === 1 ? 1.1 : 5));
+  if (fo < .02) return;
+  var k = RR / 260;
+  fluxo(ctx, F, m, t, 480, CY + 176 * k, CY - 160 * k, 0);
+  fluxo(ctx, F, m, t, 1440, CY - 176 * k, CY + 160 * k, .05);
+}});
+V.cena({ beats: 3, on: function(n, prev){
+  document.body.classList.toggle('direto', prev !== n - 1);
+  beat = n; esq.vista(VE[n]); dir.vista(VD[n]);
+}});
+</script>
+</body></html>

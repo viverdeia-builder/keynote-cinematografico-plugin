@@ -1,0 +1,142 @@
+<!doctype html><html lang="pt-BR" data-era="aurora"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Ana · Palestra exemplo</title><link rel="stylesheet" href="assets/kit.css"><style>
+  /* o nome dela: enorme no primeiro clique, depois sobe e vira o cabeçalho da tela */
+  .tt{left:140px;top:286px}
+  .tt .mv{display:inline-block;white-space:nowrap;transform-origin:0 0;transition:transform 1.25s var(--entra)}
+  body[data-b="1"] .tt .mv,body[data-b="2"] .tt .mv,body[data-b="3"] .tt .mv{transform:translate3d(0,-182px,0) scale(.5)}
+  .ld{left:144px;top:520px;width:820px;font-size:46px;line-height:1.24;font-weight:450;letter-spacing:-.024em;color:var(--tinta2);text-wrap:balance}
+
+  /* o celular: vidro navy, a conversa acontecendo */
+  .cel{left:1320px;top:62px;width:470px;height:832px;border-radius:68px;padding:11px;opacity:0;transform:translate3d(44px,0,0);
+    background:linear-gradient(150deg,#2D5184 0%,#15325C 28%,#0C2142 100%);
+    box-shadow:inset 0 0 0 1.5px rgba(203,220,238,.32),inset 0 2px 0 rgba(232,241,251,.28),0 60px 120px -40px rgba(1,5,12,.85),0 22px 44px -18px rgba(1,5,12,.6);
+    transition:opacity .5s var(--fluido),transform 1.25s var(--entra),filter .9s var(--fluido)}
+  .cel.on{opacity:1;transform:none;transition:opacity 1s var(--fluido) var(--d,0s),transform 1.3s var(--entra) var(--d,0s),filter .9s var(--fluido)}
+  body[data-b="3"] .cel.on{opacity:.3;filter:blur(3px);transform:translate3d(112px,8px,0) scale(.86)}
+  .cel::before{content:'';position:absolute;right:-4px;top:214px;width:4px;height:98px;border-radius:0 3px 3px 0;background:#1E3E6C}
+  .cel::after{content:'';position:absolute;left:-4px;top:176px;width:4px;height:58px;border-radius:3px 0 0 3px;background:#1E3E6C}
+  .tela{position:relative;width:100%;height:100%;border-radius:57px;overflow:hidden;background:linear-gradient(180deg,#0B1F3D 0%,#081830 100%);box-shadow:inset 0 0 0 1px rgba(1,5,12,.8)}
+  .tela > *{position:absolute}
+  .ilha{left:50%;top:15px;width:112px;height:30px;margin-left:-56px;border-radius:15px;background:#02060D;z-index:2}
+  .cab{left:0;right:0;top:0;height:146px;padding:60px 22px 0 22px;display:flex;align-items:center;gap:14px;background:rgba(159,190,223,.07);box-shadow:inset 0 -1px 0 rgba(159,190,223,.13)}
+  .cab .av{width:62px;height:62px;flex:none}
+  .cab .av svg{width:52%;height:52%}
+  .cab .nm{font-size:27px;line-height:1.1;font-weight:600;letter-spacing:-.016em;color:#fff;white-space:nowrap}
+  .cab .st{margin-top:6px;display:flex;align-items:center;gap:8px;font-size:22px;line-height:1;font-weight:500;color:var(--tinta3)}
+  .cab .st i{width:9px;height:9px;border-radius:50%;background:var(--ice);box-shadow:0 0 8px 1px rgba(159,190,223,.6)}
+  .cab .app{width:44px;height:44px;margin-left:auto;flex:none}
+  .chat{left:18px;right:18px;top:166px;gap:13px;--d:0s}
+  .chat .ia,.chat .eu{font-size:28px;line-height:1.3;padding:15px 22px 17px;max-width:87%;border-radius:26px 26px 26px 8px}
+  .chat .eu{border-radius:26px 26px 8px 26px}
+  .chat .ia{background:linear-gradient(180deg,#1B3B68,#142F56);box-shadow:inset 0 0 0 1px rgba(159,190,223,.2),inset 0 1px 0 rgba(214,228,243,.2),0 10px 20px -12px rgba(1,5,12,.7)}
+  /* ela digitando: três pontos antes de cada balão dela */
+  .dig{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;height:54px;padding:0 22px;border-radius:26px 26px 26px 8px;opacity:0;
+    background:linear-gradient(180deg,#1B3B68,#142F56);box-shadow:inset 0 0 0 1px rgba(159,190,223,.2);transition:opacity .16s}
+  .dig.on{opacity:1;transition:opacity .3s var(--fluido)}
+  .dig i{width:10px;height:10px;border-radius:50%;background:var(--ice);animation:digita 1s ease-in-out infinite;animation-delay:calc(var(--k) * .16s)}
+  @keyframes digita{0%,100%{opacity:.3}40%{opacity:1}}
+  .barra{left:18px;right:18px;bottom:20px;height:62px;display:flex;align-items:center;gap:12px}
+  .barra span{flex:1;height:62px;border-radius:31px;background:rgba(159,190,223,.07);box-shadow:inset 0 0 0 1px rgba(159,190,223,.13)}
+  .barra b{flex:none;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(180deg,#3B7BD0,#2A63B4);box-shadow:inset 0 1px 0 rgba(232,241,251,.3)}
+  .barra b svg{width:46%;height:46%}
+
+  /* o rótulo de cada bloco */
+  .lb{left:144px;top:300px;font-size:25px}
+
+  /* clique 1 · por onde ela fala: cinco canais em fila */
+  .canais{left:140px;top:372px;width:1090px;display:flex;justify-content:space-between}
+  .cn{width:206px;display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;filter:blur(10px);transform:translate3d(0,26px,0);transition:opacity .3s var(--fluido),filter .3s var(--fluido),transform .4s var(--fluido)}
+  .canais.on .cn{opacity:1;filter:blur(0);transform:none;transition:opacity .8s var(--fluido) calc(var(--d,.3s) + var(--i) * .13s),filter .9s var(--fluido) calc(var(--d,.3s) + var(--i) * .13s),transform 1.1s var(--entra) calc(var(--d,.3s) + var(--i) * .13s)}
+  .cn .gota,.cn .app{width:164px;height:164px;flex:none}
+  .cn .gota svg{width:48%;height:48%}
+  .cn .n{margin-top:26px;font-size:36px;line-height:1.14;font-weight:600;letter-spacing:-.026em;color:var(--tinta)}
+
+  /* clique 2 · o que ela faz: seis peças */
+  .faz{left:140px;top:360px;width:1090px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .pc{position:relative;height:228px;--r:34px;opacity:0;transform:translate3d(0,24px,0);transition:opacity .3s var(--fluido),transform .4s var(--fluido)}
+  .faz.on .pc{opacity:1;transform:none;transition:opacity .8s var(--fluido) calc(var(--d,.3s) + var(--i) * .1s),transform 1.1s var(--entra) calc(var(--d,.3s) + var(--i) * .1s)}
+  .pc .gota{position:absolute;left:26px;top:24px;width:74px;height:74px}
+  .pc .t{position:absolute;left:28px;right:20px;bottom:24px;font-size:42px;line-height:1.08;font-weight:620;letter-spacing:-.032em;color:var(--tinta)}
+
+  /* clique 3 · as três frases em escada */
+  .esc{font-size:138px;line-height:1.04;font-weight:720;letter-spacing:-.046em;color:var(--tinta);white-space:nowrap}
+  .e1{left:140px;top:196px}
+  .e2{left:262px;top:386px}
+  .e3{left:384px;top:568px;font-size:164px}
+  body.direto .palco *{--d:0s !important}
+</style></head>
+<body>
+<div class="palco">
+  <div class="luz deriva" data-in="0" style="left:1080px;top:140px;width:900px;height:820px;--o:.3;--t:22s"></div>
+
+  <div class="tt rv" data-in="0" data-out="3" style="--d:.15s"><div class="mv"><span class="h-xxl">A <span class="it cor">Ana.</span></span></div></div>
+  <div class="ld rv" data-in="0" data-out="1" style="--d:.5s">A funcionária de IA que cuida de cada reunião marcada.</div>
+
+  <!-- o celular -->
+  <div class="cel" data-in="0" style="--d:.3s">
+    <div class="tela">
+      <div class="ilha"></div>
+      <div class="cab">
+        <div class="av gota redonda" data-ico="ia"></div>
+        <div><div class="nm">Ana · Empresa Exemplo</div><div class="st"><i></i>online</div></div>
+        <span class="app"><img src="assets/logos/whatsapp.png" alt=""></span>
+      </div>
+      <div class="chat" id="chat">
+        <div class="ia">Oi, Marcos. Aqui é a Ana, da <span class="nw">Empresa Exemplo.</span></div>
+        <div class="ia">Sua reunião com o nosso time é amanhã, às 15h. Posso confirmar a sua presença?</div>
+        <div class="eu">Pode sim.</div>
+        <div class="ia">Confirmado. Uma hora antes eu te mando o link da sala.</div>
+        <div class="dig" id="dig"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
+      </div>
+      <div class="barra"><span></span><b data-ico="mic"></b></div>
+    </div>
+  </div>
+
+  <!-- 1 · por onde ela fala -->
+  <div class="lb kick rv so-fade" data-in="1" data-out="2" style="--d:.25s">por onde ela fala</div>
+  <div class="canais" data-in="1" data-out="2">
+    <div class="cn" style="--i:0"><span class="app"><img src="assets/logos/whatsapp.png" alt=""></span><div class="n">WhatsApp</div></div>
+    <div class="cn" style="--i:1"><div class="gota" data-ico="mic"></div><div class="n">áudio com<br>voz própria</div></div>
+    <div class="cn" style="--i:2"><div class="gota" data-ico="telefone"></div><div class="n">ligação</div></div>
+    <div class="cn" style="--i:3"><div class="gota" data-ico="chat"></div><div class="n">SMS</div></div>
+    <div class="cn" style="--i:4"><div class="gota" data-ico="email"></div><div class="n">e-mail</div></div>
+  </div>
+
+  <!-- 2 · o que ela faz -->
+  <div class="lb kick rv so-fade" data-in="2" data-out="3" style="--d:.25s">o que ela faz</div>
+  <div class="faz" data-in="2" data-out="3">
+    <div class="pc vd claro" style="--i:0"><div class="gota" data-ico="check"></div><div class="t">confirma</div></div>
+    <div class="pc vd claro" style="--i:1"><div class="gota" data-ico="sino"></div><div class="t">lembra</div></div>
+    <div class="pc vd claro" style="--i:2"><div class="gota" data-ico="agenda"></div><div class="t">remarca</div></div>
+    <div class="pc vd claro" style="--i:3"><div class="gota" data-ico="repete"></div><div class="t">resgata<br>quem faltou</div></div>
+    <div class="pc vd claro" style="--i:4"><div class="gota" data-ico="doc"></div><div class="t">prepara<br>o vendedor</div></div>
+    <div class="pc vd claro" style="--i:5"><div class="gota" data-ico="usuario"></div><div class="t">chama gente<br>na hora certa</div></div>
+  </div>
+
+  <!-- 3 · a escada -->
+  <div class="esc e1 pal" data-in="3" style="--d:.45s">Não cansa.</div>
+  <div class="esc e2 pal" data-in="3" style="--d:1.05s">Não pula etapa.</div>
+  <div class="esc e3 pal" data-in="3" style="--d:1.8s"><span class="it cor">E erra.</span></div>
+</div>
+<script src="assets/kit.js"></script>
+<script>
+/* a conversa acontece no primeiro clique: ela digita, o balão entra, o Marcos responde */
+var chat = document.getElementById('chat'), dig = document.getElementById('dig');
+var MSG = [].slice.call(chat.querySelectorAll('.ia,.eu')), QUANDO = [700, 1500, 2300, 3000];
+function conversa(anima){
+  dig.classList.remove('on');
+  MSG.forEach(function(m){ m.classList.toggle('on', !anima); });
+  if (!anima) return;
+  MSG.forEach(function(m, i){
+    var dela = m.classList.contains('ia');
+    if (dela) V.depois(QUANDO[i] - 480, function(){ dig.style.top = m.offsetTop + 'px'; dig.classList.add('on'); });
+    V.depois(QUANDO[i], function(){ if (dela) dig.classList.remove('on'); m.classList.add('on'); });
+  });
+}
+V.cena({ beats: 4, on: function(n, prev){
+  var segue = prev === n - 1;
+  document.body.classList.toggle('direto', !segue);
+  conversa(n === 0 && segue);
+}});
+</script>
+</body></html>

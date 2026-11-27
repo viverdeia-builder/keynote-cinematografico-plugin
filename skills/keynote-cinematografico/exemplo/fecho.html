@@ -1,0 +1,78 @@
+<!doctype html><html lang="pt-BR" data-era="pleno"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A pergunta final · Palestra exemplo</title><link rel="stylesheet" href="assets/kit.css"><style>
+  /* o balão azul da conversa (o mesmo da abertura da palestra) */
+  .bl{color:#fff;font-weight:500;letter-spacing:-.024em;background:linear-gradient(180deg,#3F80D6,#2A63B4);
+    box-shadow:inset 0 0 0 1px rgba(159,190,223,.3),inset 0 1.5px 0 rgba(232,241,251,.42),0 34px 70px -26px rgba(1,5,12,.75),0 0 80px -22px rgba(92,155,234,.5)}
+
+  /* clique 0 · a frase e o balão da abertura, no centro */
+  .t0{left:0;width:1920px;top:246px;text-align:center}
+  .t0 .h{font-size:92px;line-height:1.05;font-weight:700;letter-spacing:-.04em;color:var(--tinta)}
+  /* o primeiro balão: nasce no centro; no clique 1 recua pra cima, pequeno e apagado, como mensagem antiga da conversa */
+  .b1{left:0;width:1920px;top:548px;display:flex;justify-content:center;pointer-events:none}
+  .b1 .mv{transform-origin:50% 0;transition:transform 1.3s var(--entra),opacity .9s var(--fluido)}
+  .b1 .bl{padding:40px 58px 44px;border-radius:50px 50px 14px 50px;font-size:62px;line-height:1.2;white-space:nowrap}
+  body[data-b="1"] .b1 .mv{transform:translate3d(0,-372px,0) scale(.5);opacity:.5}
+  body[data-b="2"] .b1 .mv{transform:translate3d(0,-372px,0) scale(.5);opacity:0}
+
+  /* clique 1 · a frase e o segundo balão: grande, vazio, e depois escrito */
+  .t1{left:0;width:1920px;top:312px;text-align:center;white-space:nowrap}
+  .b2{left:0;width:1920px;top:482px;display:flex;justify-content:center}
+  .b2 .bl{width:1070px;height:300px;padding:50px 74px 0;border-radius:64px 64px 18px 64px;font-size:86px;line-height:1.16;white-space:nowrap}
+  .b2 .cursor::after{width:5px;border-radius:3px;margin-left:8px;height:.92em}
+
+  /* clique 2 · só a frase, com a esfera calma atrás */
+  .sh{left:110px;top:250px;width:1700px;height:500px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .6s var(--fluido);
+    background:radial-gradient(closest-side,rgba(8,21,42,.9) 0%,rgba(8,21,42,.78) 52%,rgba(8,21,42,0) 100%)}
+  .sh.on{opacity:1;transition:opacity 1.6s var(--fluido) .2s}
+  .t2{left:0;width:1920px;top:322px;text-align:center;white-space:nowrap}
+  .t2 .h-xl{font-size:176px;line-height:.98}
+  .t2 .it .w{padding-bottom:.16em;margin-bottom:-.16em}
+  body.direto .palco *{--d:0s !important}
+</style></head>
+<body>
+<div class="palco">
+  <div class="luz deriva" data-in="0" data-out="2" style="left:500px;top:330px;width:920px;height:600px;--o:.3;--t:23s"></div>
+
+  <!-- 0 -->
+  <div class="t0 pal" data-in="0" data-out="1" style="--d:.15s"><div class="h">Tudo isso começou com uma pergunta<br><span class="it cor">pra uma IA.</span></div></div>
+  <div class="b1 rv" data-in="0" style="--d:1.2s"><div class="mv"><div class="bl">Que negócio eu deveria começar?</div></div></div>
+
+  <!-- 1 -->
+  <div class="t1 h-l pal" data-in="1" data-out="2" style="--d:.45s">A sua começa <span class="it cor">com outra.</span></div>
+  <div class="b2 rv sobe" data-in="1" data-out="2" style="--d:.8s"><div class="bl"><span id="l1"></span><br><span id="l2"></span></div></div>
+
+  <!-- 2 -->
+  <div class="sh" data-in="2"></div>
+  <div class="t2 pal" data-in="2" style="--d:.9s"><div class="h-xl">O impossível é só<br><span class="it cor">questão de execução.</span></div></div>
+</div>
+<script src="assets/kit.js"></script>
+<script>
+/* o corpo de pontos: invisível enquanto a conversa acontece; no fim, junta numa esfera calma atrás da frase */
+var N = 7000, rnd = V.prng(2511);
+var NUVEM = V.formas.semente(61).nuvem({ n: N, rx: 2.2, ry: 1.1, rz: 1.3, cor: .6 });
+var ESFERA = V.formas.semente(62).esfera({ n: N, raio: .92 });
+ESFERA.forEach(function(q){ if (rnd() < .4) q[3] = 0; });
+var corpo = V.corpo({ n: N, seed: 2611 });
+V.fundo({ corpo: corpo });
+var ZONAS = [[250, 330, 1420, 170], [200, 500, 1520, 180]];
+var VISTAS = [
+  { f: NUVEM, cx: 960, cy: 520, R: 760, tilt: .2, modo: 'gira', spin: .02, al: 0 },
+  { f: NUVEM, cx: 960, cy: 520, R: 760, tilt: .2, modo: 'gira', spin: .02, al: 0 },
+  { f: ESFERA, cx: 960, cy: 506, R: 468, tilt: .3, modo: 'gira', spin: .07, pulse: 0, al: .9, zonas: ZONAS }
+];
+
+var l1 = document.getElementById('l1'), l2 = document.getElementById('l2');
+var P1 = 'Qual é o número que dói', P2 = 'na sua empresa?';
+V.cena({ beats: 3, on: function(n, prev){
+  var segue = prev === n - 1;
+  document.body.classList.toggle('direto', !segue);
+  corpo.vista(VISTAS[n]);
+  if (n === 0){ V.cheio(l1, ''); V.cheio(l2, ''); }
+  else if (n === 1 && segue){
+    /* o balão chega vazio, com o cursor piscando; depois a pergunta é escrita, linha por linha */
+    V.cheio(l2, ''); V.cheio(l1, ''); l1.classList.add('cursor');
+    V.depois(2300, function(){ V.digita(l1, P1, { cps: 21, fim: function(){ V.digita(l2, P2, { cps: 21 }); } }); });
+  } else { V.cheio(l1, P1); V.cheio(l2, P2); }
+}});
+</script>
+</body></html>

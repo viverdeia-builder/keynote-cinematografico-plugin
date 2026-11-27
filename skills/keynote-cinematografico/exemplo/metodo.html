@@ -1,0 +1,97 @@
+<!doctype html><html lang="pt-BR" data-era="manha"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>As cinco regras · Palestra exemplo</title><link rel="stylesheet" href="assets/kit.css"><style>
+  /* a frase: duas linhas no centro (clique 0); no clique 1 sobe, encolhe e encosta à esquerda, no vão acima da escada.
+     As posições saem da medida do texto (mede()), por isso o movimento é contínuo, sem troca de elemento. */
+  .fr{left:0;top:0;width:1920px;height:0;z-index:3}
+  .fr .l{position:absolute;left:0;top:0;width:max-content;font-size:150px;line-height:1;transform-origin:0 0;
+    transform:translate3d(var(--x0,0px),var(--y0,0px),0)}
+  .fr.pronto .l{transition:transform 1.35s var(--entra)}
+  /* o degradê do itálico mora em cada palavra, não no pai (o pai pintava as palavras fora do lugar) */
+  .fr .it{background:none}
+  .fr .it .w{background:linear-gradient(92deg,var(--frost),var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}
+  body[data-b="1"] .fr .l{transform:translate3d(var(--x1,0px),var(--y1,0px),0) scale(var(--s,.5))}
+
+  /* cinco degraus de vidro. No clique 0 cada um é só uma marca pequena e apagada: a cicatriz registrada,
+     igual à pílula que fecha a tela anterior. No clique 1 a marca abre e vira o degrau inteiro, da esquerda pra direita. */
+  .dg{left:calc(96px + var(--i) * 350px);top:calc(456px - var(--i) * 40px);width:328px;height:calc(424px + var(--i) * 40px);
+    --sy:calc(292px + var(--i) * 40px)}
+  .dg > *{position:absolute}
+  .dg .vd{inset:0;--r:34px;opacity:0;background:linear-gradient(180deg,rgba(34,68,116,.60) 0%,rgba(12,32,60,.70) 70%);
+    box-shadow:inset 0 0 0 1px rgba(159,190,223,.22),inset 0 1.5px 0 rgba(214,228,243,.34),inset 0 60px 80px -60px rgba(92,155,234,.16);
+    -webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 240px),transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 240px),transparent 100%);
+    clip-path:polygon(calc(50% - 60px) calc(var(--sy) - 24px),calc(50% + 60px) calc(var(--sy) - 24px),calc(50% + 60px) calc(var(--sy) + 24px),calc(50% - 60px) calc(var(--sy) + 24px));
+    transition:clip-path .7s var(--fluido),opacity .4s var(--fluido)}
+  .dg.on .vd{opacity:1;clip-path:polygon(0px 0px,100% 0px,100% 100%,0px 100%);transition:clip-path 1.3s var(--entra) var(--d,0s),opacity .45s var(--fluido) var(--d,0s)}
+  /* a marca do clique 0 (ponto coral, número, conferido). Some quando o degrau começa a abrir */
+  .dg .mk{left:50%;top:calc(var(--sy) - 24px);display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px;border-radius:999px;transform:translateX(-50%);
+    font-family:var(--mono);font-size:20px;font-weight:500;letter-spacing:.14em;white-space:nowrap;color:var(--frost);
+    background:rgba(159,190,223,.07);box-shadow:inset 0 0 0 1px rgba(159,190,223,.2);opacity:0;transition:opacity .5s var(--fluido) .5s}
+  .dg .mk b{font-weight:500;color:inherit}
+  .dg .mk .pc{width:8px;height:8px;border-radius:50%;background:rgb(var(--coral))}
+  .dg .mk .cq{display:flex;width:20px;height:20px;color:var(--ice)}
+  .dg .mk .cq svg{width:20px;height:20px;flex:none}
+  body[data-b="0"] .dg .mk{opacity:.85;transition:opacity 1.2s var(--fluido) calc(1.4s + var(--i) * .12s)}
+  .dg.on .mk{opacity:0;transition:opacity .3s var(--fluido) var(--d,0s)}
+  .dg .n,.dg .nm,.dg .no{opacity:0;transition:opacity .3s var(--fluido),filter .3s var(--fluido),transform .4s var(--fluido)}
+  .dg .n{left:28px;top:34px;font-size:128px;line-height:.86;font-weight:230;letter-spacing:-.05em;font-variant-numeric:lining-nums tabular-nums;
+    background:linear-gradient(180deg,#FFFFFF 10%,var(--frost) 60%,var(--ice) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .04em .06em 0;
+    filter:blur(10px);transform:translate3d(0,18px,0)}
+  .dg .nm{left:30px;top:172px;width:290px;font-size:45px;line-height:1.1;font-weight:620;letter-spacing:-.03em;color:var(--tinta);
+    filter:blur(10px);transform:translate3d(0,18px,0)}
+  .dg.on .n{opacity:1;filter:blur(0);transform:none;transition:opacity .8s var(--fluido) calc(var(--d,0s) + .45s),filter .9s var(--fluido) calc(var(--d,0s) + .45s),transform 1.1s var(--entra) calc(var(--d,0s) + .45s)}
+  .dg.on .nm{opacity:1;filter:blur(0);transform:none;transition:opacity .8s var(--fluido) calc(var(--d,0s) + .6s),filter .9s var(--fluido) calc(var(--d,0s) + .6s),transform 1.1s var(--entra) calc(var(--d,0s) + .6s)}
+  /* o nó: onde o fio de luz prende em cada degrau */
+  .dg .no{left:30px;top:-10px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 42% 38%,#fff,var(--frost) 60%,var(--ice));
+    box-shadow:0 0 0 7px rgba(159,190,223,.14),0 0 28px 6px rgba(203,220,238,.5);transform:scale(.5)}
+  .dg.on .no{opacity:1;transform:none;transition:opacity .6s var(--fluido) calc(var(--d,0s) + .9s),transform .9s var(--entra) calc(var(--d,0s) + .9s)}
+
+  /* o fio de luz que liga os cinco: uma reta que sobe, com um pulso correndo por ela */
+  .fio{left:0;top:0;width:1920px;height:1080px;pointer-events:none;z-index:2;overflow:visible}
+  .fio .b{stroke:url(#gfio);stroke-width:2.5;fill:none;stroke-dasharray:1860;stroke-dashoffset:1860;transition:stroke-dashoffset .5s var(--fluido)}
+  .fio.on .b{stroke-dashoffset:0;transition:stroke-dashoffset 1.9s var(--fluido) .55s}
+  .fio .p{stroke:#E8F1FB;stroke-width:4;stroke-linecap:round;fill:none;stroke-dasharray:110 1900;stroke-dashoffset:110;opacity:0;filter:drop-shadow(0 0 7px rgba(203,220,238,.95));transition:opacity .3s}
+  .fio.on .p{opacity:.95;transition:opacity 1s var(--fluido) 2.2s;animation:pulso 5.6s linear 2.2s infinite}
+  @keyframes pulso{from{stroke-dashoffset:110}to{stroke-dashoffset:-1870}}
+  body.direto .palco *{--d:0s !important}
+</style></head>
+<body>
+<div class="palco">
+  <div class="luz deriva" data-in="0" data-out="1" style="left:460px;top:200px;width:1000px;height:620px;--o:.26;--t:21s"></div>
+  <div class="luz deriva" data-in="1" style="left:1060px;top:60px;width:1000px;height:760px;--o:.24;--t:23s;--dx:-26px"></div>
+
+  <div class="fr" id="fr">
+    <div class="l h-xl pal" id="l1" data-in="0" style="--d:.15s">Disso tudo sobraram</div>
+    <div class="l h-xl pal" id="l2" data-in="0" style="--d:.5s"><span class="it cor">cinco regras.</span></div>
+  </div>
+
+  <svg class="fio" data-in="1" viewBox="0 0 1920 1080" aria-hidden="true">
+    <defs><linearGradient id="gfio" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="1890" y2="0">
+      <stop offset="0" stop-color="#9FBEDF" stop-opacity="0"/><stop offset=".07" stop-color="#9FBEDF" stop-opacity=".55"/>
+      <stop offset=".9" stop-color="#CBDCEE" stop-opacity=".7"/><stop offset="1" stop-color="#CBDCEE" stop-opacity="0"/></linearGradient></defs>
+    <path class="b" d="M30 468.1L1890 255.5"/><path class="p" d="M30 468.1L1890 255.5"/>
+  </svg>
+
+  <div class="dg" data-in="1" style="--i:0;--d:.2s"><div class="vd"></div><span class="mk"><i class="pc"></i><b>01</b><em class="cq" data-ico="check"></em></span><i class="no"></i><div class="n">01</div><div class="nm">Meça antes<br>de mexer</div></div>
+  <div class="dg" data-in="1" style="--i:1;--d:.36s"><div class="vd"></div><span class="mk"><i class="pc"></i><b>02</b><em class="cq" data-ico="check"></em></span><i class="no"></i><div class="n">02</div><div class="nm">Uma dor<br>por vez</div></div>
+  <div class="dg" data-in="1" style="--i:2;--d:.52s"><div class="vd"></div><span class="mk"><i class="pc"></i><b>03</b><em class="cq" data-ico="check"></em></span><i class="no"></i><div class="n">03</div><div class="nm">Peça pronta<br>antes de<br>projeto</div></div>
+  <div class="dg" data-in="1" style="--i:3;--d:.68s"><div class="vd"></div><span class="mk"><i class="pc"></i><b>04</b><em class="cq" data-ico="check"></em></span><i class="no"></i><div class="n">04</div><div class="nm">Freio antes<br>de volume</div></div>
+  <div class="dg" data-in="1" style="--i:4;--d:.84s"><div class="vd"></div><span class="mk"><i class="pc"></i><b>05</b><em class="cq" data-ico="check"></em></span><i class="no"></i><div class="n">05</div><div class="nm">Dono, data<br>e número</div></div>
+</div>
+<script src="assets/kit.js"></script>
+<script>
+/* a frase mede a si mesma: no centro em duas linhas; no alto, menor e encostada à esquerda */
+var fr = document.getElementById('fr'), l1 = document.getElementById('l1'), l2 = document.getElementById('l2');
+function mede(){
+  var w1 = l1.offsetWidth, w2 = l2.offsetWidth, h = l1.offsetHeight, S = .6;
+  l1.style.setProperty('--x0', (960 - w1 / 2) + 'px'); l1.style.setProperty('--y0', '316px');
+  l2.style.setProperty('--x0', (960 - w2 / 2) + 'px'); l2.style.setProperty('--y0', (316 + h * 1.04) + 'px');
+  l1.style.setProperty('--x1', '96px'); l1.style.setProperty('--y1', '104px');
+  l2.style.setProperty('--x1', '96px'); l2.style.setProperty('--y1', (104 + h * 1.04 * S) + 'px');
+  l1.style.setProperty('--s', S); l2.style.setProperty('--s', S);
+}
+function pronto(){ mede(); requestAnimationFrame(function(){ requestAnimationFrame(function(){ fr.classList.add('pronto'); }); }); }
+mede();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(pronto); else pronto();
+V.cena({ beats: 2, on: function(n, prev){ document.body.classList.toggle('direto', prev !== n - 1); } });
+</script>
+</body></html>

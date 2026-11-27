@@ -1,0 +1,167 @@
+<!doctype html><html lang="pt-BR" data-era="dia"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05 · Dono, data e número · Palestra exemplo</title><link rel="stylesheet" href="assets/kit.css"><style>
+  /* o título: no clique 0 mora no centro; no clique 1 sobe e encolhe pra dar lugar ao painel */
+  .tit{left:0;width:1920px;top:378px;text-align:center;pointer-events:none}
+  .tit .mv{display:inline-block;transform-origin:50% 0;transition:transform 1.3s var(--entra),opacity .6s var(--fluido)}
+  .tit .n5{font-family:var(--mono);font-size:72px;line-height:1;font-weight:500;letter-spacing:.2em;padding-left:.2em;color:var(--ice);margin-bottom:30px}
+  .tit .h-xl{white-space:nowrap}
+  body[data-b="1"] .tit .mv{transform:translate3d(0,-226px,0) scale(.42)}
+  body[data-b="2"] .tit .mv,body[data-b="3"] .tit .mv{transform:translate3d(0,-226px,0) scale(.42);opacity:0}
+
+  /* ---------- clique 1 · o painel do dono ---------- */
+  .pn{left:120px;top:288px;width:1680px;height:584px;--r:46px}
+  .pn > *{position:absolute}
+  .pn .kick{left:46px;top:36px}
+  /* clique 2: o painel recua pro fundo */
+  .pn.rv.on.at{opacity:0;filter:blur(14px);transform:scale(.93);transition:opacity .7s var(--fluido),filter .8s var(--fluido),transform 1s var(--fluido)}
+  .tl{--r:30px}
+  .tl > *{position:absolute}
+  .t1{left:32px;top:88px;width:440px;height:464px}
+  .t2{left:1208px;top:88px;width:440px;height:464px}
+  .t3{left:582px;top:88px;width:516px;height:236px}
+  .t4{left:582px;top:356px;width:516px;height:196px}
+  .lb{font-size:40px;line-height:1.08;font-weight:600;letter-spacing:-.032em;color:var(--tinta);white-space:nowrap}
+  .lb.m{font-size:36px;line-height:1.12;letter-spacing:-.028em;white-space:normal;text-wrap:balance}
+  .t1 .lb,.t2 .lb{left:0;width:440px;bottom:38px;text-align:center}
+  /* peça sólida navy (dentro do vidro nunca vai outro vidro) */
+  .pz{background:linear-gradient(180deg,#1B3C69,#132D54);box-shadow:inset 0 0 0 1px rgba(159,190,223,.24),inset 0 1px 0 rgba(214,228,243,.2),0 18px 32px -14px rgba(1,5,12,.7)}
+
+  /* 1 · um número: o mostrador */
+  .mt{left:50px;top:88px;width:340px;height:200px;overflow:visible}
+  .mt .tr{fill:none;stroke:rgba(159,190,223,.15);stroke-width:30;stroke-linecap:round}
+  .mt .vl{fill:none;stroke:url(#gr);stroke-width:30;stroke-linecap:round;stroke-dasharray:471.3;stroke-dashoffset:471.3;transition:stroke-dashoffset .4s var(--fluido)}
+  .t1.on .mt .vl{stroke-dashoffset:165;transition:stroke-dashoffset 1.9s var(--entra) calc(var(--d,0s) + .35s)}
+  .mt .mk{stroke:var(--frost);stroke-width:5;stroke-linecap:round;opacity:.9}
+  .mt .tc{fill:var(--frost)}
+  .mt .pn2{fill:#fff;opacity:0;transition:opacity .3s}
+  .t1.on .mt .pn2{opacity:1;transition:opacity .6s var(--fluido) calc(var(--d,0s) + 1.7s)}
+
+  /* 2 · um dono, com nome: o crachá */
+  .fita{left:205px;top:0;width:30px;height:66px;border-radius:0 0 4px 4px;background:linear-gradient(180deg,rgba(159,190,223,.10),rgba(159,190,223,.34))}
+  .cr{left:104px;top:52px;width:232px;height:292px;border-radius:26px}
+  .cr > *{position:absolute}
+  .cr .furo{left:88px;top:18px;width:56px;height:13px;border-radius:7px;background:#0A1D38;box-shadow:inset 0 1px 2px rgba(1,5,12,.8),0 1px 0 rgba(159,190,223,.16)}
+  .cr .gota{left:64px;top:54px;width:104px;height:104px}
+  .cr .nome{left:38px;top:190px;width:156px;height:18px;border-radius:9px;background:linear-gradient(90deg,#fff,var(--frost))}
+  .cr .carg{left:62px;top:226px;width:108px;height:12px;border-radius:6px;background:rgba(159,190,223,.34)}
+
+  /* 3 · um alarme que chega em alguém */
+  .tl .ic{left:28px;top:26px;width:78px;height:78px}
+  .av{left:128px;top:34px;width:360px;height:62px;border-radius:999px}
+  .av > *{position:absolute}
+  .av .p{left:22px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--frost);box-shadow:0 0 0 6px rgba(203,220,238,.16)}
+  .av .a{left:56px;top:25px;width:172px;height:12px;border-radius:6px;background:rgba(203,220,238,.72)}
+  .av .b{left:244px;top:25px;width:84px;height:12px;border-radius:6px;background:rgba(159,190,223,.3)}
+  .t3 .lb,.t4 .lb{left:30px;top:120px;width:460px}
+
+  /* 4 · uma revisão por semana */
+  .sm{left:128px;top:43px;width:360px;display:flex;justify-content:space-between}
+  .sm i{width:44px;height:44px;border-radius:12px;background:rgba(159,190,223,.10);box-shadow:inset 0 0 0 1px rgba(159,190,223,.16)}
+  .sm i.dia{background:linear-gradient(180deg,rgb(var(--dado)),rgb(var(--dado2)));box-shadow:inset 0 0 0 1px rgba(203,220,238,.5),inset 0 1px 0 rgba(232,241,251,.7),0 0 26px -2px rgba(var(--dado),.7)}
+
+  /* os fios de pontos que ligam as peças: número → alarme → dono → revisão → número */
+  .fio{width:110px;height:12px}
+  .fio i{position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:rgb(var(--lz));animation:corre 1.7s linear infinite;animation-delay:calc(var(--k) * -.34s)}
+  .fio.volta i{animation-name:volta}
+  @keyframes corre{0%{transform:translate3d(0,0,0) scale(.45);opacity:0}18%{opacity:1}82%{opacity:1}100%{transform:translate3d(98px,0,0) scale(1.05);opacity:0}}
+  @keyframes volta{0%{transform:translate3d(98px,0,0) scale(.45);opacity:0}18%{opacity:1}82%{opacity:1}100%{transform:translate3d(0,0,0) scale(1.05);opacity:0}}
+
+  /* ---------- clique 2 · o exemplo ---------- */
+  .ex{left:0;width:1920px;top:178px;text-align:center;font-size:68px;white-space:nowrap}
+  /* o número de palco: "menos 3" grande e a unidade ao lado; o toque de coral é o selo de queda (é perda) */
+  .m4{left:0;width:1920px;top:318px;display:flex;justify-content:center;align-items:baseline;gap:36px;white-space:nowrap}
+  .m4 .q{align-self:center;width:108px;height:108px;margin:34px 8px 0 0;flex:none}
+  .m4 .q svg{width:54%;height:54%;transform:rotate(90deg)}
+  .m4 .g{font-weight:250;font-size:272px;line-height:.86;letter-spacing:-.058em;font-variant-numeric:lining-nums;color:transparent;
+    background:linear-gradient(180deg,#FFFFFF 10%,var(--frost) 60%,var(--ice) 100%);-webkit-background-clip:text;background-clip:text;padding:0 .04em .08em;margin:0 -.04em -.08em}
+  .m4 .u{font-size:128px;line-height:1}
+  .ap{left:0;width:1920px;top:604px;text-align:center;font-size:42px}
+  .fe{left:0;width:1920px;top:770px;text-align:center}
+
+  /* ---------- clique 3 · a cartela ---------- */
+  .dg{left:0;width:1920px;top:286px;display:flex;justify-content:center;align-items:center;gap:26px}
+  .dg .gota{width:128px;height:128px}
+  .dg .fio{position:relative;width:150px}
+  .dg .fio i{animation-name:volta2}
+  @keyframes volta2{0%{transform:translate3d(138px,0,0) scale(.45);opacity:0}18%{opacity:1}82%{opacity:1}100%{transform:translate3d(0,0,0) scale(1.05);opacity:0}}
+  .fr{left:0;width:1920px;top:482px;text-align:center}
+
+  body.direto .palco *{--d:0s !important}
+</style></head>
+<body>
+<div class="palco">
+  <div class="luz deriva" data-in="0" data-out="2" style="left:520px;top:300px;width:880px;height:620px;--o:.26;--t:22s"></div>
+  <div class="luz deriva" data-in="2" data-out="3" style="left:1010px;top:240px;width:760px;height:560px;--o:.34;--t:20s;--dx:-24px"></div>
+  <div class="luz deriva" data-in="3" style="left:560px;top:210px;width:800px;height:620px;--o:.3;--t:24s"></div>
+
+  <!-- 0 · o título (sobe no clique 1) -->
+  <div class="tit rv" data-in="0" style="--d:.15s">
+    <div class="mv">
+      <div class="n5">05</div>
+      <div class="h-xl">Dono, data <span class="it cor">e número.</span></div>
+    </div>
+  </div>
+
+  <!-- 1 · o painel do dono -->
+  <div class="pn vd rv assenta" data-in="1" data-out="3" data-at="2" style="--d:.2s">
+    <div class="kick">o painel do dono</div>
+
+    <div class="tl t1 peca rv" data-in="1" style="--d:.5s">
+      <svg class="mt" viewBox="0 0 340 200">
+        <defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2E6FC4"/><stop offset=".62" stop-color="#5C9BEA"/><stop offset="1" stop-color="#CBDCEE"/></linearGradient></defs>
+        <path class="tr" d="M20 180A150 150 0 0 1 320 180"/>
+        <path class="vl" d="M20 180A150 150 0 0 1 320 180"/>
+        <path class="mk" d="M278.1 111.4L315.2 87.8"/>
+        <circle class="pn2" cx="238.1" cy="46.3" r="8"/>
+        <rect class="tc" x="98" y="146" width="62" height="16" rx="8"/><rect class="tc" x="180" y="146" width="62" height="16" rx="8"/>
+      </svg>
+      <div class="lb">um número</div>
+    </div>
+
+    <div class="tl t2 peca rv" data-in="1" style="--d:.85s">
+      <div class="fita"></div>
+      <div class="cr pz">
+        <div class="furo"></div>
+        <div class="gota redonda" data-ico="usuario"></div>
+        <div class="nome"></div><div class="carg"></div>
+      </div>
+      <div class="lb">um dono, com nome</div>
+    </div>
+
+    <div class="tl t3 peca rv" data-in="1" style="--d:1.2s">
+      <div class="gota ic" data-ico="sino"></div>
+      <div class="av pz"><div class="p"></div><div class="a"></div><div class="b"></div></div>
+      <div class="lb m">um alarme que chega em alguém</div>
+    </div>
+    <div class="fio rv so-fade" data-in="1" style="left:472px;top:200px;--d:1.55s"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i></div>
+    <div class="fio rv so-fade" data-in="1" style="left:1098px;top:200px;--d:1.68s"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i></div>
+
+    <div class="tl t4 peca rv" data-in="1" style="--d:1.9s">
+      <div class="gota ic" data-ico="agenda"></div>
+      <div class="sm"><i></i><i class="dia"></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="lb m">uma revisão por semana</div>
+    </div>
+    <div class="fio volta rv so-fade" data-in="1" style="left:1098px;top:448px;--d:2.25s"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i></div>
+    <div class="fio volta rv so-fade" data-in="1" style="left:472px;top:448px;--d:2.38s"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i></div>
+  </div>
+
+  <!-- 2 · o exemplo: a mensagem das 20h -->
+  <div class="ex h-s pal" data-in="2" data-out="3" style="--d:.3s">A mensagem das 20h da véspera parecia óbvia.</div>
+  <div class="m4 rv assenta" data-in="2" data-out="3" style="--d:1s"><span class="gota redonda alerta q" data-ico="seta"></span><span class="g">menos 3</span><span class="u it">pontos</span></div>
+  <div class="ap lead rv" data-in="2" data-out="3" style="--d:1.5s">de comparecimento, no teste</div>
+  <div class="fe h-s pal" data-in="2" data-out="3" style="--d:2.2s">A gente só soube porque testou.</div>
+
+  <!-- 3 · a cartela -->
+  <div class="dg rv" data-in="3" style="--d:.25s">
+    <div class="gota" data-ico="ia"></div>
+    <div class="fio"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i></div>
+    <div class="gota" data-ico="usuario"></div>
+  </div>
+  <div class="fr h-l pal" data-in="3" style="--d:.55s">Toda IA precisa de<br><span class="it cor">uma pessoa cuidando dela.</span></div>
+</div>
+<script src="assets/kit.js"></script>
+<script>
+V.regras(5);
+V.cena({ beats: 4, on: function(n, prev){ document.body.classList.toggle('direto', prev !== n - 1); } });
+</script>
+</body></html>

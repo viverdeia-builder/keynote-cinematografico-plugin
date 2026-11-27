@@ -1,0 +1,138 @@
+<!doctype html><html lang="pt-BR" data-era="dia"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentes · Palestra exemplo</title><link rel="stylesheet" href="assets/kit.css"><style>
+  @property --c0{syntax:'<length>';inherits:true;initial-value:182px}
+  .kk{left:0;width:1920px;top:50px;text-align:center}
+  .tt{left:0;width:1920px;top:82px;text-align:center}
+  .tt .h-m{font-size:88px}
+
+  /* a fila dos três crachás: no último clique ela sobe e abre espaço pro fecho */
+  .fila{left:0;top:0;width:1920px;height:1080px;transition:transform 1.3s var(--entra)}
+  body[data-b="3"] .fila{transform:translate3d(0,-138px,0)}
+  .pos{position:absolute;top:196px;width:460px;height:660px;opacity:0;transform:translate3d(0,-26px,0);transition:opacity .4s var(--fluido),transform .5s var(--fluido)}
+  .pos.on{opacity:1;transform:none;transition:opacity .9s var(--fluido) var(--d,0s),transform 1.3s var(--entra) var(--d,0s)}
+  .cr{position:absolute;inset:0}
+
+  /* a luz atrás de quem acendeu */
+  .halo{position:absolute;left:-90px;top:70px;width:640px;height:640px;border-radius:50%;pointer-events:none;opacity:0;filter:blur(70px);
+    background:radial-gradient(circle at 50% 46%,rgba(92,155,234,.5),rgba(92,155,234,.16) 48%,rgba(92,155,234,0) 72%);transition:opacity .6s var(--fluido)}
+  .cr.on .halo{opacity:.34;transition:opacity 1.4s var(--fluido) calc(var(--d,0s) + .5s)}
+  .cr.at .halo{opacity:.82}
+
+  /* o cordão: duas fitas que descem e se juntam na presilha */
+  .cordao{position:absolute;left:0;top:-200px;width:460px;height:350px;opacity:.3;
+    -webkit-mask-image:linear-gradient(180deg,transparent var(--c0),#000 calc(var(--c0) + 86px));mask-image:linear-gradient(180deg,transparent var(--c0),#000 calc(var(--c0) + 86px));
+    transition:opacity .6s var(--fluido),--c0 1.3s var(--entra)}
+  .cr.on .cordao{opacity:1;transition:opacity 1s var(--fluido) calc(var(--d,0s) + .4s),--c0 1.3s var(--entra)}
+  /* no fecho a fila sobe e o cordão aparece inteiro, pendurado do alto */
+  body[data-b="3"] .cordao{--c0:30px}
+
+  /* as duas faces do crachá. Virar = a de trás fecha de lado, a da frente abre */
+  .face{position:absolute;left:0;top:106px;width:460px;height:550px;--r:40px;border-radius:40px}
+  .face > *{position:absolute}
+  .furo{left:182px;top:22px;width:96px;height:18px;border-radius:9px;background:#040B17;box-shadow:inset 0 2px 5px rgba(0,0,0,.7),0 1px 0 rgba(214,228,243,.16)}
+  .ver{background:linear-gradient(180deg,rgba(19,42,76,.56),rgba(9,24,46,.66));
+    box-shadow:inset 0 0 0 1px rgba(159,190,223,.15),inset 0 1px 0 rgba(214,228,243,.13),0 40px 80px -36px rgba(1,5,12,.7);
+    transform:perspective(1800px) rotateY(0deg);visibility:visible;
+    transition:transform .55s var(--entra) .26s,visibility 0s linear .26s}
+  .ver .mk{left:140px;top:185px;width:180px;height:180px;color:rgba(159,190,223,.16)}
+  .ver .mk svg{width:100%;height:100%}
+  .cr.on .ver{transform:perspective(1800px) rotateY(88deg);visibility:hidden;
+    transition:transform .4s cubic-bezier(.5,0,.85,.45) var(--d,0s),visibility 0s linear calc(var(--d,0s) + .4s)}
+  .fre{transform:perspective(1800px) rotateY(-88deg);visibility:hidden;
+    transition:transform .26s cubic-bezier(.5,0,.85,.45),visibility 0s linear .26s,opacity .7s var(--fluido)}
+  .cr.on .fre{transform:perspective(1800px) rotateY(0deg);visibility:visible;
+    transition:transform .85s var(--entra) calc(var(--d,0s) + .4s),visibility 0s linear calc(var(--d,0s) + .4s),opacity .7s var(--fluido)}
+  /* quem já foi apresentado assenta; no fecho os três acendem juntos */
+  .cr.on:not(.at) .fre{opacity:.6}
+
+  /* a frente: a marca no lugar da foto, a área, o nome e o que faz */
+  .ft{left:34px;top:66px;width:392px;height:178px;border-radius:26px;display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden;
+    background:radial-gradient(90% 130% at 24% 0%,rgba(127,176,238,.50),rgba(92,155,234,.10) 52%,rgba(92,155,234,0) 76%),linear-gradient(160deg,#21497E,#102C54);
+    box-shadow:inset 0 0 0 1px rgba(159,190,223,.26),inset 0 1px 0 rgba(232,241,251,.36),0 16px 30px -16px rgba(1,5,12,.7)}
+  .ft span{display:block;width:104px;height:104px}
+  .ft svg{width:100%;height:100%}
+  .ar{left:37px;top:274px;font-family:var(--mono);font-size:21px;font-weight:500;line-height:1;letter-spacing:.26em;text-transform:uppercase;color:var(--ice);white-space:nowrap}
+  .nm{left:33px;top:300px;font-size:100px;line-height:1.08;font-weight:700;letter-spacing:-.046em;color:#fff;white-space:nowrap}
+  .fz{left:36px;top:418px;width:392px;font-size:29px;line-height:1.28;font-weight:450;letter-spacing:-.014em;color:var(--tinta2);text-wrap:balance}
+
+  .fe{left:0;width:1920px;top:756px;text-align:center;font-size:72px;line-height:1.08;font-weight:680;letter-spacing:-.036em;color:var(--tinta);white-space:nowrap}
+  body.direto .palco *{--d:0s !important}
+</style></head>
+<body>
+<div class="palco">
+  <div class="luz deriva" data-in="0" style="left:420px;top:240px;width:1100px;height:760px;--o:.2;--t:23s"></div>
+
+  <div class="kk kick rv so-fade" data-in="0" data-out="3" style="--d:.1s">andar 3 · agentes</div>
+  <div class="tt pal" data-in="0" data-out="3" style="--d:.25s"><div class="h-m">Três funcionários <span class="it cor">de IA.</span></div></div>
+
+  <svg width="0" height="0" aria-hidden="true">
+    <defs>
+      <linearGradient id="fita" gradientUnits="userSpaceOnUse" x1="0" y1="-200" x2="0" y2="92"><stop offset="0" stop-color="#5A80B0"/><stop offset="1" stop-color="#A9C5E4"/></linearGradient>
+      <linearGradient id="fitaS" gradientUnits="userSpaceOnUse" x1="0" y1="-200" x2="0" y2="92"><stop offset="0" stop-color="#446A9A"/><stop offset="1" stop-color="#7FA3CF"/></linearGradient>
+      <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F7FD"/><stop offset="1" stop-color="#7FA0C9"/></linearGradient>
+      <g id="cordao">
+        <path d="M262 -200L231 92" stroke="url(#fitaS)" stroke-width="17" fill="none"/>
+        <path d="M198 -200L229 92" stroke="url(#fita)" stroke-width="17" fill="none"/>
+        <rect x="210" y="82" width="40" height="20" rx="6" fill="url(#metal)"/>
+        <rect x="222" y="98" width="16" height="42" rx="8" fill="url(#metal)"/>
+      </g>
+    </defs>
+  </svg>
+
+  <div class="fila">
+    <!-- Ana -->
+    <div class="pos" data-in="0" style="left:210px;--d:.7s">
+      <div class="cr" data-in="1" data-at="1 3" style="--d:.1s">
+        <div class="halo"></div>
+        <div class="face ver"><div class="furo"></div><div class="mk" data-ico="ia"></div></div>
+        <div class="face fre vd">
+          <div class="furo"></div>
+          <div class="ft"><span data-ico="ia"></span></div>
+          <div class="ar">operação comercial</div>
+          <div class="nm">Ana</div>
+          <div class="fz">confirma, lembra e resgata cada reunião, no <span class="nw">WhatsApp</span> e por voz</div>
+        </div>
+        <svg class="cordao" viewBox="0 -200 460 350" aria-hidden="true"><use href="#cordao"/></svg>
+      </div>
+    </div>
+
+    <!-- Bia -->
+    <div class="pos" data-in="0" style="left:730px;--d:.85s">
+      <div class="cr" data-in="2" data-at="2 3" style="--d:.1s">
+        <div class="halo"></div>
+        <div class="face ver"><div class="furo"></div><div class="mk" data-ico="ia"></div></div>
+        <div class="face fre vd">
+          <div class="furo"></div>
+          <div class="ft"><span data-ico="ia"></span></div>
+          <div class="ar">gestão</div>
+          <div class="nm">Bia</div>
+          <div class="fz">qualquer pessoa do time pergunta, ela responde com o dado da casa</div>
+        </div>
+        <svg class="cordao" viewBox="0 -200 460 350" aria-hidden="true"><use href="#cordao"/></svg>
+      </div>
+    </div>
+
+    <!-- Leo -->
+    <div class="pos" data-in="0" style="left:1250px;--d:1s">
+      <div class="cr" data-in="3" data-at="3" style="--d:.1s">
+        <div class="halo"></div>
+        <div class="face ver"><div class="furo"></div><div class="mk" data-ico="ia"></div></div>
+        <div class="face fre vd">
+          <div class="furo"></div>
+          <div class="ft"><span data-ico="ia"></span></div>
+          <div class="ar">financeiro</div>
+          <div class="nm">Leo</div>
+          <div class="fz">sem fonte,<br>ele não dá número</div>
+        </div>
+        <svg class="cordao" viewBox="0 -200 460 350" aria-hidden="true"><use href="#cordao"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="fe pal" data-in="3" style="--d:1s">Não existe time de IA. <span class="it cor">Cada área monta o seu.</span></div>
+</div>
+<script src="assets/kit.js"></script>
+<script>
+V.cena({ beats: 4, on: function(n, prev){ document.body.classList.toggle('direto', prev !== n - 1); } });
+</script>
+</body></html>

@@ -1,0 +1,307 @@
+/* ==========================================================================
+   PALESTRA EXEMPLO · kit visual (assets/kit.css)
+   Padrão Viver de IA (identidade da marca). Navy profundo, vidro escuro, Geist.
+   O "dia da IA" continua, mas só como LUZ: a primeira hora é o navy mais fundo com estrelas;
+   a cada capítulo uma luz gelo sobe e cresce; a última é a luz cheia. O fundo nunca clareia.
+   Texto sempre claro sobre fundo escuro. Destaque = Geist itálico leve com degradê gelo.
+   Palco lógico 1920x1080. Estados: [data-in="n"] (e data-out="m") ganham .on quando n <= beat < m.
+   Delay de entrada SÓ na regra .on, via --d.
+   ========================================================================== */
+
+@font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:block;src:url(fonts/geist.woff2) format('woff2')}
+@font-face{font-family:'Geist';font-style:italic;font-weight:100 900;font-display:block;src:url(fonts/geist-italic.woff2) format('woff2')}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:100 900;font-display:block;src:url(fonts/geist-mono.woff2) format('woff2')}
+
+:root{
+  --sans:'Geist',system-ui,-apple-system,'Helvetica Neue',sans-serif;
+  --mono:'Geist Mono',ui-monospace,'SF Mono',monospace;
+  --serif:var(--sans);                       /* compatibilidade: a serifa saiu da aula */
+  --fluido:cubic-bezier(.22,1,.36,1); --entra:cubic-bezier(.16,1,.3,1); --sai:cubic-bezier(.5,0,.75,0);
+  --mola:cubic-bezier(.22,1,.36,1);          /* sem quique: o nome ficou, a mola saiu */
+  --k:1;
+  color-scheme:dark;
+  /* a casa */
+  --navy:#0A1F3B; --navy2:#0C2547; --navy3:#12305A; --steel:#6E93BF; --ice:#9FBEDF; --frost:#CBDCEE; --deep:#060E1C;
+  --coral:184,92,92;
+  /* texto (sempre claro) */
+  --tinta:#FFFFFF; --tinta2:rgba(214,228,243,.80); --tinta3:rgba(159,190,223,.66); --fio:rgba(159,190,223,.14);
+  /* a luz (destaque dos pontos e brilhos): gelo, mais forte a cada ano */
+  --lz:159,190,223; --lz2:203,220,238; --lzt:#CBDCEE; --pt:110,147,191;
+  /* vidro escuro */
+  --vd1:rgba(22,50,90,.58); --vd2:rgba(9,26,50,.70); --vdb:rgba(159,190,223,.17); --vdh:rgba(214,228,243,.22);
+  --vds:rgba(1,5,12,.62); --vdi:rgba(2,8,20,.42);
+  --peca:rgba(159,190,223,.065); --pecab:rgba(159,190,223,.11);
+  /* números e gráficos sobre escuro */
+  --dado:92,155,234; --dado2:46,111,196;
+}
+html[data-era="noite"]{ --lz:127,160,201; --pt:84,116,158; }
+html[data-era="aurora"]{ --lz:143,176,214; --pt:96,128,170; }
+html[data-era="manha"]{ --lz:159,190,223; }
+html[data-era="dia"]{ --lz:182,207,234; --pt:118,154,197; }
+html[data-era="pleno"]{ --lz:203,220,238; --pt:124,160,202; }
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#060E1C;color:var(--tinta);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+html.embed,html.embed body{background:transparent}
+body{user-select:none;-webkit-user-select:none}
+.nw{white-space:nowrap}
+img,svg{display:block}
+em{font-style:normal}
+
+/* ==========================================================================
+   O CÉU · navy sempre. Cinco luzes empilhadas, uma por ano; a do ano certo acende.
+   Mora no condutor (fica contínuo entre as telas). Fora dele, a própria cena monta o seu (V.ceu()).
+   ========================================================================== */
+#ceu{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:linear-gradient(168deg,#0A1C34 0%,#07111F 56%,#050B16 100%)}
+#ceu .c{position:absolute;inset:0;opacity:0;transition:opacity 2.4s var(--fluido)}
+#ceu .c.on{opacity:1}
+/* a luz da casa: manchas grandes e elípticas de azul, nunca um disco. Em cada ato ela mora num canto. */
+#ceu .c-noite{background:
+  radial-gradient(ellipse 70% 40% at 50% 112%,rgba(46,76,118,.30),rgba(46,76,118,0) 70%),
+  linear-gradient(180deg,#040912 0%,#050C18 55%,#07111F 100%)}
+#ceu .c-aurora{background:
+  radial-gradient(ellipse 62% 64% at 4% 100%,rgba(46,76,118,.50) 0%,rgba(46,76,118,0) 62%),
+  radial-gradient(ellipse 46% 50% at 100% 0%,rgba(30,58,95,.30) 0%,rgba(30,58,95,0) 62%)}
+#ceu .c-manha{background:
+  radial-gradient(ellipse 60% 70% at 8% 14%,rgba(46,76,118,.52) 0%,rgba(46,76,118,0) 62%),
+  radial-gradient(ellipse 50% 60% at 100% 100%,rgba(30,58,95,.30) 0%,rgba(30,58,95,0) 60%)}
+#ceu .c-dia{background:
+  radial-gradient(ellipse 58% 66% at 94% 6%,rgba(46,76,118,.56) 0%,rgba(46,76,118,0) 62%),
+  radial-gradient(ellipse 50% 56% at 0% 100%,rgba(30,58,95,.32) 0%,rgba(30,58,95,0) 60%)}
+#ceu .c-pleno{background:
+  radial-gradient(ellipse 66% 74% at 78% 0%,rgba(58,92,140,.56) 0%,rgba(46,76,118,.16) 44%,rgba(46,76,118,0) 68%),
+  radial-gradient(ellipse 56% 60% at 4% 100%,rgba(46,76,118,.36) 0%,rgba(46,76,118,0) 60%)}
+#ceu .sol{display:none}
+#ceu canvas{position:absolute;inset:0;width:100%;height:100%}
+#grao{position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+html.embed #grao{display:none}
+canvas.fx{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+/* atmosfera: manchas grandes e macias de luz gelo (nunca linha, nunca cor quente) */
+.luz{position:absolute;border-radius:50%;pointer-events:none;filter:blur(80px);opacity:0;transform:scale(.88);
+  background:radial-gradient(circle at 40% 36%,rgba(var(--lz),.62),rgba(var(--lz),.26) 46%,rgba(var(--lz),0) 72%);
+  transition:opacity .7s var(--fluido),transform 1.2s var(--fluido)}
+.luz.on{opacity:calc(var(--o,.5) * .7);transform:none;transition:opacity 1.6s var(--fluido) var(--d,0s),transform 2.2s var(--entra) var(--d,0s)}
+.deriva{animation:deriva var(--t,22s) ease-in-out infinite alternate}
+@keyframes deriva{0%{translate:0 0}50%{translate:var(--dx,30px) var(--dy,-22px)}100%{translate:calc(var(--dx,30px)*-.6) calc(var(--dy,-22px)*-.8)}}
+
+/* ---------- palco lógico ---------- */
+.palco{position:absolute;left:50%;top:50%;width:1920px;height:1080px;z-index:10;transform:translate(-50%,-50%) scale(var(--k));transform-origin:50% 50%}
+.palco > *{position:absolute}
+
+/* ---------- tipografia (px no palco de 1920) ---------- */
+.h-xxl{font-size:196px;line-height:.92;font-weight:720;letter-spacing:-.05em}
+.h-xl{font-size:146px;line-height:.95;font-weight:720;letter-spacing:-.046em}
+.h-l{font-size:110px;line-height:1;font-weight:700;letter-spacing:-.042em}
+.h-m{font-size:82px;line-height:1.04;font-weight:700;letter-spacing:-.038em}
+.h-s{font-size:60px;line-height:1.08;font-weight:660;letter-spacing:-.032em}
+.h-xs{font-size:44px;line-height:1.14;font-weight:620;letter-spacing:-.026em}
+.h-xxl,.h-xl,.h-l,.h-m,.h-s,.h-xs{color:var(--tinta);text-wrap:balance}
+/* a segunda voz: Geist itálico leve com degradê gelo (o destaque da casa) */
+.it{font-family:var(--sans);font-style:italic;font-weight:330;letter-spacing:-.024em;padding:.14em .1em .24em .06em;margin:-.14em -.1em -.24em -.06em;
+  background:linear-gradient(92deg,var(--frost),var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}
+.it .w,.it .it{background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent;padding:.14em .1em .24em .06em;margin:-.14em -.1em -.24em -.06em}
+/* segunda voz dentro de frase que entra palavra por palavra: o degradê vai em cada palavra.
+   (no elemento pai, o recorte do degradê pinta um fantasma das letras ainda escondidas) */
+.pal .it:not(.w){background:none}
+.pal .it .w,.pal .it.w{background:linear-gradient(92deg,var(--frost),var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cor{color:var(--lzt)}
+.it.cor{color:transparent}
+.serif{font-family:var(--sans);font-weight:300;letter-spacing:-.03em}
+.lead{font-size:36px;line-height:1.34;font-weight:400;color:var(--tinta2);letter-spacing:-.018em;text-wrap:balance}
+.corpo{font-size:30px;line-height:1.42;font-weight:400;color:var(--tinta2);letter-spacing:-.012em}
+.miudo{font-size:25px;line-height:1.4;font-weight:400;color:var(--tinta3);letter-spacing:-.006em}
+/* sobrancelha: Geist Mono maiúscula espaçada */
+.kick{font-family:var(--mono);font-size:22px;line-height:1.3;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(159,190,223,.78)}
+html .kick.neutro,html[data-era] .kick.neutro{color:rgba(159,190,223,.52)}
+.fonte{font-family:var(--mono);font-size:17px;font-weight:400;letter-spacing:.02em;color:rgba(159,190,223,.56)}
+.dim{color:var(--tinta3)}
+b,strong{font-weight:600;color:var(--tinta)}
+.numero{font-family:var(--sans);font-weight:250;font-size:300px;line-height:.84;letter-spacing:-.06em;font-variant-numeric:lining-nums tabular-nums;
+  background:linear-gradient(180deg,#FFFFFF 10%,var(--frost) 60%,var(--ice) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.1em .06em .2em;margin:-.1em -.06em -.2em}
+/* ano gigante: Geist fino, branco que se desfaz em gelo */
+.ano{font-family:var(--sans);font-weight:200;font-size:440px;line-height:.82;letter-spacing:-.07em;color:transparent;
+  background:linear-gradient(180deg,rgba(255,255,255,.98) 0%,rgba(203,220,238,.72) 48%,rgba(159,190,223,.22) 100%);-webkit-background-clip:text;background-clip:text;
+  padding:.1em .06em .2em;margin:-.1em -.06em -.2em}
+
+/* ---------- revelação por estado (opacidade, desfoque e um passo curto; nunca quique) ---------- */
+.rv{opacity:0;filter:blur(12px);transform:translate3d(0,22px,0);transition:opacity .36s var(--fluido),filter .4s var(--fluido),transform .5s var(--fluido)}
+.rv.on{opacity:1;filter:blur(0);transform:none;transition:opacity .8s var(--fluido) var(--d,0s),filter .9s var(--fluido) var(--d,0s),transform 1.1s var(--entra) var(--d,0s)}
+.rv.so-fade{transform:none}
+.rv.de-lado{transform:translate3d(-32px,0,0)} .rv.de-lado.on{transform:none}
+.rv.da-direita{transform:translate3d(32px,0,0)} .rv.da-direita.on{transform:none}
+.rv.assenta{transform:scale(1.035);filter:blur(16px)} .rv.assenta.on{transform:none;filter:blur(0)}
+.rv.pousa{transform:translate3d(0,-18px,0) scale(.97)} .rv.pousa.on{transform:none}
+.rv.sobe{transform:translate3d(0,64px,0)} .rv.sobe.on{transform:none}
+.pal .w{display:inline-block;opacity:0;filter:blur(10px);transform:translate3d(0,.24em,0);transition:opacity .3s var(--fluido),filter .34s var(--fluido),transform .44s var(--fluido)}
+.pal.on .w{opacity:1;filter:blur(0);transform:none;transition:opacity .7s var(--fluido) calc(var(--d,0s) + var(--i)*50ms),filter .8s var(--fluido) calc(var(--d,0s) + var(--i)*50ms),transform 1s var(--entra) calc(var(--d,0s) + var(--i)*50ms)}
+.recua{transition:opacity .6s var(--fluido),filter .6s var(--fluido)}
+.recua.on{opacity:.2;filter:blur(3px)}
+.camada{visibility:hidden;opacity:0;transition:opacity .5s var(--fluido),visibility 0s linear .5s}
+.camada.on{visibility:visible;opacity:1;transition:opacity .8s var(--fluido) var(--d,0s),visibility 0s}
+
+/* ==========================================================================
+   VIDRO · navy denso que escurece o que passa atrás (o texto nunca perde leitura).
+   .vd        painel de vidro
+   .vd.claro  vidro mais transparente
+   .vd.tinto  vidro azul (o destaque)
+   Vidro não empilha sobre vidro: dentro de um vidro vão peças sólidas (.peca).
+   ========================================================================== */
+.vd{border-radius:var(--r,36px);color:var(--tinta);isolation:isolate;
+  background:linear-gradient(180deg,rgba(30,46,74,.60) 0%,rgba(11,19,36,.74) 100%);
+  -webkit-backdrop-filter:blur(28px) saturate(130%) brightness(.8);backdrop-filter:blur(28px) saturate(130%) brightness(.8);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.07),
+    inset 0 26px 34px -30px rgba(255,255,255,.14),
+    inset 0 -1px 0 rgba(0,0,0,.32),
+    0 36px 70px -26px rgba(0,0,0,.62),
+    0 12px 28px -14px rgba(0,0,0,.40)}
+.vd.claro{background:linear-gradient(180deg,rgba(34,52,84,.50) 0%,rgba(13,23,42,.62) 100%);
+  -webkit-backdrop-filter:blur(22px) saturate(135%) brightness(.84);backdrop-filter:blur(22px) saturate(135%) brightness(.84)}
+.vd.tinto{color:#fff;background:linear-gradient(170deg,rgba(72,132,214,.74) 0%,rgba(34,82,156,.88) 100%);
+  box-shadow:inset 0 0 0 1px rgba(159,190,223,.30),inset 0 28px 34px -30px rgba(255,255,255,.34),inset 0 -1px 0 rgba(0,0,0,.22),0 36px 70px -24px rgba(0,0,0,.66),0 0 70px -22px rgba(92,155,234,.50)}
+.vd.pilula{border-radius:999px}
+/* o aro de luz: forte no canto de cima à esquerda, some no meio, volta fraco na base. É o que faz parecer vidro. */
+:where(.vd,.jan,.chip,.selo){position:relative}
+.vd::after,.jan::after{content:'';position:absolute;inset:0;padding:1.5px;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(155deg,rgba(255,255,255,.40) 0%,rgba(255,255,255,.14) 16%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 66%,rgba(255,255,255,.12) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.vd.tinto::after{background:linear-gradient(155deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.2) 18%,rgba(255,255,255,0) 44%,rgba(255,255,255,0) 66%,rgba(255,255,255,.18) 100%)}
+.peca{border-radius:var(--r,24px);color:var(--tinta);background:var(--peca);box-shadow:inset 0 0 0 1px var(--pecab)}
+
+/* gota: ícone em vidro navy com traço gelo (.alerta = coral, só pra perigo real) */
+.gota{display:flex;align-items:center;justify-content:center;border-radius:30%;color:#EAF2FB;
+  background:radial-gradient(120% 120% at 24% 10%,rgba(255,255,255,.20) 0%,rgba(255,255,255,0) 48%),linear-gradient(160deg,#27508C,#122B52);
+  box-shadow:inset 0 0 0 1px rgba(203,220,238,.24),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(0,0,0,.28),0 18px 34px -14px rgba(0,0,0,.72)}
+.gota svg{width:50%;height:50%}
+.gota svg.ico-via{width:68%;height:68%}
+.gota.redonda{border-radius:50%}
+.gota.alerta{color:#fff;background:radial-gradient(120% 120% at 26% 14%,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 46%),linear-gradient(150deg,#C46A6A,#8E4040)}
+
+/* ícone de aplicativo: o logo de verdade */
+.app{display:block;border-radius:23%;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(159,190,223,.18),0 20px 40px -14px rgba(1,5,12,.75),0 4px 10px -2px rgba(1,5,12,.4)}
+.app img{width:100%;height:100%;object-fit:cover}
+
+/* pílula: minúscula, vidro escuro */
+.chip{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 26px;border-radius:999px;font-size:25px;font-weight:500;letter-spacing:-.006em;color:var(--frost);white-space:nowrap;
+  background:linear-gradient(180deg,rgba(52,70,102,.84),rgba(30,44,70,.84));-webkit-backdrop-filter:blur(12px) saturate(130%) brightness(.85);backdrop-filter:blur(12px) saturate(130%) brightness(.85);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.25),0 10px 22px -8px rgba(0,0,0,.6)}
+.chip svg{width:26px;height:26px;flex:none}
+.chip .pt{width:9px;height:9px;border-radius:50%;background:var(--ice)}
+.chip.cheio{color:#fff;background:linear-gradient(180deg,rgba(62,124,204,.78),rgba(36,84,156,.9));box-shadow:inset 0 0 0 1px rgba(159,190,223,.3),inset 0 1px 0 rgba(232,241,251,.4),0 12px 26px -10px rgba(1,5,12,.6)}
+
+/* data: a sobrancelha de quando aconteceu (sem caixa, Geist Mono espaçada) */
+.data{display:inline-flex;align-items:baseline;gap:.7em;font-family:var(--mono);font-size:22px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(159,190,223,.74);white-space:nowrap}
+.data .d{color:var(--frost);font-weight:600}
+.data .m{color:rgba(159,190,223,.74)}
+
+/* ---------- conversa ---------- */
+.chat{display:flex;flex-direction:column;gap:20px}
+.chat .eu{align-self:flex-end;max-width:86%;padding:22px 30px;border-radius:32px 32px 10px 32px;font-size:28px;line-height:1.38;font-weight:450;letter-spacing:-.012em;color:#fff;
+  background:linear-gradient(180deg,#3B7BD0,#2A63B4);box-shadow:inset 0 1px 0 rgba(232,241,251,.3),0 14px 28px -12px rgba(1,5,12,.6)}
+.chat .ia{align-self:flex-start;max-width:90%;padding:22px 30px;border-radius:32px 32px 32px 10px;font-size:28px;line-height:1.38;font-weight:400;letter-spacing:-.012em;color:var(--tinta);
+  background:linear-gradient(180deg,var(--vd1),var(--vd2));box-shadow:inset 0 0 0 1px var(--vdb),inset 0 1px 0 var(--vdh),0 12px 26px -12px var(--vds)}
+.chat .eu,.chat .ia{opacity:0;transform:translateY(16px);filter:blur(6px);transition:opacity .3s,transform .3s,filter .3s}
+.chat .on{opacity:1;transform:none;filter:blur(0);transition:opacity .6s var(--fluido) var(--d,0s),transform .9s var(--entra) var(--d,0s),filter .6s var(--fluido) var(--d,0s)}
+.cursor::after{content:'';display:inline-block;width:3px;height:1em;margin-left:4px;vertical-align:-.12em;border-radius:2px;background:currentColor;animation:pisca .9s steps(1) infinite}
+@keyframes pisca{50%{opacity:0}}
+
+/* ---------- janela (escura, como o resto) ---------- */
+.jan{border-radius:28px;overflow:hidden;color:var(--tinta);background:linear-gradient(180deg,#10284A,#0B1F3B);
+  box-shadow:inset 0 0 0 1px rgba(159,190,223,.18),inset 0 1px 0 rgba(214,228,243,.16),0 44px 90px -30px rgba(1,5,12,.75),0 12px 28px -10px rgba(1,5,12,.5)}
+.jan .topo{height:56px;display:flex;align-items:center;gap:10px;padding:0 24px;background:rgba(159,190,223,.05);box-shadow:inset 0 -1px 0 rgba(159,190,223,.10)}
+.jan .topo i{width:13px;height:13px;border-radius:50%;background:rgba(159,190,223,.28)}
+
+/* ---------- foto dele ---------- */
+/* (sem filter na imagem: drop-shadow em imagem mascarada desenha um retângulo no Chromium) */
+.figura{pointer-events:none}
+.figura::before{content:'';position:absolute;left:10%;top:8%;width:80%;height:66%;border-radius:50%;z-index:-1;
+  background:radial-gradient(50% 50% at 50% 46%,rgba(92,155,234,.26),rgba(46,111,196,.08) 55%,rgba(46,111,196,0) 75%);filter:blur(40px)}
+.figura img{position:relative;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.figura.dissolve{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 var(--m0,58%),transparent var(--m1,94%));mask-image:linear-gradient(180deg,#000 0%,#000 var(--m0,58%),transparent var(--m1,94%))}
+.foto{pointer-events:none;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto.dissolve{-webkit-mask-image:radial-gradient(120% 100% at 50% 40%,#000 46%,transparent 78%);mask-image:radial-gradient(120% 100% at 50% 40%,#000 46%,transparent 78%)}
+.foto.pb img{filter:grayscale(1) contrast(1.05)}
+/* foto em moldura: cartão arredondado limpo */
+.moldura{border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px rgba(159,190,223,.2),0 50px 100px -30px rgba(1,5,12,.8),0 14px 30px -10px rgba(1,5,12,.5)}
+.moldura img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- a régua dos anos ---------- */
+.regua{display:flex;align-items:center;gap:0;height:60px;padding:0 12px;border-radius:999px;
+  background:linear-gradient(180deg,var(--vd1),var(--vd2));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  box-shadow:inset 0 0 0 1px var(--vdb),inset 0 1px 0 var(--vdh),0 14px 30px -12px var(--vds)}
+.regua span{position:relative;font-family:var(--mono);font-size:21px;font-weight:500;letter-spacing:.12em;color:rgba(159,190,223,.46);padding:0 20px;line-height:60px;transition:color .6s var(--fluido)}
+.regua span.at{color:#fff}
+.regua span.at::before{content:'';position:absolute;left:50%;top:8px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--frost);box-shadow:0 0 10px 2px rgba(203,220,238,.6)}
+
+/* ---------- indicador de passo ---------- */
+.passo{display:flex;gap:12px}
+.passo span{width:40px;height:6px;border-radius:3px;background:var(--fio);transition:background .5s var(--fluido),width .6s var(--fluido)}
+.passo span.at{background:var(--ice);width:70px}
+
+/* ---------- trilho de progresso ---------- */
+.trilho{height:12px;border-radius:6px;background:rgba(159,190,223,.12);overflow:hidden}
+.trilho > i{display:block;width:100%;height:100%;border-radius:6px;background:linear-gradient(90deg,rgba(var(--dado2),.9),rgb(var(--dado)) 70%,var(--ice));transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--fluido)}
+.on > .trilho > i,.trilho.on > i{transform:scaleX(var(--p,1));transition:transform 1.4s var(--entra) var(--d,0s)}
+
+.flutua{animation:flutua var(--t,7s) ease-in-out infinite alternate}
+@keyframes flutua{from{translate:0 calc(var(--f,6px)*-.6)}to{translate:0 calc(var(--f,6px)*.6)}}
+
+/* standalone */
+.so-solo{position:fixed;right:28px;bottom:22px;z-index:50;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--tinta3)}
+html.embed .so-solo{display:none}
+
+/* ==========================================================================
+   ABERTURA DE CAPÍTULO (ano2022 … ano2026)
+   Clique 0: o ano grande no centro, como cartela de cinema.
+   Clique 1: o ano desliza pra esquerda e encolhe; a foto entra pela direita fundindo no navy.
+   ========================================================================== */
+.abre-rg{left:0;width:1920px;top:92px;display:flex;justify-content:center}
+.abre-kk{left:0;width:1920px;top:318px;text-align:center}
+.abre-an{left:0;width:1920px;top:372px;text-align:center}
+.abre-an .mv{display:inline-block;transform-origin:50% 50%;transition:transform 1.4s var(--entra)}
+body[data-b="1"] .abre-an .mv{transform:translate3d(var(--tx,-470px),var(--ty,-20px),0) scale(var(--s,.72))}
+.abre-an .ano{font-size:430px}
+.abre-dt{left:144px;top:780px}
+.abre-ln{left:140px;top:832px;width:760px}
+/* foto com cenário: grande à direita, funde no navy pela esquerda e por baixo */
+.abre-ft{left:780px;top:0;width:1140px;height:1080px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 40%),linear-gradient(180deg,transparent 0%,#000 12%,#000 72%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 40%),linear-gradient(180deg,transparent 0%,#000 12%,#000 72%,transparent 100%);mask-composite:intersect}
+.abre-ft img{filter:saturate(.82) contrast(1.03);animation:ken 26s ease-in-out infinite alternate}
+.abre-ft::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,22,42,.45),rgba(8,22,42,.06) 55%,rgba(8,22,42,.18))}
+@keyframes ken{from{transform:scale(1)}to{transform:scale(1.045)}}
+/* recorte (sem fundo): grande à direita, apoiado embaixo, com luz de palco atrás */
+.abre-eu{left:1010px;top:150px;width:860px;height:930px;--m0:56%;--m1:92%}
+.abre-spot{left:1040px;top:-120px;width:820px;height:1000px;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(42% 50% at 50% 46%,rgba(159,190,223,.22),rgba(92,155,234,.08) 50%,rgba(92,155,234,0) 72%);transition:opacity 1.6s var(--fluido)}
+.abre-spot.on{opacity:1;transition:opacity 2s var(--fluido) var(--d,0s)}
+
+/* ==========================================================================
+   PEÇAS COMUNS desta palestra
+   ========================================================================== */
+/* selo: etiqueta pequena e honesta ("estimativa interna", "mês e ano") */
+.selo{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;font-family:var(--sans);font-size:25px;font-weight:500;letter-spacing:-.006em;text-transform:none;color:var(--frost);white-space:nowrap;
+  background:linear-gradient(180deg,rgba(52,70,102,.72),rgba(30,44,70,.72));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.12),0 8px 18px -8px rgba(0,0,0,.55)}
+/* o trilho das cinco regras: fica no alto das telas do método (V.regras(n) monta) */
+.trilho5{left:0;width:1920px;top:58px;display:flex;justify-content:center;gap:12px;opacity:0;transition:opacity .5s var(--fluido)}
+.trilho5.on{opacity:1;transition:opacity .9s var(--fluido) .1s}
+.trilho5 span{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 24px;border-radius:999px;font-size:24px;font-weight:500;letter-spacing:-.01em;color:rgba(159,190,223,.5);white-space:nowrap;
+  background:rgba(159,190,223,.045);box-shadow:inset 0 0 0 1px rgba(159,190,223,.1);transition:color .6s var(--fluido),background .6s var(--fluido),box-shadow .6s var(--fluido)}
+.trilho5 span b{font-family:var(--mono);font-size:17px;font-weight:500;letter-spacing:.14em;color:inherit;opacity:.8}
+.trilho5 span.feito{color:rgba(203,220,238,.72)}
+.trilho5 span.at{color:#fff;background:linear-gradient(180deg,rgba(62,124,204,.78),rgba(36,84,156,.9));box-shadow:inset 0 0 0 1px rgba(159,190,223,.3),inset 0 1px 0 rgba(232,241,251,.4),0 12px 26px -10px rgba(1,5,12,.6)}
+/* o número grande da regra, ao lado do título (01 … 05) */
+.reg-n{font-family:var(--mono);font-size:30px;font-weight:500;letter-spacing:.2em;color:var(--ice)}
+/* "como fazer": três passos numerados em vidro */
+.como3{display:flex;flex-direction:column;gap:16px}
+.como3 .p{display:flex;align-items:center;gap:24px;min-height:104px;padding:18px 30px;border-radius:28px;background:var(--peca);box-shadow:inset 0 0 0 1px var(--pecab)}
+.como3 .p b{flex:none;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:22px;font-weight:500;color:var(--navy);background:linear-gradient(135deg,var(--frost),var(--ice))}
+.como3 .p span{font-size:34px;line-height:1.2;font-weight:500;letter-spacing:-.02em;color:var(--tinta)}
+/* logo da casa no canto (capa e fecho) */
+.marca{left:136px;top:88px;height:38px}
+.marca img{height:38px;width:auto}

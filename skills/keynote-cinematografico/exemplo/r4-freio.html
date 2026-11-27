@@ -1,0 +1,126 @@
+<!doctype html><html lang="pt-BR" data-era="dia"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04 · Freio antes de volume · Palestra exemplo</title><link rel="stylesheet" href="assets/kit.css"><style>
+  /* o título: no clique 0 mora no centro; no clique 1 sobe e encolhe pra dar lugar à escada (mesmo desenho da regra 05) */
+  .tit{left:0;width:1920px;top:378px;text-align:center;pointer-events:none}
+  .tit .mv{display:inline-block;transform-origin:50% 0;transition:transform 1.3s var(--entra),opacity .6s var(--fluido)}
+  .tit .n5{font-family:var(--mono);font-size:72px;line-height:1;font-weight:500;letter-spacing:.2em;padding-left:.2em;color:var(--ice);margin-bottom:30px}
+  .tit .h-xl{white-space:nowrap}
+  body[data-b="1"] .tit .mv{transform:translate3d(0,-226px,0) scale(.42)}
+  body[data-b="2"] .tit .mv,body[data-b="3"] .tit .mv{transform:translate3d(0,-226px,0) scale(.42);opacity:0}
+  .kk{left:0;width:1920px;text-align:center}
+
+  /* ---------- a escada da autonomia ----------
+     Quatro degraus de vidro. No clique 2 ela encolhe pro alto (vira pictograma); no 3 desce pro centro, acesa. */
+  .esc{left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;transition:transform 1.3s var(--entra)}
+  body[data-b="2"] .esc{transform:translate3d(614px,46px,0) scale(.36)}
+  body[data-b="3"] .esc{transform:translate3d(384px,372px,0) scale(.6)}
+  .esc > *{position:absolute}
+  .dg{left:calc(198px + var(--i) * 384px);top:calc(540px - var(--i) * 84px);width:372px;height:calc(262px + var(--i) * 84px);padding:28px 34px 0}
+  .dg > *{position:relative}
+  /* o vidro do degrau: pintado à mão (sem desfoque de fundo) e sumindo embaixo, como um pilar que sai do escuro */
+  .dg > .vid{position:absolute;inset:0;border-radius:30px;
+    background:linear-gradient(180deg,rgba(38,74,126,.64) 0%,rgba(14,36,68,.72) 72%);
+    box-shadow:inset 0 0 0 1px rgba(159,190,223,.24),inset 0 1.5px 0 rgba(214,228,243,.38),inset 0 70px 90px -70px rgba(92,155,234,.2);
+    -webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 150px),transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 150px),transparent 100%);
+    transition:background 1s var(--fluido),box-shadow 1s var(--fluido)}
+  .dg .nm{font-size:52px;line-height:1.08;font-weight:640;letter-spacing:-.034em;color:var(--tinta);white-space:nowrap;transition:opacity .5s var(--fluido)}
+  .dg .lg{margin-top:20px;font-size:30px;line-height:1.24;font-weight:500;letter-spacing:-.016em;color:var(--tinta2);transition:opacity .5s var(--fluido)}
+  .dg .trilho{margin-top:18px;height:16px;border-radius:8px;transition:opacity .5s var(--fluido)}
+  .dg .trilho > i{border-radius:8px}
+  /* a luz que sobe: um brilho corre pela beira de cada degrau, um depois do outro */
+  .dg > .lz{position:absolute;left:30px;top:-3px;width:150px;height:6px;border-radius:3px;opacity:0;pointer-events:none;
+    background:radial-gradient(50% 50% at 50% 50%,rgba(240,246,253,.98),rgba(203,220,238,0));box-shadow:0 0 26px 5px rgba(203,220,238,.34);
+    animation:sobe 6.4s linear infinite;animation-delay:calc(2.6s + var(--i) * 1.6s)}
+  @keyframes sobe{0%{transform:translate3d(0,0,0);opacity:0}4%{opacity:1}21%{opacity:1}25%{transform:translate3d(162px,0,0);opacity:0}100%{transform:translate3d(162px,0,0);opacity:0}}
+  /* encolhida, a escada é só desenho: os nomes somem */
+  .esc.mini .nm,.esc.mini .lg{opacity:0}
+  /* acesa (clique 3): os degraus acendem um por um */
+  .esc.acesa .vid{background:linear-gradient(180deg,rgba(84,146,224,.78) 0%,rgba(36,84,156,.74) 60%,rgba(30,74,140,.6) 100%);
+    box-shadow:inset 0 0 0 1px rgba(203,220,238,.5),inset 0 2.5px 0 rgba(240,246,253,.85),inset 0 80px 90px -70px rgba(214,228,243,.34);
+    transition:background 1.1s var(--fluido) calc(.6s + var(--i) * .32s),box-shadow 1.1s var(--fluido) calc(.6s + var(--i) * .32s)}
+  .esc.acesa .trilho{opacity:0}
+  .sl{left:0;width:1920px;top:816px;display:flex;justify-content:center}
+  .sl .selo{height:48px;padding:0 24px;font-size:25px}
+
+  /* ---------- clique 2 · os três freios ---------- */
+  .fr3{top:404px;width:520px;height:446px;--r:40px;padding:34px 38px 0}
+  .fr3 .gota{width:78px;height:78px}
+  .fr3 .tt{margin-top:22px;font-size:45px;line-height:1.1;font-weight:640;letter-spacing:-.034em;color:var(--tinta);white-space:nowrap}
+  .fr3 .its{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+  .fr3 .peca{height:62px;--r:18px;display:flex;align-items:center;padding:0 24px;font-size:32px;font-weight:500;letter-spacing:-.02em;color:var(--tinta);white-space:nowrap}
+  /* o terceiro freio é um só: a frase e o caminho da mensagem (escrita, conferida, enviada) */
+  .fr3 .peca.um{height:206px;--r:24px;display:block;padding:22px 26px 0;white-space:normal}
+  .fr3 .um .tx{font-size:38px;line-height:1.12;font-weight:560;letter-spacing:-.03em;color:var(--tinta)}
+  .fr3 .um .cam{margin-top:18px;display:flex;align-items:center;gap:12px}
+  .fr3 .um .gota{width:54px;height:54px;flex:none}
+  .fr3 .um .gota.cf{color:#fff;background:linear-gradient(180deg,#3B7BD0,#2A63B4)}
+  .seta{position:relative;width:66px;height:10px;flex:none}
+  .seta i{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;background:rgb(var(--lz));animation:corre 1.6s linear infinite;animation-delay:calc(var(--k) * -.4s)}
+  @keyframes corre{0%{transform:translate3d(0,0,0) scale(.45);opacity:0}18%{opacity:1}82%{opacity:1}100%{transform:translate3d(56px,0,0) scale(1.05);opacity:0}}
+
+  /* ---------- clique 3 · a frase ---------- */
+  .fz{left:0;width:1920px;top:232px;text-align:center;font-size:104px}
+  .fz .it{font-size:1em}
+  /* o degradê do itálico mora em cada palavra, não no pai (o pai pode pintar as palavras fora do lugar) */
+  .fz .it{background:none}
+  .fz .it .w{background:linear-gradient(92deg,var(--frost),var(--ice));-webkit-background-clip:text;background-clip:text;color:transparent}
+  body.direto .palco *{--d:0s !important}
+</style></head>
+<body>
+<div class="palco">
+  <div class="luz deriva" data-in="0" data-out="1" style="left:520px;top:220px;width:880px;height:600px;--o:.24;--t:21s"></div>
+  <div class="luz deriva" data-in="1" data-out="2" style="left:1040px;top:200px;width:900px;height:700px;--o:.2;--t:23s;--dx:-24px"></div>
+  <div class="luz deriva" data-in="3" style="left:520px;top:440px;width:880px;height:520px;--o:.34;--t:22s"></div>
+
+  <!-- 0 · o título (sobe no clique 1) -->
+  <div class="tit rv" data-in="0" style="--d:.15s">
+    <div class="mv">
+      <div class="n5">04</div>
+      <div class="h-xl">Freio <span class="it cor">antes de volume.</span></div>
+    </div>
+  </div>
+  <div class="kk kick rv so-fade" data-in="1" data-out="2" style="top:276px;--d:.5s">a escada da autonomia</div>
+
+  <!-- 1 a 3 · a escada -->
+  <div class="esc" id="esc">
+    <div class="dg rv sobe" data-in="1" style="--i:0;--p:0;--d:.35s"><div class="vid"></div><i class="lz"></i><div class="nm">sombra</div><div class="trilho"><i></i></div><div class="lg">ela escreve,<br>ninguém recebe</div></div>
+    <div class="dg rv sobe" data-in="1" style="--i:1;--p:.22;--d:.57s"><div class="vid"></div><i class="lz"></i><div class="nm">uma parte</div><div class="trilho"><i></i></div></div>
+    <div class="dg rv sobe" data-in="1" style="--i:2;--p:.5;--d:.79s"><div class="vid"></div><i class="lz"></i><div class="nm">metade</div><div class="trilho"><i></i></div></div>
+    <div class="dg rv sobe" data-in="1" style="--i:3;--p:1;--d:1.01s"><div class="vid"></div><i class="lz"></i><div class="nm">tudo</div><div class="trilho"><i></i></div></div>
+  </div>
+  <div class="sl rv" data-in="1" data-out="2" style="--d:2s"><span class="selo">na casa · sombra em 10 de março · primeira conversa real em 24 de março</span></div>
+
+  <!-- 2 · os três freios -->
+  <div class="kk kick rv so-fade" data-in="2" data-out="3" style="top:356px;--d:.6s">os três freios</div>
+  <div class="fr3 vd rv sobe" data-in="2" data-out="3" style="left:150px;--d:.7s">
+    <div class="gota" data-ico="x"></div>
+    <div class="tt">o que ela nunca faz</div>
+    <div class="its"><div class="peca">dar desconto</div><div class="peca">prometer sem marcar</div><div class="peca">inventar número</div></div>
+  </div>
+  <div class="fr3 vd rv sobe" data-in="2" data-out="3" style="left:700px;--d:.9s">
+    <div class="gota" data-ico="mao"></div>
+    <div class="tt">quando chama gente</div>
+    <div class="its"><div class="peca">sinal de compra</div><div class="peca">cliente pagante</div><div class="peca">caso fora da régua</div></div>
+  </div>
+  <div class="fr3 vd rv sobe" data-in="2" data-out="3" style="left:1250px;--d:1.1s">
+    <div class="gota" data-ico="olho"></div>
+    <div class="tt">quem confere</div>
+    <div class="its"><div class="peca um">
+      <div class="tx">um inspetor lê<br>antes de sair</div>
+      <div class="cam"><span class="gota" data-ico="chat"></span><span class="seta"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i></span><span class="gota cf" data-ico="check"></span><span class="seta"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i></span><span class="gota" data-ico="aviao"></span></div>
+    </div></div>
+  </div>
+
+  <!-- 3 · a frase -->
+  <div class="fz h-l pal" data-in="3" style="--d:.5s">Autonomia não se dá.<br><span class="it cor">Se constrói degrau por degrau.</span></div>
+</div>
+<script src="assets/kit.js"></script>
+<script>
+var esc = document.getElementById('esc');
+V.regras(4);
+V.cena({ beats: 4, on: function(n, prev){
+  document.body.classList.toggle('direto', prev !== n - 1);
+  esc.classList.toggle('mini', n >= 2); esc.classList.toggle('acesa', n === 3);
+}});
+</script>
+</body></html>

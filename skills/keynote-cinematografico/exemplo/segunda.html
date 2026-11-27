@@ -1,0 +1,127 @@
+<!doctype html><html lang="pt-BR" data-era="pleno"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Segunda-feira · Palestra exemplo</title><link rel="stylesheet" href="assets/kit.css"><style>
+  /* a pergunta: cartela central no clique 0; do clique 1 em diante sobe e encolhe pra virar cabeçalho */
+  .tit{left:0;width:1920px;top:392px;text-align:center;pointer-events:none}
+  .tit .mv{display:inline-block;transform-origin:50% 0;transition:transform 1.3s var(--entra)}
+  body:not([data-b="0"]) .tit .mv{transform:translate3d(0,-330px,0) scale(.4)}
+
+  /* três colunas altas de vidro, uma por clique. A da vez sobe um degrau e acende; as anteriores assentam */
+  .col{top:232px;width:540px;height:640px;--r:44px;transition:box-shadow .8s var(--fluido)}
+  .col > *{position:absolute}
+  .col.rv.on{transition:opacity .8s var(--fluido) var(--d,0s),filter .9s var(--fluido) var(--d,0s),transform 1.1s var(--entra) var(--d,0s),box-shadow .8s var(--fluido)}
+  .col.rv.on:not(.at){opacity:.84}
+  .col.rv.on.at{transform:translate3d(0,-18px,0);
+    box-shadow:inset 0 0 0 1.5px rgba(186,209,235,.42),inset 0 1px 0 rgba(232,241,251,.4),inset 0 -24px 40px -30px rgba(92,155,234,.3),0 50px 100px -30px rgba(1,5,12,.7),0 0 90px -24px rgba(92,155,234,.5)}
+  .nn{left:38px;top:26px;font-family:var(--sans);font-weight:200;font-size:134px;line-height:.84;letter-spacing:-.06em;font-variant-numeric:lining-nums tabular-nums;color:transparent;
+    background:linear-gradient(180deg,#FFFFFF 12%,var(--frost) 58%,var(--ice) 100%);-webkit-background-clip:text;background-clip:text;padding:0 .05em .05em 0}
+  .ds{left:36px;top:160px;width:468px;height:184px;--r:30px;overflow:hidden}
+  .ds > *{position:absolute}
+  .ds svg{left:0;top:0;width:468px;height:184px}
+  .tx{left:40px;top:376px;width:470px}
+  .tx .hd{font-size:54px;line-height:1.07;font-weight:650;letter-spacing:-.038em;color:var(--tinta);white-space:nowrap}
+  /* a linha de apoio mora no pé da coluna: as três alinham pela base */
+  .sb{left:40px;bottom:40px;width:470px;font-size:32px;line-height:1.24;font-weight:500;letter-spacing:-.018em;color:var(--tinta2)}
+
+  /* 01 · o funil: o ponto que vaza é o único em coral */
+  .gt{transform-box:fill-box;transform-origin:50% 50%}
+  .col.at .gt{animation:pinga 2.4s var(--fluido) infinite;animation-delay:calc(var(--k) * .5s)}
+  @keyframes pinga{0%{transform:translate(-10px,-14px);opacity:0}25%{opacity:.95}100%{transform:translate(12px,18px);opacity:0}}
+  .halo{transform-box:fill-box;transform-origin:50% 50%}
+  .col.at .halo{animation:halo 2.4s ease-in-out infinite}
+  @keyframes halo{0%,100%{transform:scale(.82);opacity:.5}50%{transform:scale(1.12);opacity:1}}
+
+  /* 02 · a régua: uma luz percorre os seis marcos */
+  .anda{left:38px;top:86px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(203,220,238,.22),0 0 22px 4px rgba(203,220,238,.6);opacity:0}
+  .col.at .anda{animation:anda 3.6s linear infinite 1.2s}
+  @keyframes anda{0%{transform:translate3d(0,0,0);opacity:0}8%{opacity:1}88%{opacity:1}100%{transform:translate3d(375px,0,0);opacity:0}}
+
+  /* 03 · o crachá com data e o freio */
+  .pz{background:linear-gradient(180deg,#1B3C69,#132D54);box-shadow:inset 0 0 0 1px rgba(159,190,223,.24),inset 0 1px 0 rgba(214,228,243,.2),0 18px 32px -14px rgba(1,5,12,.7)}
+  .cr{left:34px;top:24px;width:262px;height:136px;border-radius:22px}
+  .cr > *{position:absolute}
+  .cr .furo{left:105px;top:12px;width:52px;height:11px;border-radius:6px;background:#0A1D38;box-shadow:inset 0 1px 2px rgba(1,5,12,.8),0 1px 0 rgba(159,190,223,.16)}
+  .cr .gota{left:20px;top:42px;width:70px;height:70px}
+  .cr .nome{left:108px;top:48px;width:126px;height:15px;border-radius:8px;background:linear-gradient(90deg,#fff,var(--frost))}
+  .cr .dt{left:106px;top:78px;display:flex;align-items:center;gap:9px;height:38px;padding:0 14px 0 9px;border-radius:12px;background:rgba(159,190,223,.12);box-shadow:inset 0 0 0 1px rgba(159,190,223,.2);color:var(--frost)}
+  .cr .dt svg{width:24px;height:24px}
+  .cr .dt i{width:62px;height:10px;border-radius:5px;background:rgba(203,220,238,.6)}
+  .fio{left:302px;top:86px;width:40px;height:10px}
+  .fio i{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;background:rgb(var(--lz));opacity:.5}
+  .fio i + i{left:15px;opacity:.75}
+  .fio i + i + i{left:30px;opacity:1}
+  .fr{left:346px;top:44px;width:96px;height:96px}
+
+  body.direto .palco *{--d:0s !important}
+</style></head>
+<body>
+<div class="palco">
+  <div class="luz deriva" data-in="0" data-out="1" style="left:480px;top:240px;width:960px;height:660px;--o:.3;--t:22s"></div>
+  <div class="luz deriva" data-in="1" style="left:-140px;top:420px;width:900px;height:640px;--o:.2;--t:24s"></div>
+
+  <div class="tit rv" data-in="0" style="--d:.15s">
+    <div class="mv"><div class="h-xl">Segunda-feira,<br><span class="it cor">por onde começar?</span></div></div>
+  </div>
+
+  <!-- 01 -->
+  <div class="col vd rv" data-in="1" data-at="1" style="left:120px;--d:.35s">
+    <div class="nn">01</div>
+    <div class="ds peca rv so-fade" data-in="1" style="--d:.75s">
+      <svg viewBox="0 0 468 184">
+        <defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6BA6EE"/><stop offset="1" stop-color="#2E6FC4"/></linearGradient></defs>
+        <rect x="44" y="20" width="380" height="28" rx="14" fill="url(#fg)"/>
+        <rect x="88" y="59" width="292" height="28" rx="14" fill="url(#fg)" opacity=".86"/>
+        <rect x="88" y="98" width="292" height="28" rx="14" fill="rgb(184,92,92)" opacity=".16"/>
+        <rect x="170" y="98" width="128" height="28" rx="14" fill="url(#fg)" opacity=".62"/>
+        <rect x="186" y="137" width="96" height="28" rx="14" fill="url(#fg)" opacity=".46"/>
+        <circle class="halo" cx="339" cy="112" r="21" fill="rgb(184,92,92)" fill-opacity=".34"/>
+        <circle cx="339" cy="112" r="10" fill="rgb(214,122,122)"/>
+        <circle class="gt" style="--k:0" cx="368" cy="132" r="5.5" fill="rgb(206,116,116)"/>
+        <circle class="gt" style="--k:1" cx="390" cy="150" r="4.5" fill="rgb(206,116,116)" opacity=".8"/>
+        <circle class="gt" style="--k:2" cx="408" cy="165" r="3.5" fill="rgb(206,116,116)" opacity=".6"/>
+      </svg>
+    </div>
+    <div class="tx rv" data-in="1" style="--d:.95s"><div class="hd">Ache o número<br>que dói.</div></div>
+    <div class="sb rv so-fade" data-in="1" style="--d:1.3s">um só</div>
+  </div>
+
+  <!-- 02 -->
+  <div class="col vd rv" data-in="2" data-at="2" style="left:690px;--d:.25s">
+    <div class="nn">02</div>
+    <div class="ds peca rv so-fade" data-in="2" style="--d:.6s">
+      <svg viewBox="0 0 468 184">
+        <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2E6FC4"/><stop offset=".7" stop-color="#5C9BEA"/><stop offset="1" stop-color="#CBDCEE"/></linearGradient></defs>
+        <rect x="44" y="87" width="376" height="10" rx="5" fill="url(#rg)"/>
+        <g fill="#14305A" stroke="#9FBEDF" stroke-width="5">
+          <circle cx="44" cy="92" r="15"/><circle cx="119" cy="92" r="15"/><circle cx="194" cy="92" r="15"/><circle cx="269" cy="92" r="15"/><circle cx="344" cy="92" r="15"/>
+        </g>
+        <circle cx="419" cy="92" r="35" fill="#CBDCEE" fill-opacity=".16"/>
+        <circle cx="419" cy="92" r="21" fill="#FFFFFF"/>
+      </svg>
+      <div class="anda"></div>
+    </div>
+    <div class="tx rv" data-in="2" style="--d:.8s"><div class="hd">Desenhe<br>a régua.</div></div>
+    <div class="sb rv so-fade" data-in="2" style="--d:1.15s">como se você tivesse<br>gente infinita</div>
+  </div>
+
+  <!-- 03 -->
+  <div class="col vd rv" data-in="3" data-at="3" style="left:1260px;--d:.25s">
+    <div class="nn">03</div>
+    <div class="ds peca rv so-fade" data-in="3" style="--d:.6s">
+      <div class="cr pz">
+        <div class="furo"></div>
+        <div class="gota redonda" data-ico="usuario"></div>
+        <div class="nome"></div>
+        <div class="dt"><span data-ico="agenda"></span><i></i></div>
+      </div>
+      <div class="fio"><i></i><i></i><i></i></div>
+      <div class="gota fr" data-ico="escudo"></div>
+    </div>
+    <div class="tx rv" data-in="3" style="--d:.8s"><div class="hd">Dê um dono,<br>uma data<br>e um freio.</div></div>
+    <div class="sb rv so-fade" data-in="3" style="--d:1.15s">antes de dar volume</div>
+  </div>
+</div>
+<script src="assets/kit.js"></script>
+<script>
+V.cena({ beats: 4, on: function(n, prev){ document.body.classList.toggle('direto', prev !== n - 1); } });
+</script>
+</body></html>

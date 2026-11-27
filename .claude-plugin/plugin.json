@@ -1,0 +1,19 @@
+{
+  "name": "keynote-cinematografico",
+  "version": "0.4.0",
+  "description": "Apresentações de palco em web cinematográfico 3D no padrão Viver de IA: método de narrativa (promessa, atos, roteiro, revisão adversarial), cenas standalone com partículas, orquestrador com câmera 3D, régua de telão, QA beat a beat e operação de palco (retomada, salto de cena, ensaio cronometrado)",
+  "author": {
+    "name": "Viver de IA"
+  },
+  "license": "UNLICENSED",
+  "repository": "https://github.com/viverdeia-builder/keynote-cinematografico-plugin",
+  "keywords": [
+    "keynote",
+    "apresentacao",
+    "palestra",
+    "telao",
+    "3d",
+    "particulas",
+    "viver-de-ia"
+  ]
+}

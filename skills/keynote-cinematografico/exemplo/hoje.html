@@ -1,0 +1,102 @@
+<!doctype html><html lang="pt-BR" data-era="manha"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A empresa hoje · Palestra exemplo</title><link rel="stylesheet" href="assets/kit.css"><style>
+  /* clique 0: o faturamento sozinho no centro. clique 1: ele sobe pra esquerda e o time entra ao lado e embaixo */
+  .kk{left:0;width:1920px;top:196px;text-align:center;transition:transform 1.2s var(--entra),opacity .6s var(--fluido)}
+  .fat{left:0;width:1920px;top:262px;display:flex;justify-content:center;pointer-events:none}
+  .fat .mv{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;transition:transform 1.25s var(--entra)}
+  .fat .n{display:flex;align-items:baseline;gap:26px;white-space:nowrap}
+  .fat .n .rs{font-size:120px;font-weight:300;letter-spacing:-.04em;color:var(--tinta2)}
+  .fat .n .numero{font-size:330px}
+  .fat .n .un{font-size:150px;line-height:1}
+  .fat .lg{margin-top:10px;font-size:46px;font-weight:500;letter-spacing:-.024em;color:var(--tinta2)}
+  body[data-b="1"] .kk{transform:translate3d(-450px,-94px,0)}
+  body[data-b="1"] .fat .mv{transform:translate3d(-450px,-70px,0) scale(.62)}
+  /* o time: 60, e cada grupo de pontos é uma pessoa */
+  .tm{left:1120px;top:176px;width:640px;display:flex;flex-direction:column;align-items:center}
+  .tm .n{display:flex;align-items:baseline;gap:22px;white-space:nowrap}
+  .tm .n .numero{font-size:236px}
+  .tm .n .un{font-size:110px;line-height:1}
+  .tm .lg{margin-top:6px;font-size:34px;font-weight:500;letter-spacing:-.02em;color:var(--tinta2)}
+  .pt{left:0;width:1920px;top:822px;text-align:center}
+  /* clique 2: a promessa */
+  .p1{left:0;width:1920px;top:232px;text-align:center;font-size:132px;line-height:1.02;font-weight:700;letter-spacing:-.05em}
+  .p1 .it{font-size:1em}
+  .ch{left:0;width:1920px;top:580px;display:flex;justify-content:center;gap:26px}
+  .ch .it3{width:470px;height:210px;--r:40px;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:0 40px}
+  .ch .it3 b{font-family:var(--mono);font-size:22px;font-weight:500;letter-spacing:.22em;color:var(--ice)}
+  .ch .it3 span{font-size:46px;line-height:1.08;font-weight:620;letter-spacing:-.032em;color:var(--tinta)}
+</style></head>
+<body>
+<div class="palco">
+  <div class="luz deriva" data-in="0" data-out="2" style="left:420px;top:120px;width:1100px;height:760px;--o:.36;--t:23s"></div>
+  <div class="luz deriva" data-in="2" style="left:520px;top:340px;width:900px;height:640px;--o:.3;--t:21s;--dx:-24px"></div>
+
+  <!-- 0 e 1 · o faturamento -->
+  <div class="kick kk rv" data-in="0" data-out="2" style="--d:.15s">alguns anos depois · a Empresa Exemplo</div>
+  <div class="fat rv so-fade" data-in="0" data-out="2" style="--d:.4s">
+    <div class="mv">
+      <div class="n"><span class="rs">R$</span><span class="numero" id="f">0</span><span class="un it cor">milhões</span></div>
+      <div class="lg">de faturamento no ano</div>
+    </div>
+  </div>
+
+  <!-- 1 · o time -->
+  <div class="tm rv da-direita" data-in="1" data-out="2" style="--d:.5s">
+    <div class="n"><span class="numero" id="t">0</span><span class="un it cor">pessoas</span></div>
+  </div>
+  <div class="pt corpo rv so-fade" data-in="1" data-out="2" style="--d:2.6s">cada ponto de luz, uma pessoa do time</div>
+
+  <!-- 2 · a promessa -->
+  <div class="p1 pal" data-in="2" style="--d:.2s">Hoje eu abro a empresa<br><span class="it cor">por dentro.</span></div>
+  <div class="ch">
+    <div class="it3 vd claro rv sobe" data-in="2" style="--d:.9s"><b>01</b><span>O que roda com IA</span></div>
+    <div class="it3 vd claro rv sobe" data-in="2" style="--d:1.15s"><b>02</b><span>O que quebrou</span></div>
+    <div class="it3 vd claro rv sobe" data-in="2" style="--d:1.4s"><b>03</b><span>Por onde começar</span></div>
+  </div>
+</div>
+<script src="assets/kit.js"></script>
+<script>
+/* o time em pontos de luz: 60 contas de vidro (15 x 4), uma por pessoa. Elas acendem junto com o contador.
+   Atrás, uma poeira calma. */
+var N = 4200;
+var POEIRA = V.formas.semente(31).nuvem({ n: N, rx: 2.4, ry: 1.1, rz: 1.3, cor: .35 });
+var corpo = V.corpo({ n: N, seed: 60 });
+var f = document.getElementById('f'), t = document.getElementById('t');
+var beat = 0, vis = 0, COLS = 15, LINS = 4, PX = 62, PY = 58, X0 = 960 - (COLS - 1) * PX / 2, Y0 = 590, luz = [];
+for (var i = 0; i < 60; i++) luz.push(0);
+V.fundo({ corpo: corpo, desenha: function(ctx, tt, dt, F, m){
+  vis += ((beat === 1 ? 1 : 0) - vis) * Math.min(1, dt * 3.2);
+  if (vis < .01) return;
+  var acesos = Math.max(0, Math.min(60, parseInt(t.textContent, 10) || 0)), k = m.k;
+  for (var i = 0; i < 60; i++){
+    luz[i] += ((i < acesos ? 1 : 0) - luz[i]) * Math.min(1, dt * 7);
+    var s = F.p2s(X0 + (i % COLS) * PX, Y0 + Math.floor(i / COLS) * PY), on = luz[i], r = (9 + 3 * on) * k;
+    var resp = .86 + .14 * Math.sin(tt * 1.3 + i * .7);
+    /* a conta apagada: só o aro */
+    ctx.strokeStyle = 'rgba(159,190,223,' + (.2 * vis * (1 - on)).toFixed(3) + ')'; ctx.lineWidth = 1.5 * k;
+    ctx.beginPath(); ctx.arc(s[0], s[1], 9 * k, 0, 6.2832); ctx.stroke();
+    if (on < .02) continue;
+    /* a conta acesa: halo macio e o ponto de luz */
+    var g = ctx.createRadialGradient(s[0], s[1], 0, s[0], s[1], r * 3.2);
+    g.addColorStop(0, 'rgba(159,190,223,' + (.34 * on * vis * resp).toFixed(3) + ')'); g.addColorStop(1, 'rgba(159,190,223,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s[0], s[1], r * 3.2, 0, 6.2832); ctx.fill();
+    var c = ctx.createRadialGradient(s[0] - r * .3, s[1] - r * .35, 0, s[0], s[1], r);
+    c.addColorStop(0, 'rgba(255,255,255,' + (on * vis).toFixed(3) + ')'); c.addColorStop(1, 'rgba(180,206,236,' + (.96 * on * vis).toFixed(3) + ')');
+    ctx.fillStyle = c; ctx.beginPath(); ctx.arc(s[0], s[1], r, 0, 6.2832); ctx.fill();
+  }
+}});
+V.cena({ beats: 3, on: function(n, prev){
+  var segue = prev === n - 1;
+  beat = n;
+  if (n === 0) corpo.vista({ f: POEIRA, cx: 960, cy: 620, R: 900, modo: 'gira', spin: .02, al: .12, zonas: [[240, 180, 1440, 520]] });
+  if (n === 1) corpo.vista({ f: POEIRA, cx: 960, cy: 620, R: 900, modo: 'gira', spin: .02, al: 0 });
+  if (n === 2) corpo.vista({ f: POEIRA, cx: 960, cy: 620, R: 900, modo: 'gira', spin: .02, al: .1, zonas: [[160, 240, 1600, 560]] });
+  /* os contadores: contam só na chegada pela frente; em qualquer outro caminho mostram o valor final */
+  V.para(f); V.para(t);
+  if (n === 0 && prev < 0){ f.textContent = '0'; V.depois(700, function(){ V.conta(f, 40, { dur: 1900 }); }); }
+  else f.textContent = '40';
+  if (n === 1 && segue){ t.textContent = '0'; V.depois(900, function(){ V.conta(t, 60, { dur: 2200 }); }); }
+  else t.textContent = n >= 1 ? '60' : '0';
+}});
+</script>
+</body></html>

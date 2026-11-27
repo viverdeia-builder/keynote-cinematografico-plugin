@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>TITULO DO DECK</title>
+<!-- favicon: aponte pra assets reais do projeto; a aba aparece no telão -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,300..700;1,300..600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{ --ice:#9FBEDF; --frost:#CBDCEE; --navy:#0A1F3B; --spring:cubic-bezier(.34,1.4,.5,1); --mono:'Geist Mono',ui-monospace,monospace; --sans:'Geist',-apple-system,sans-serif; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden;background:#050C18;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  /* palco 3D: as cenas vivem num espaço com profundidade; a troca é um movimento de câmera */
+  #stage3{position:fixed;inset:0;z-index:1;perspective:1350px;perspective-origin:50% 46%}
+  #frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#060d1a;opacity:0;
+    clip-path:circle(141% at 50% 50%);will-change:transform,opacity,filter;
+    transition:opacity .55s ease,transform .8s cubic-bezier(.22,1,.36,1),filter .55s ease,clip-path .6s cubic-bezier(.22,1,.36,1);
+    pointer-events:none}
+  /* opacity !important: depois da 1ª revelação o motor grava style.opacity='1' inline; sem !important a saída não esconderia */
+  #frame.tf-fade-o{opacity:0 !important}
+  #frame.tf-dive-o{opacity:0 !important;transform:translateZ(-520px);filter:blur(7px)}
+  #frame.tf-dive-i{opacity:0 !important;transform:translateZ(400px);filter:blur(9px)}
+  #frame.tf-emerge-o{opacity:0 !important;transform:translateZ(360px);filter:blur(9px)}
+  #frame.tf-emerge-i{opacity:0 !important;transform:translateZ(-500px);filter:blur(7px)}
+  #frame.tf-climb-o{opacity:0 !important;transform:translateY(-11vh) rotateX(9deg) translateZ(-260px)}
+  #frame.tf-climb-i{opacity:0 !important;transform:translateY(12vh) rotateX(-9deg) translateZ(-260px)}
+  #frame.tf-orbit-o{opacity:0 !important;transform:translateX(-7vw) rotateY(-12deg) translateZ(-320px)}
+  #frame.tf-orbit-i{opacity:0 !important;transform:translateX(7vw) rotateY(12deg) translateZ(-320px)}
+  #frame.tf-settle-o{opacity:0 !important;transform:translateZ(-340px)}
+  #frame.tf-settle-i{opacity:0 !important;transform:translateY(-10vh) rotateX(7deg) translateZ(150px)}
+  #frame.tf-punch-o{opacity:0 !important;transform:scale(1.07) translateZ(60px);filter:blur(5px);transition-duration:.22s !important}
+  #frame.tf-punch-i{opacity:0 !important;transform:scale(.94) translateZ(-120px);filter:blur(5px)}
+  /* íris esconde por clip-path, não por opacidade: a revelação circular precisa da cena visível */
+  #frame.tf-iris-i{clip-path:circle(0% at 50% 50%)}
+  #frame.tf-focus-o{clip-path:circle(0% at 50% 50%)}
+  #tfx{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+  .chrome{position:fixed;inset:0;z-index:4;pointer-events:none}
+  .chrome.hidden{display:none}
+  #bar{position:absolute;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--ice),var(--frost));box-shadow:0 0 16px rgba(159,190,223,.5);transition:width .5s var(--spring)}
+  .c-brand{position:absolute;top:clamp(22px,3.4vh,38px);right:clamp(28px,3.4vw,52px);font-family:var(--mono);font-size:clamp(10px,.8vw,13px);letter-spacing:.42em}
+  .c-label{position:absolute;bottom:clamp(20px,2.8vh,32px);left:clamp(40px,5vw,88px);font-family:var(--mono);font-size:clamp(10px,.82vw,13px);letter-spacing:.22em;text-transform:lowercase}
+  .c-counter{position:absolute;bottom:clamp(20px,2.8vh,32px);right:clamp(28px,3.4vw,52px);font-family:var(--mono);font-size:clamp(11px,.82vw,13px);letter-spacing:.22em}
+  .c-counter b{font-weight:500}
+  .nav{position:absolute;bottom:clamp(16px,2.4vh,28px);left:50%;transform:translateX(-50%);display:flex;gap:10px;pointer-events:auto}
+  .nav button{width:40px;height:40px;border-radius:50%;border:1px solid;background:transparent;cursor:pointer;font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;font-family:var(--sans);padding-bottom:2px;opacity:.34;transition:opacity .2s,background .2s,transform .15s var(--spring);-webkit-tap-highlight-color:transparent}
+  .nav button:hover{opacity:1;transform:translateY(-1px)} .nav button:active{transform:scale(.92)}
+  /* o chrome reage ao modo da cena: cena clara pede chrome escuro e vice-versa */
+  body[data-mode="dark"] #bar{background:linear-gradient(90deg,var(--ice),var(--frost))}
+  body[data-mode="dark"] .c-brand{color:rgba(203,220,238,.55)}
+  body[data-mode="dark"] .c-label{color:rgba(159,190,223,.5)}
+  body[data-mode="dark"] .c-counter{color:rgba(159,190,223,.55)} body[data-mode="dark"] .c-counter b{color:var(--frost)}
+  body[data-mode="dark"] .nav button{color:#fff;border-color:rgba(159,190,223,.4)}
+  body[data-mode="dark"] .nav button:hover{background:rgba(159,190,223,.14)}
+  body[data-mode="light"] #bar{background:linear-gradient(90deg,var(--navy),#1E3A5F)}
+  body[data-mode="light"] .c-brand{color:rgba(10,31,59,.4)}
+  body[data-mode="light"] .c-label{color:rgba(10,31,59,.45)}
+  body[data-mode="light"] .c-counter{color:rgba(10,31,59,.5)} body[data-mode="light"] .c-counter b{color:var(--navy)}
+  body[data-mode="light"] .nav button{color:var(--navy);border-color:rgba(10,31,59,.25)}
+  body[data-mode="light"] .nav button:hover{background:rgba(10,31,59,.06)}
+  #hint{position:absolute;bottom:clamp(20px,2.8vh,32px);left:50%;transform:translate(-50%,40px);font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:rgba(159,190,223,.5);z-index:5;opacity:0;transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
+  #hint.show{opacity:1;transform:translate(-50%,0)}
+  /* PALCO: salto de cena (tecla g) e cronômetro de ensaio (tecla t). Ver references/palco.md */
+  #jump{position:fixed;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;padding:clamp(24px,4vh,60px);background:rgba(5,12,24,.86);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .22s ease;pointer-events:none}
+  #jump.on{opacity:1;visibility:visible;pointer-events:auto}
+  #jump .jbox{width:min(1180px,90vw);max-height:84vh;overflow:auto}
+  #jump .jhead{font-family:var(--mono);font-size:clamp(11px,.85vw,14px);letter-spacing:.28em;text-transform:uppercase;color:rgba(159,190,223,.65);margin-bottom:20px;text-align:center}
+  /* auto-fit + teto de coluna: deck de 4 cenas fica centrado, deck de 20 preenche sem esticar */
+  #jump .jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,232px));gap:10px;justify-content:center}
+  #jump button{display:flex;align-items:baseline;gap:11px;text-align:left;padding:15px 17px;border-radius:12px;border:1px solid rgba(159,190,223,.26);background:rgba(159,190,223,.06);color:#fff;font-family:var(--mono);font-size:clamp(12px,.86vw,15px);letter-spacing:.05em;cursor:pointer;transition:border-color .18s,background .18s,transform .12s var(--spring)}
+  #jump button:hover{border-color:var(--ice);background:rgba(159,190,223,.16);transform:translateY(-1px)}
+  #jump button.cur{border-color:var(--frost);background:rgba(203,220,238,.2)}
+  #jump button b{color:var(--ice);font-weight:600;min-width:2.4ch}
+  #clock{position:fixed;top:clamp(22px,3.4vh,38px);left:clamp(28px,3.4vw,52px);z-index:5;font-family:var(--mono);font-size:clamp(11px,.85vw,15px);letter-spacing:.18em;padding:7px 13px;border-radius:9px;border:1px solid rgba(159,190,223,.3);background:rgba(5,12,24,.55);color:var(--frost);display:none}
+  #clock.on{display:block}
+  #clock i{font-style:normal;color:rgba(159,190,223,.55);padding:0 4px}
+  body[data-mode="light"] #clock{border-color:rgba(10,31,59,.22);background:rgba(255,255,255,.65);color:var(--navy)}
+  body[data-mode="light"] #clock i{color:rgba(10,31,59,.45)}
+</style></head>
+<body data-mode="dark">
+<div id="stage3"><iframe id="frame" title="cena" tabindex="-1" scrolling="no"></iframe></div>
+<canvas id="tfx"></canvas>
+
+<div class="chrome hidden" id="chrome">
+  <div id="bar"></div>
+  <div class="c-brand">SUA MARCA</div>
+  <div class="c-label" id="label"></div>
+  <div class="c-counter"><b id="cn">1</b> / <span id="ct">2</span></div>
+  <div class="nav"><button id="prev" aria-label="anterior">‹</button><button id="next" aria-label="próximo">›</button></div>
+</div>
+<div id="hint">setas ou swipe pra avançar · g abre as cenas</div>
+<div id="clock"><span id="ck-t">00:00</span><i>·</i><span id="ck-s">00:00</span></div>
+<div id="jump"><div class="jbox"><div class="jhead">ir para cena · esc fecha</div><div class="jgrid" id="jgrid"></div></div></div>
+
+<script>
+/* ROTEIRO: uma entrada por cena. beats tem que bater com o que a cena implementa em window.__b */
+var SCENES=[
+  {src:'cena-base.html', beats:1, label:'capa',         mode:'dark'},
+  {src:'cena-base.html', beats:2, label:'segunda cena', mode:'dark'}
+];
+var frame=document.getElementById('frame'), chrome=document.getElementById('chrome'),
+    bar=document.getElementById('bar'), labelEl=document.getElementById('label'),
+    cnEl=document.getElementById('cn'), ctEl=document.getElementById('ct'), hint=document.getElementById('hint');
+ctEl.textContent=SCENES.length;
+var si=0, bi=0, started=false, swiped=false;
+function paint(){ var s=SCENES[si]; document.body.dataset.mode=s.mode||'dark'; labelEl.textContent=s.label; cnEl.textContent=(si+1); bar.style.width=((si + (bi+1)/s.beats)/SCENES.length*100)+'%'; savePos(); }
+function setBeatInScene(b){ try{ frame.contentWindow.__b(b); }catch(e){} }
+/* transição = MOVIMENTO DE CÂMERA num espaço 3D de partículas (NUNCA flash de luz nem blackout).
+   Uma entrada por FRONTEIRA de cena, chave = índice maior (vale nos dois sentidos).
+   Escolha pela copy da cena que chega: punch soco · iris revelação · emerge recuo ·
+   dive mergulho · settle assenta · focus estreita · orbit compara · climb degrau ·
+   warp clímax de escala · drift fechamento */
+var TRANS={1:'dive'};
+var TFX={
+  fade:  {o:'tf-fade-o',   i:'tf-fade-o',   w:280},
+  dive:  {o:'tf-dive-o',   i:'tf-dive-i',   w:280, k:[0,0,-1.5,1050,1.35]},
+  warp:  {o:'tf-dive-o',   i:'tf-dive-i',   w:330, k:[0,0,-2.5,1350,1.9]},
+  emerge:{o:'tf-emerge-o', i:'tf-emerge-i', w:280, k:[0,0,1.1,1000,1.15]},
+  drift: {o:'tf-emerge-o', i:'tf-emerge-i', w:380, k:[0,0,.5,1500,.85]},
+  climb: {o:'tf-climb-o',  i:'tf-climb-i',  w:280, k:[0,1.0,-.3,1000,1.25]},
+  orbit: {o:'tf-orbit-o',  i:'tf-orbit-i',  w:280, k:[1.0,0,-.25,1000,1.15]},
+  settle:{o:'tf-settle-o', i:'tf-settle-i', w:270, k:[0,-.9,-.2,950,1.15]},
+  punch: {o:'tf-punch-o',  i:'tf-punch-i',  w:170, k:[0,0,-2.6,620,1.7]},
+  iris:  {o:'tf-fade-o',   i:'tf-iris-i',   w:260, k:[0,0,-.5,850,.75]},
+  focus: {o:'tf-focus-o',  i:'tf-iris-i',   w:460, k:[0,0,-.5,950,.75]}
+};
+var TFALL='tf-fade-o tf-dive-o tf-dive-i tf-emerge-o tf-emerge-i tf-climb-o tf-climb-i tf-orbit-o tf-orbit-i tf-settle-o tf-settle-i tf-punch-o tf-punch-i tf-iris-i tf-focus-o';
+
+/* campo de partículas 3D: streaks acelerando na direção do movimento da câmera */
+var TP=[], TPN=720, tw={run:false};
+(function(){ for(var i=0;i<TPN;i++) TP.push({x:Math.random()*2-1, y:Math.random()*2-1, z:Math.random()}); })();
+function tproj(p,W2,H2){ var s=.72/(.72+p.z*1.9); return [W2+p.x*W2*1.25*s, H2+p.y*H2*1.25*s, s]; }
+function pkick(vx,vy,vz,dur,inten){
+  var c=document.getElementById('tfx');
+  var d=Math.min(window.devicePixelRatio||1,2);
+  c.width=Math.round(innerWidth*d); c.height=Math.round(innerHeight*d);
+  var was=tw.run;
+  tw={run:true, t0:performance.now(), last:performance.now(), dur:dur, vx:vx, vy:vy, vz:vz, inten:inten,
+      ctx:c.getContext('2d'), c:c};
+  if(!was) requestAnimationFrame(tframe);
+}
+function tframe(now){
+  if(!tw.run) return;
+  var el=(now-tw.t0)/tw.dur, x=tw.ctx, c=tw.c;
+  if(el>=1){ tw.run=false; x.clearRect(0,0,c.width,c.height); return; }
+  var dt=Math.min(.05,(now-tw.last)/1000); tw.last=now;
+  var env=Math.sin(Math.PI*el)*tw.inten;
+  x.clearRect(0,0,c.width,c.height);
+  var W2=c.width/2, H2=c.height/2, lw=c.width/1280;
+  for(var i=0;i<TPN;i++){ var p=TP[i];
+    var a=tproj(p,W2,H2), wrapped=false;
+    p.x+=tw.vx*dt*env*.6; p.y+=tw.vy*dt*env*.6; p.z+=tw.vz*dt*env*.55;
+    if(p.z<0){ p.z+=1; p.x=Math.random()*2-1; p.y=Math.random()*2-1; wrapped=true; }
+    if(p.z>1){ p.z-=1; p.x=Math.random()*2-1; p.y=Math.random()*2-1; wrapped=true; }
+    if(p.x>1.35){p.x-=2.7;wrapped=true;} if(p.x<-1.35){p.x+=2.7;wrapped=true;}
+    if(p.y>1.35){p.y-=2.7;wrapped=true;} if(p.y<-1.35){p.y+=2.7;wrapped=true;}
+    if(wrapped) continue; /* pula 1 frame no wrap pra linha não riscar a tela */
+    var b=tproj(p,W2,H2);
+    var al=env*(.08+.5*b[2]); if(al<.012) continue;
+    x.strokeStyle='rgba(190,212,238,'+Math.min(.75,al).toFixed(3)+')';
+    x.lineWidth=(0.6+b[2]*1.6)*lw;
+    x.beginPath(); x.moveTo(a[0],a[1]); x.lineTo(b[0],b[1]); x.stroke();
+  }
+  requestAnimationFrame(tframe);
+}
+function tclean(){ TFALL.split(' ').forEach(function(cl){ frame.classList.remove(cl); }); }
+var loadTok=0; /* guard: se o apresentador navegar rápido, só a última troca vence */
+function loadScene(i,beat,from){
+  var t=TFX[TRANS[Math.max(i, from==null?i:from)]]||TFX.fade;
+  var tok=++loadTok;
+  var apply=function(){ if(tok!==loadTok) return;
+    frame.onload=function(){ if(tok!==loadTok) return;
+      /* usa o beat VIVO bi, não o capturado: a navegação pode ter andado durante o load */
+      try{ frame.contentWindow.__b(bi||0); }catch(e){}
+      tclean(); frame.classList.add(t.i);
+      if(t.i==='tf-iris-i') frame.style.opacity='1';
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ tclean(); frame.style.opacity='1'; }); });
+    }; frame.src=SCENES[i].src+'?embed=1'; };
+  if(frame.getAttribute('src')){
+    if(t.k) pkick.apply(null, t.k);
+    tclean(); frame.classList.add(t.o);
+    setTimeout(apply, t.w);
+  } else apply();
+}
+function goScene(i,beat){ var from=si; splitAt(i); si=Math.max(0,Math.min(SCENES.length-1,i)); bi=beat; loadScene(si,beat,from); paint(); }
+function next(){ if(!started)return; if(bi<SCENES[si].beats-1){ bi++; setBeatInScene(bi); paint(); } else if(si<SCENES.length-1){ goScene(si+1,0); } }
+function prev(){ if(!started)return; if(bi>0){ bi--; setBeatInScene(bi); paint(); } else if(si>0){ goScene(si-1, SCENES[si-1].beats-1); } }
+document.getElementById('prev').addEventListener('click',function(e){e.stopPropagation();prev();});
+document.getElementById('next').addEventListener('click',function(e){e.stopPropagation();next();});
+addEventListener('click',function(e){ if(!started)return; if(swiped){swiped=false;return;}
+  if(jumpOn()){ toggleJump(false); return; }   /* clique no fundo fecha o menu, não avança */
+  if(e.target&&e.target.closest&&e.target.closest('.nav'))return; next(); });
+addEventListener('keydown',function(e){
+  var k=e.key&&e.key.toLowerCase();
+  if(e.key==='Escape'){ toggleJump(false); return; }
+  if(k==='g'){ toggleJump(); return; }           /* salto de cena: a saída de emergência do palco */
+  if(k==='t'){ clock.classList.toggle('on'); return; }  /* cronômetro: ensaio, nunca no telão */
+  if(jumpOn()) return;                           /* com o menu aberto, seta não navega o deck */
+  if(['ArrowRight',' ','PageDown','ArrowDown'].indexOf(e.key)>=0){e.preventDefault();next();}
+  else if(['ArrowLeft','PageUp','ArrowUp'].indexOf(e.key)>=0){e.preventDefault();prev();}
+  else if(e.key==='Home'){goScene(0,0);}
+  else if(e.key==='End'){goScene(SCENES.length-1, SCENES[SCENES.length-1].beats-1);}
+  else if(k==='f'){ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(); }
+});
+var tsx=0,tsy=0;
+addEventListener('touchstart',function(e){ if(e.touches[0]){tsx=e.touches[0].clientX;tsy=e.touches[0].clientY;} },{passive:true});
+addEventListener('touchend',function(e){ if(!started)return; var t=e.changedTouches[0]; if(!t)return; var dx=t.clientX-tsx, dy=t.clientY-tsy; if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)){ swiped=true; if(dx<0)next(); else prev(); setTimeout(function(){swiped=false;},450); } },{passive:true});
+/* ============ PALCO: retomada, salto e cronômetro (references/palco.md) ============
+   Sem isto, um refresh no meio da palestra volta pro slide 1 na frente da plateia. */
+var POSKEY='deckpos:'+location.pathname;
+function savePos(){ try{ sessionStorage.setItem(POSKEY, si+'.'+bi); }catch(e){} }
+function readPos(){ try{
+  var v=(sessionStorage.getItem(POSKEY)||'').split('.'), a=parseInt(v[0],10), b=parseInt(v[1],10);
+  if(isNaN(a)||isNaN(b)||!SCENES[a]) return null;
+  return [a, Math.max(0, Math.min(SCENES[a].beats-1, b))];   /* clampa: o roteiro pode ter mudado */
+}catch(e){ return null; } }
+
+/* salto de cena: recuperação de pane e volta a uma cena no Q&A */
+var jump=document.getElementById('jump'), jgrid=document.getElementById('jgrid');
+SCENES.forEach(function(s,i){
+  var b=document.createElement('button'), n=document.createElement('b'), l=document.createElement('span');
+  n.textContent=(i+1); l.textContent=s.label; b.appendChild(n); b.appendChild(l);
+  b.addEventListener('click',function(e){ e.stopPropagation(); toggleJump(false); goScene(i,0); });
+  jgrid.appendChild(b);
+});
+function jumpOn(){ return jump.classList.contains('on'); }
+function toggleJump(v){
+  var on=(v==null)?!jumpOn():v; jump.classList.toggle('on',on);
+  if(on) for(var i=0;i<jgrid.children.length;i++) jgrid.children[i].classList.toggle('cur', i===si);
+}
+
+/* cronômetro de ensaio: total e tempo na cena atual, mais o parcial de cada cena já deixada */
+var clock=document.getElementById('clock'), ckT=document.getElementById('ck-t'), ckS=document.getElementById('ck-s');
+var t0=0, tScene=0, splits=[];
+function mmss(ms){ var s=Math.max(0,Math.floor(ms/1000));
+  return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+function splitAt(i){ if(!t0||i===si) return;   /* t0 zerado no boot: a 1ª cena não gera parcial falso */
+  splits.push({cena:SCENES[si].label, seg:Math.round((performance.now()-tScene)/1000)});
+  tScene=performance.now(); }
+setInterval(function(){ if(!t0||!clock.classList.contains('on')) return;
+  var now=performance.now(); ckT.textContent=mmss(now-t0); ckS.textContent=mmss(now-tScene); },500);
+
+window.__deck={go:goScene,next:next,prev:prev,jump:toggleJump,
+  get pos(){return si+'.'+bi;}, get total(){return SCENES.length;},
+  get splits(){ return splits.concat([{cena:SCENES[si].label, seg:Math.round((performance.now()-tScene)/1000)}]); }};
+
+/* GATE: este template não tem senha. Pra plugar um gate, coloque a camada #gate por cima
+   (z-index 99), NÃO chame boot() aqui, e faça o fluxo do gate chamar boot() ao autorizar,
+   com rede de segurança por timeout (setTimeout(boot, 4200)) pra animação nunca travar o deck.
+   Referência completa em references/orquestrador.md, seção 9. */
+function boot(){
+  started=true; chrome.classList.remove('hidden');
+  var p=readPos();                 /* retomada: volta pro ponto exato depois de um refresh */
+  goScene(p?p[0]:0, p?p[1]:0);
+  t0=tScene=performance.now();     /* só depois do goScene acima, pra não gerar parcial falso */
+  setTimeout(function(){ hint.classList.add('show'); },1300);
+  setTimeout(function(){ hint.classList.remove('show'); },6500);
+}
+boot();
+</script>
+</body></html>

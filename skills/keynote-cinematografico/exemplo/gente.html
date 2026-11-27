@@ -1,0 +1,56 @@
+<!doctype html><html lang="pt-BR" data-era="pleno"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E as pessoas · Palestra exemplo</title><link rel="stylesheet" href="assets/kit.css"><style>
+  /* a foto do time: a metade direita de cima a baixo, fundindo no navy pela esquerda (sem filter na imagem) */
+  .ft{left:1160px;top:0;width:760px;height:1080px;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 11%,#000 27%),linear-gradient(180deg,transparent 0%,#000 7%,#000 92%,transparent 100%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 11%,#000 27%),linear-gradient(180deg,transparent 0%,#000 7%,#000 92%,transparent 100%);mask-composite:intersect}
+  .ft img{object-position:50% 86%;transform-origin:50% 0;animation:ken 30s ease-in-out infinite alternate}
+  /* cobre a luz do céu atrás do topo da foto, pra borda de cima fundir no navy e não num clarão */
+  .cob{left:1000px;top:0;width:920px;height:300px;pointer-events:none;background:linear-gradient(180deg,#0A1D3A 0%,rgba(10,29,58,.86) 30%,rgba(10,29,58,0) 100%);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 40%);mask-image:linear-gradient(90deg,transparent 0%,#000 40%)}
+  /* um véu navy leve pra foto morar na paleta; no clique 2 ele fecha e a foto escurece */
+  .ft .veu{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,22,42,.5),rgba(8,22,42,.1) 46%,rgba(8,22,42,.16))}
+  .ft .esc{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,15,30,.9),rgba(6,15,30,.56) 60%,rgba(6,15,30,.5));opacity:0;transition:opacity .9s var(--fluido)}
+  body[data-b="2"] .ft .esc{opacity:1;transition:opacity 1.5s var(--fluido)}
+
+  /* clique 0 · a pergunta */
+  .t0{left:140px;top:330px;width:1000px}
+  /* clique 1 · as duas frases, uma embaixo da outra */
+  .ln{left:140px;width:1010px;display:flex;align-items:flex-start;gap:38px}
+  .ln .gota{width:112px;height:112px;flex:none;margin-top:32px}
+  .ln .h-m{font-size:86px;line-height:1.06;white-space:nowrap}
+  .l1{top:246px}
+  .l2{top:532px}
+  /* clique 2 · a frase de bolso */
+  .t2{left:140px;top:318px;width:1300px;white-space:nowrap}
+  .t2 .h-xxl{font-size:176px}
+  body.direto .palco *{--d:0s !important}
+</style></head>
+<body>
+<div class="palco">
+  <div class="luz deriva" data-in="0" style="left:-180px;top:260px;width:980px;height:760px;--o:.26;--t:24s"></div>
+
+  <div class="cob"></div>
+  <div class="foto ft rv assenta" data-in="0" style="--d:.1s"><img src="assets/fotos/foto-time.jpg" alt=""><div class="veu"></div><div class="esc"></div></div>
+
+  <!-- 0 -->
+  <div class="t0 h-xxl pal" data-in="0" data-out="1" style="--d:.6s">E as<br><span class="it cor">pessoas?</span></div>
+
+  <!-- 1 -->
+  <div class="ln l1 rv de-lado" data-in="1" data-out="2" style="--d:.2s">
+    <div class="gota" data-ico="time"></div>
+    <div class="h-m">Pessoas cuidam<br>do que é humano.</div>
+  </div>
+  <div class="ln l2 rv de-lado" data-in="1" data-out="2" style="--d:.75s">
+    <div class="gota" data-ico="repete"></div>
+    <div class="h-m"><span class="it cor">A IA cuida de tudo<br>que é repetido.</span></div>
+  </div>
+
+  <!-- 2 -->
+  <div class="t2 pal" data-in="2" style="--d:.45s"><div class="h-xxl">A IA faz.<br><span class="it cor">Você decide.</span></div></div>
+</div>
+<script src="assets/kit.js"></script>
+<script>
+V.cena({ beats: 3, on: function(n, prev){ document.body.classList.toggle('direto', prev !== n - 1); } });
+</script>
+</body></html>

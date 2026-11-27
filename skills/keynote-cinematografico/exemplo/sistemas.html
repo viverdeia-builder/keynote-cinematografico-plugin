@@ -1,0 +1,204 @@
+<!doctype html><html lang="pt-BR" data-era="dia"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistemas feitos em casa · Palestra exemplo</title><link rel="stylesheet" href="assets/kit.css"><style>
+  body.direto .palco *{--d:0s !important}
+  .kk{left:0;width:1920px;top:92px;text-align:center}
+  .tt{left:0;width:1920px;top:132px;text-align:center;font-size:74px;line-height:1.14;font-weight:700;letter-spacing:-.04em;color:var(--tinta);white-space:nowrap}
+
+  /* quatro sistemas: janelas de alturas diferentes, apoiadas na mesma linha; o nome grande embaixo */
+  .sis{bottom:calc(1080px - 688px)}
+  .sis .jn{position:relative;border-radius:22px;transition:opacity .8s var(--fluido),filter .8s var(--fluido),transform 1.2s var(--entra)}
+  .sis .nm{position:absolute;left:4px;top:calc(100% + 26px);font-size:40px;line-height:1.1;font-weight:660;letter-spacing:-.032em;color:var(--tinta);white-space:nowrap;transition:opacity .6s var(--fluido)}
+  .sis .nm small{display:block;margin-top:8px;font-size:28px;font-weight:450;letter-spacing:-.016em;color:var(--tinta2)}
+  body[data-b="1"] .sis .jn{opacity:.5}
+  body[data-b="2"] .sis .jn{opacity:.15;filter:blur(5px);transform:scale(.96)}
+  body[data-b="2"] .sis .nm{opacity:0}
+  .jn .topo{height:40px;gap:7px;padding:0 16px}
+  .jn .topo i{width:10px;height:10px}
+  .jn .topo b{flex:none;margin-left:14px;width:44%;height:16px;border-radius:8px;background:rgba(159,190,223,.07)}
+
+  /* o desenho de cada interface: só formas, nenhum texto */
+  .ui{position:relative}
+  .ui i{position:absolute;display:block;border-radius:4px;background:rgba(159,190,223,.18)}
+  .ui .f{background:rgba(159,190,223,.09)}
+  .ui .cl{background:rgba(222,233,246,.72)}
+  .ui .az{background:rgb(var(--dado))}
+  .ui .az2{background:rgba(var(--dado),.26)}
+  .ui .gz{background:linear-gradient(135deg,rgba(var(--dado2),.95),rgba(var(--dado),.62))}
+  .ui .cd{background:rgba(159,190,223,.055);box-shadow:inset 0 0 0 1px rgba(159,190,223,.11);border-radius:10px}
+  .ui .lat{background:rgba(4,10,22,.42);border-radius:0;box-shadow:inset -1px 0 0 rgba(159,190,223,.08)}
+  .ui .rd{border-radius:50%}
+  .ui .av{border-radius:50%;background:linear-gradient(150deg,var(--frost),var(--steel))}
+  .ui .sala{background:rgba(3,8,18,.62);box-shadow:inset 0 0 0 1px rgba(159,190,223,.16);border-radius:14px}
+  .ui .tl{background:rgba(159,190,223,.075);border-radius:10px}
+  .ui .tl.fala{box-shadow:inset 0 0 0 2px rgb(var(--dado))}
+  .ui .sel{box-shadow:inset 0 0 0 2px rgb(var(--dado));background:rgba(var(--dado),.16)}
+  .ui .br{background:rgba(255,255,255,.9)}
+  .ui .br2{background:rgba(255,255,255,.5)}
+  .ui .br3{background:rgba(255,255,255,.24)}
+  .ui svg{position:absolute}
+
+  /* clique 1 · os números, em vidro de destaque, sobre as janelas */
+  .sl{display:flex;justify-content:center;pointer-events:none}
+  .sl .v{display:flex;flex-direction:column;align-items:center;padding:20px 38px 26px;--r:36px;white-space:nowrap}
+  .sl .l1{display:flex;align-items:baseline;gap:14px}
+  .sl .n{font-size:112px;line-height:.92;font-weight:250;letter-spacing:-.05em;font-variant-numeric:lining-nums tabular-nums;color:#fff}
+  .sl .u{font-size:50px;line-height:1;font-style:italic;font-weight:330;letter-spacing:-.024em;color:var(--frost)}
+  .sl .l2{margin-top:12px;font-size:30px;line-height:1;font-weight:520;letter-spacing:-.016em;color:#fff}
+
+  /* clique 2 · a frase */
+  .fz{left:0;width:1920px;top:362px;text-align:center;font-size:116px;line-height:1.1;font-weight:720;letter-spacing:-.046em;color:var(--tinta);white-space:nowrap}
+</style></head>
+<body>
+<div class="palco">
+  <div class="luz deriva" data-in="0" data-out="2" style="left:-180px;top:380px;width:900px;height:700px;--o:.2;--t:24s"></div>
+  <div class="luz deriva" data-in="2" style="left:420px;top:230px;width:1080px;height:640px;--o:.26;--t:22s;--dx:-24px"></div>
+
+  <div class="kk kick rv so-fade" data-in="0" data-out="2" style="--d:.1s">andar 2 · sistemas</div>
+  <div class="tt pal" data-in="0" data-out="2" style="--d:.25s">Tudo isso foi construído <span class="it cor">conversando com a IA.</span></div>
+
+  <!-- 1 · a plataforma: menu lateral e cartões de aula -->
+  <div class="sis rv sobe" data-in="0" style="left:140px;width:370px;--d:.7s">
+    <div class="jan jn">
+      <div class="topo"><i></i><i></i><i></i><b></b></div>
+      <div class="ui" style="height:330px">
+        <i class="lat" style="left:0;top:0;width:74px;height:330px"></i>
+        <i class="az" style="left:23px;top:18px;width:28px;height:28px;border-radius:8px"></i>
+        <i style="left:20px;top:76px;width:16px;height:16px;border-radius:5px"></i><i class="f" style="left:42px;top:81px;width:20px;height:6px"></i>
+        <i class="az2" style="left:9px;top:105px;width:56px;height:34px;border-radius:10px"></i>
+        <i class="cl" style="left:20px;top:114px;width:16px;height:16px;border-radius:5px"></i><i class="cl" style="left:42px;top:119px;width:16px;height:6px"></i>
+        <i style="left:20px;top:152px;width:16px;height:16px;border-radius:5px"></i><i class="f" style="left:42px;top:157px;width:20px;height:6px"></i>
+        <i style="left:20px;top:190px;width:16px;height:16px;border-radius:5px"></i><i class="f" style="left:42px;top:195px;width:14px;height:6px"></i>
+        <i style="left:20px;top:228px;width:16px;height:16px;border-radius:5px"></i><i class="f" style="left:42px;top:233px;width:20px;height:6px"></i>
+        <i class="av" style="left:23px;top:284px;width:28px;height:28px"></i>
+
+        <i style="left:92px;top:22px;width:104px;height:10px"></i>
+        <i class="f" style="left:272px;top:17px;width:80px;height:20px;border-radius:10px"></i>
+        <i class="gz" style="left:92px;top:54px;width:260px;height:104px;border-radius:12px"></i>
+        <i class="br rd" style="left:108px;top:82px;width:36px;height:36px"></i>
+        <svg viewBox="0 0 12 12" style="left:121px;top:94px;width:12px;height:12px"><path d="M2 .8v10.4L11 6z" fill="#2A63B4"/></svg>
+        <i class="br" style="left:158px;top:84px;width:110px;height:10px"></i>
+        <i class="br2" style="left:158px;top:104px;width:74px;height:7px"></i>
+        <i class="br3" style="left:108px;top:138px;width:228px;height:5px"></i><i class="br" style="left:108px;top:138px;width:138px;height:5px"></i>
+        <i style="left:92px;top:176px;width:76px;height:8px"></i>
+
+        <i class="cd" style="left:92px;top:198px;width:78px;height:116px"></i>
+        <i class="az2" style="left:98px;top:204px;width:66px;height:46px;border-radius:7px"></i>
+        <i style="left:100px;top:262px;width:50px;height:7px"></i><i class="f" style="left:100px;top:276px;width:34px;height:6px"></i>
+        <i class="f" style="left:100px;top:296px;width:62px;height:4px"></i><i class="az" style="left:100px;top:296px;width:44px;height:4px"></i>
+        <i class="cd" style="left:183px;top:198px;width:78px;height:116px"></i>
+        <i class="f" style="left:189px;top:204px;width:66px;height:46px;border-radius:7px"></i>
+        <i style="left:191px;top:262px;width:42px;height:7px"></i><i class="f" style="left:191px;top:276px;width:52px;height:6px"></i>
+        <i class="f" style="left:191px;top:296px;width:62px;height:4px"></i><i class="az" style="left:191px;top:296px;width:22px;height:4px"></i>
+        <i class="cd" style="left:274px;top:198px;width:78px;height:116px"></i>
+        <i class="f" style="left:280px;top:204px;width:66px;height:46px;border-radius:7px"></i>
+        <i style="left:282px;top:262px;width:54px;height:7px"></i><i class="f" style="left:282px;top:276px;width:30px;height:6px"></i>
+        <i class="f" style="left:282px;top:296px;width:62px;height:4px"></i><i class="az" style="left:282px;top:296px;width:10px;height:4px"></i>
+      </div>
+    </div>
+    <div class="nm">A plataforma</div>
+  </div>
+
+  <!-- 2 · o sistema de vendas: o funil em colunas e a sala de reunião dentro -->
+  <div class="sis rv sobe" data-in="0" style="left:530px;width:470px;--d:.85s">
+    <div class="jan jn">
+      <div class="topo"><i></i><i></i><i></i><b></b></div>
+      <div class="ui" style="height:378px">
+        <i class="az2" style="left:18px;top:16px;width:58px;height:18px;border-radius:9px"></i>
+        <i class="f" style="left:84px;top:16px;width:46px;height:18px;border-radius:9px"></i>
+        <i class="f" style="left:138px;top:16px;width:46px;height:18px;border-radius:9px"></i>
+
+        <!-- coluna 1 -->
+        <i style="left:18px;top:54px;width:40px;height:7px"></i><i class="f rd" style="left:74px;top:51px;width:12px;height:12px"></i>
+        <i class="cd" style="left:18px;top:74px;width:68px;height:38px"></i><i style="left:27px;top:84px;width:40px;height:6px"></i><i class="f" style="left:27px;top:96px;width:24px;height:5px"></i>
+        <i class="cd" style="left:18px;top:120px;width:68px;height:38px"></i><i style="left:27px;top:130px;width:32px;height:6px"></i><i class="f" style="left:27px;top:142px;width:28px;height:5px"></i>
+        <i class="cd" style="left:18px;top:166px;width:68px;height:38px"></i><i style="left:27px;top:176px;width:44px;height:6px"></i><i class="f" style="left:27px;top:188px;width:20px;height:5px"></i>
+        <i class="cd" style="left:18px;top:212px;width:68px;height:38px"></i><i style="left:27px;top:222px;width:36px;height:6px"></i><i class="f" style="left:27px;top:234px;width:26px;height:5px"></i>
+        <i class="cd" style="left:18px;top:258px;width:68px;height:38px"></i><i style="left:27px;top:268px;width:42px;height:6px"></i><i class="f" style="left:27px;top:280px;width:22px;height:5px"></i>
+        <i class="cd" style="left:18px;top:304px;width:68px;height:38px"></i><i style="left:27px;top:314px;width:30px;height:6px"></i><i class="f" style="left:27px;top:326px;width:28px;height:5px"></i>
+        <!-- coluna 2 -->
+        <i style="left:96px;top:54px;width:34px;height:7px"></i><i class="f rd" style="left:152px;top:51px;width:12px;height:12px"></i>
+        <i class="cd" style="left:96px;top:74px;width:68px;height:38px"></i><i style="left:105px;top:84px;width:38px;height:6px"></i><i class="f" style="left:105px;top:96px;width:26px;height:5px"></i>
+        <i class="cd" style="left:96px;top:120px;width:68px;height:38px"></i><i style="left:105px;top:130px;width:44px;height:6px"></i><i class="f" style="left:105px;top:142px;width:20px;height:5px"></i>
+        <i class="cd" style="left:96px;top:166px;width:68px;height:38px"></i><i style="left:105px;top:176px;width:30px;height:6px"></i><i class="f" style="left:105px;top:188px;width:28px;height:5px"></i>
+        <i class="cd" style="left:96px;top:212px;width:68px;height:38px"></i><i style="left:105px;top:222px;width:40px;height:6px"></i><i class="f" style="left:105px;top:234px;width:22px;height:5px"></i>
+        <!-- coluna 3: a reunião que está acontecendo -->
+        <i style="left:174px;top:54px;width:42px;height:7px"></i><i class="az rd" style="left:230px;top:51px;width:12px;height:12px"></i>
+        <i class="cd sel" style="left:174px;top:74px;width:68px;height:38px"></i><i class="cl" style="left:183px;top:84px;width:40px;height:6px"></i><i class="az" style="left:183px;top:96px;width:26px;height:5px"></i>
+        <i class="cd" style="left:174px;top:120px;width:68px;height:38px"></i><i style="left:183px;top:130px;width:34px;height:6px"></i><i class="f" style="left:183px;top:142px;width:24px;height:5px"></i>
+
+        <!-- a sala de reunião -->
+        <i class="sala" style="left:256px;top:48px;width:198px;height:312px"></i>
+        <i class="az rd" style="left:270px;top:63px;width:9px;height:9px"></i><i style="left:286px;top:64px;width:62px;height:7px"></i>
+        <i class="f" style="left:402px;top:60px;width:38px;height:14px;border-radius:7px"></i>
+        <i class="tl fala" style="left:268px;top:86px;width:84px;height:88px"></i><i class="av" style="left:290px;top:102px;width:40px;height:40px"></i><i class="cl" style="left:292px;top:154px;width:36px;height:5px"></i>
+        <i class="tl" style="left:358px;top:86px;width:84px;height:88px"></i><i class="av" style="left:380px;top:102px;width:40px;height:40px;opacity:.8"></i><i style="left:382px;top:154px;width:36px;height:5px"></i>
+        <i class="tl" style="left:268px;top:180px;width:84px;height:88px"></i><i class="av" style="left:290px;top:196px;width:40px;height:40px;opacity:.66"></i><i style="left:292px;top:248px;width:36px;height:5px"></i>
+        <i class="tl" style="left:358px;top:180px;width:84px;height:88px"></i><i class="av" style="left:380px;top:196px;width:40px;height:40px;opacity:.54"></i><i style="left:382px;top:248px;width:36px;height:5px"></i>
+        <i class="az rd" style="left:288px;top:288px;width:28px;height:28px"></i>
+        <i class="rd" style="left:324px;top:288px;width:28px;height:28px"></i>
+        <i class="rd" style="left:360px;top:288px;width:28px;height:28px"></i>
+        <i class="rd" style="left:396px;top:288px;width:28px;height:28px"></i>
+        <i class="f" style="left:296px;top:334px;width:118px;height:6px"></i>
+      </div>
+    </div>
+    <div class="nm">O sistema de vendas,<small>com a sala de reunião dentro</small></div>
+  </div>
+
+  <!-- 3 · o painel de gestão: indicadores e a curva -->
+  <div class="sis rv sobe" data-in="0" style="left:1020px;width:370px;--d:1s">
+    <div class="jan jn">
+      <div class="topo"><i></i><i></i><i></i><b></b></div>
+      <div class="ui" style="height:318px">
+        <i style="left:18px;top:20px;width:96px;height:10px"></i>
+        <i class="f" style="left:284px;top:15px;width:68px;height:20px;border-radius:10px"></i>
+        <i class="cd" style="left:18px;top:50px;width:105px;height:78px"></i>
+        <i class="f" style="left:30px;top:64px;width:46px;height:6px"></i><i class="cl" style="left:30px;top:80px;width:62px;height:17px;border-radius:5px"></i><i class="az" style="left:30px;top:107px;width:32px;height:9px;border-radius:5px"></i>
+        <i class="cd" style="left:132px;top:50px;width:105px;height:78px"></i>
+        <i class="f" style="left:144px;top:64px;width:38px;height:6px"></i><i class="cl" style="left:144px;top:80px;width:48px;height:17px;border-radius:5px"></i><i class="az" style="left:144px;top:107px;width:26px;height:9px;border-radius:5px"></i>
+        <i class="cd" style="left:247px;top:50px;width:105px;height:78px"></i>
+        <i class="f" style="left:259px;top:64px;width:52px;height:6px"></i><i class="cl" style="left:259px;top:80px;width:70px;height:17px;border-radius:5px"></i><i style="left:259px;top:107px;width:30px;height:9px;border-radius:5px"></i>
+        <i class="cd" style="left:18px;top:140px;width:334px;height:162px"></i>
+        <i class="f" style="left:32px;top:154px;width:70px;height:7px"></i>
+        <svg viewBox="0 0 334 162" style="left:18px;top:140px;width:334px;height:162px">
+          <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(92,155,234)" stop-opacity=".46"/><stop offset="1" stop-color="rgb(92,155,234)" stop-opacity="0"/></linearGradient></defs>
+          <path d="M16 126C40 122 52 104 76 106S112 84 136 86 170 96 192 76 232 68 252 52 292 44 314 28V146H16z" fill="url(#ga)"/>
+          <path d="M16 126C40 122 52 104 76 106S112 84 136 86 170 96 192 76 232 68 252 52 292 44 314 28" fill="none" stroke="rgb(92,155,234)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M16 136C46 134 70 128 100 126S150 118 180 116 250 104 314 98" fill="none" stroke="rgba(159,190,223,.36)" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7"/>
+          <circle cx="314" cy="28" r="9" fill="rgba(92,155,234,.3)"/><circle cx="314" cy="28" r="4.5" fill="#fff"/>
+        </svg>
+      </div>
+    </div>
+    <div class="nm">O painel de gestão</div>
+  </div>
+
+  <!-- 4 · o blog: a lista de artigos -->
+  <div class="sis rv sobe" data-in="0" style="left:1410px;width:370px;--d:1.15s">
+    <div class="jan jn">
+      <div class="topo"><i></i><i></i><i></i><b></b></div>
+      <div class="ui" style="height:354px">
+        <i class="az" style="left:18px;top:16px;width:22px;height:22px;border-radius:6px"></i>
+        <i class="f" style="left:234px;top:24px;width:30px;height:6px"></i><i class="f" style="left:278px;top:24px;width:30px;height:6px"></i><i class="f" style="left:322px;top:24px;width:30px;height:6px"></i>
+        <i class="gz" style="left:18px;top:56px;width:334px;height:96px;border-radius:12px;opacity:.72"></i>
+        <i class="cl" style="left:18px;top:166px;width:244px;height:11px"></i>
+        <i class="cl" style="left:18px;top:185px;width:160px;height:11px"></i>
+        <i class="f" style="left:18px;top:216px;width:52px;height:36px;border-radius:8px"></i><i style="left:84px;top:222px;width:230px;height:9px"></i><i class="f" style="left:84px;top:240px;width:120px;height:6px"></i>
+        <i class="f" style="left:18px;top:264px;width:52px;height:36px;border-radius:8px"></i><i style="left:84px;top:270px;width:196px;height:9px"></i><i class="f" style="left:84px;top:288px;width:140px;height:6px"></i>
+        <i class="f" style="left:18px;top:312px;width:52px;height:36px;border-radius:8px"></i><i style="left:84px;top:318px;width:250px;height:9px"></i><i class="f" style="left:84px;top:336px;width:104px;height:6px"></i>
+      </div>
+    </div>
+    <div class="nm">O blog</div>
+  </div>
+
+  <!-- clique 1 · os números -->
+  <div class="sl" style="left:140px;width:370px;top:424px"><div class="v vd tinto rv pousa" data-in="1" data-out="2" style="--d:.25s"><div class="l1"><span class="n">60</span><span class="u">dias</span></div></div></div>
+  <div class="sl" style="left:530px;width:470px;top:400px"><div class="v vd tinto rv pousa" data-in="1" data-out="2" style="--d:.55s"><div class="l1"><span class="n">3</span><span class="u">noites</span></div></div></div>
+  <div class="sl" style="left:1340px;width:510px;top:394px"><div class="v vd tinto rv pousa" data-in="1" data-out="2" style="--d:.85s"><div class="l1"><span class="n">300</span><span class="u">artigos</span></div><div class="l2">no piloto automático</div></div></div>
+
+  <!-- clique 2 · a frase -->
+  <div class="fz pal" data-in="2" style="--d:.35s">Eu não sei programar.<br><span class="it cor">Eu sei explicar o que eu quero.</span></div>
+</div>
+<script src="assets/kit.js"></script>
+<script>
+V.cena({ beats: 3, on: function(n, prev){ document.body.classList.toggle('direto', prev !== n - 1); } });
+</script>
+</body></html>

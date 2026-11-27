@@ -1,0 +1,159 @@
+<!doctype html><html lang="pt-BR" data-era="dia"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A escala · Palestra exemplo</title><link rel="stylesheet" href="assets/kit.css"><style>
+  /* clique 0: a desproporção é o desenho. Cada ponto vale o mesmo dos dois lados: 4.500 pontos contra 4 */
+  .em{left:132px;top:92px;font-size:56px;line-height:1.1;font-weight:560;letter-spacing:-.03em;color:var(--tinta2)}
+  .nn{left:132px;top:184px;display:flex;align-items:baseline;gap:28px;white-space:nowrap}
+  .nn .numero{font-size:222px}
+  .nn .un{font-size:86px;line-height:1}
+  .nl{left:136px;top:400px;font-size:48px;line-height:1.14;font-weight:560;letter-spacing:-.026em;color:#fff;white-space:nowrap}
+  .tn{left:1400px;top:184px;white-space:nowrap}
+  .tn .numero{font-size:222px;background:linear-gradient(180deg,rgba(203,220,238,.74),rgba(159,190,223,.5));-webkit-background-clip:text;background-clip:text}
+  .tl{left:1404px;top:400px;width:420px;font-size:40px;line-height:1.16;font-weight:500;letter-spacing:-.024em;color:var(--tinta3)}
+
+  /* clique 1: dois fatos, duas faixas de vidro */
+  .fa{width:1560px;height:310px;--r:48px;display:flex;align-items:center;gap:64px;padding:0 64px}
+  .fa.um{left:130px;top:150px}
+  .fa.dois{left:230px;top:500px;justify-content:space-between}
+  .fa .pq{font-size:48px;line-height:1.16;font-weight:500;letter-spacing:-.024em;color:var(--tinta2);white-space:nowrap}
+  .fa .gd{font-size:104px;line-height:1.06;font-weight:700;letter-spacing:-.046em;color:#fff;white-space:nowrap}
+  .fa .ln{display:flex;align-items:center;gap:30px}
+  .fa .selo{height:48px;padding:0 22px;font-size:24px;margin-top:10px}
+  /* o cronômetro: a mão anda 30 segundos e para */
+  .rel{flex:none;width:232px;height:253px}
+  .rel svg{width:100%;height:100%;overflow:visible}
+  .rel .arco{fill:none;stroke:url(#ga);stroke-width:15;stroke-linecap:round;stroke-dasharray:270.2 1000;stroke-dashoffset:270.2;transition:stroke-dashoffset .3s var(--fluido)}
+  .rel .mao{transform-origin:110px 130px;transform:rotate(0deg);transition:transform .3s var(--fluido)}
+  .fa.on .rel .arco{stroke-dashoffset:0;transition:stroke-dashoffset 1.5s var(--entra) calc(var(--d,0s) + .7s)}
+  .fa.on .rel .mao{transform:rotate(180deg);transition:transform 1.5s var(--entra) calc(var(--d,0s) + .7s)}
+  /* cinco reuniões, três acesas */
+  .c3{flex:none;display:flex;gap:18px}
+  .c3 i{width:68px;height:68px;border-radius:50%;background:rgba(159,190,223,.06);box-shadow:inset 0 0 0 2px rgba(159,190,223,.3)}
+  .c3 i::after{content:'';display:block;width:100%;height:100%;border-radius:50%;opacity:0;transition:opacity .3s var(--fluido);
+    background:radial-gradient(circle at 42% 38%,#FFFFFF 0%,#EEF4FB 34%,#CBDCEE 72%,#9FBEDF 100%);box-shadow:0 0 40px 2px rgba(159,190,223,.5)}
+  .fa.on .c3 i.ac::after{opacity:1;transition:opacity .9s var(--fluido) var(--d,0s)}
+
+  /* clique 2: vinte pessoas que não existem contra uma funcionária de IA e quem cuida dela */
+  .t2{left:0;width:1920px;top:84px;text-align:center}
+  .t2 .h-l{font-size:104px;line-height:1.02}
+  .g30{left:385px;top:375px;width:370px;display:grid;grid-template-columns:repeat(5,58px);gap:20px}
+  .g30 i{width:58px;height:58px;border-radius:50%;background:linear-gradient(160deg,rgba(159,190,223,.36),rgba(159,190,223,.13));box-shadow:inset 0 0 0 1.5px rgba(203,220,238,.46),inset 0 1.5px 0 rgba(232,241,251,.34),0 10px 22px -10px rgba(1,5,12,.6);
+    opacity:0;transform:translate3d(0,10px,0);transition:opacity .3s var(--fluido),transform .3s var(--fluido)}
+  .g30.on i{opacity:1;transform:none;transition:opacity .6s var(--fluido) var(--d,0s),transform .8s var(--entra) var(--d,0s)}
+  .s30{left:270px;top:752px;width:600px;display:flex;justify-content:center}
+  .s30 .selo{height:48px;padding:0 24px;font-size:25px}
+  .ana{left:1250px;top:340px;width:200px;height:200px}
+  .ana .gota{width:200px;height:200px;color:#fff;background:radial-gradient(120% 120% at 26% 14%,rgba(232,241,251,.36) 0%,rgba(232,241,251,0) 46%),linear-gradient(150deg,#4A8CDE,#1F56A6);
+    box-shadow:inset 0 0 0 1px rgba(203,220,238,.5),inset 0 2px 0 rgba(232,241,251,.6),0 0 120px -10px rgba(92,155,234,.75),0 30px 60px -20px rgba(1,5,12,.8)}
+  .ana .gota svg{width:46%;height:46%}
+  .lk{left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+  .lk line{stroke:rgba(203,220,238,.78);stroke-width:7;stroke-linecap:round;stroke-dasharray:.1 15.1;animation:flui 1.5s linear infinite}
+  @keyframes flui{to{stroke-dashoffset:-15.2}}
+  .cu{width:76px;height:76px}
+  .cu .gota{width:76px;height:76px}
+  .l2{left:950px;top:742px;width:800px;text-align:center;font-size:46px;line-height:1.16;font-weight:600;letter-spacing:-.03em;color:#fff}
+  .l2 .dim{color:var(--tinta2);font-weight:500}
+
+  body.direto .palco *{--d:0s !important}
+</style></head>
+<body>
+<div class="palco">
+  <div class="luz deriva" data-in="0" data-out="1" style="left:60px;top:380px;width:1300px;height:640px;--o:.34;--t:22s"></div>
+  <div class="luz deriva" data-in="1" data-out="2" style="left:500px;top:200px;width:1000px;height:680px;--o:.24;--t:20s;--dx:-24px"></div>
+  <div class="luz deriva" data-in="2" style="left:950px;top:120px;width:800px;height:700px;--o:.3;--t:21s"></div>
+
+  <!-- 0 · 90 mil contra 80 -->
+  <div class="em rv" data-in="0" data-out="1" style="--d:.1s">Em um mês:</div>
+  <div class="nn rv so-fade" data-in="0" data-out="1" style="--d:.35s"><span class="numero"><span id="n1">90</span> mil</span><span class="un it cor">mensagens</span></div>
+  <div class="nl rv" data-in="0" data-out="1" style="--d:.6s">da Ana</div>
+  <div class="tn rv so-fade" data-in="0" data-out="1" style="--d:.5s"><span class="numero" id="n2">80</span></div>
+  <div class="tl rv" data-in="0" data-out="1" style="--d:.75s">do time, nos casos que pedem gente</div>
+
+  <!-- 1 · rápida e fora do horário -->
+  <div class="fa um vd rv de-lado" data-in="1" data-out="2" style="--d:.15s">
+    <div class="rel"><svg viewBox="0 0 220 240" aria-hidden="true">
+      <defs>
+        <linearGradient id="gc" x1="0" y1="26" x2="0" y2="234" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1D4274"/><stop offset="1" stop-color="#0F2A50"/></linearGradient>
+        <linearGradient id="ga" x1="110" y1="44" x2="150" y2="210" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2E6FC4"/><stop offset=".6" stop-color="#5C9BEA"/><stop offset="1" stop-color="#CBDCEE"/></linearGradient>
+      </defs>
+      <rect x="95" y="2" width="30" height="26" rx="7" fill="#1D4274" stroke="rgba(159,190,223,.34)" stroke-width="1.5"/>
+      <circle cx="110" cy="130" r="104" fill="url(#gc)" stroke="rgba(159,190,223,.34)" stroke-width="1.5"/>
+      <g fill="rgba(159,190,223,.42)">
+        <circle cx="110" cy="44" r="4"/><circle cx="153" cy="55.5" r="4"/><circle cx="184.5" cy="87" r="4"/><circle cx="196" cy="130" r="4"/><circle cx="184.5" cy="173" r="4"/><circle cx="153" cy="204.5" r="4"/>
+        <circle cx="110" cy="216" r="4"/><circle cx="67" cy="204.5" r="4"/><circle cx="35.5" cy="173" r="4"/><circle cx="24" cy="130" r="4"/><circle cx="35.5" cy="87" r="4"/><circle cx="67" cy="55.5" r="4"/>
+      </g>
+      <path class="arco" d="M110 44A86 86 0 0 1 110 216"/>
+      <g class="mao"><rect x="105.5" y="62" width="9" height="78" rx="4.5" fill="#fff"/></g>
+      <circle cx="110" cy="130" r="12" fill="#CBDCEE"/>
+    </svg></div>
+    <div>
+      <div class="pq">Primeira resposta em</div>
+      <div class="ln"><div class="gd">30 segundos.</div><span class="selo">mediana</span></div>
+    </div>
+  </div>
+  <div class="fa dois vd rv da-direita" data-in="1" data-out="2" style="--d:.45s">
+    <div>
+      <div class="gd">3 em cada 5 reuniões</div>
+      <div class="pq" style="margin-top:8px">são marcadas fora do horário comercial.</div>
+    </div>
+    <div class="c3"><i class="ac" style="--d:1.2s"></i><i class="ac" style="--d:1.45s"></i><i class="ac" style="--d:1.7s"></i><i></i><i></i></div>
+  </div>
+
+  <!-- 2 · umas 20 pessoas -->
+  <div class="t2" data-out="9"><div class="h-l pal" data-in="2" style="--d:.15s">Com gente, seria um time de<br><span class="it cor">umas 20 pessoas.</span></div></div>
+  <div class="g30" id="g30" data-in="2"></div>
+  <div class="s30 rv so-fade" data-in="2" style="--d:1.7s"><span class="selo">estimativa interna · de 10 a 35</span></div>
+  <div class="ana rv assenta" data-in="2" style="--d:1.5s"><div class="gota redonda" data-ico="ia"></div></div>
+  <svg class="lk rv so-fade" data-in="2" style="--d:2s" viewBox="0 0 1920 1080" aria-hidden="true">
+    <line x1="1220" y1="610" x2="1282" y2="529"/><line x1="1350" y1="632" x2="1350" y2="552"/><line x1="1480" y1="610" x2="1418" y2="529"/>
+  </svg>
+  <div class="cu rv" data-in="2" style="left:1152px;top:612px;--d:2.1s"><div class="gota redonda" data-ico="usuario"></div></div>
+  <div class="cu rv" data-in="2" style="left:1312px;top:642px;--d:2.2s"><div class="gota redonda" data-ico="usuario"></div></div>
+  <div class="cu rv" data-in="2" style="left:1472px;top:612px;--d:2.3s"><div class="gota redonda" data-ico="usuario"></div></div>
+  <div class="l2 rv" data-in="2" style="--d:2.3s">Ela não trabalha sozinha:<br><span class="dim">tem gente cuidando dela.</span></div>
+</div>
+<script src="assets/kit.js"></script>
+<script>
+/* os vinte do time que não existe: cinco colunas, quatro linhas, um por vez */
+var g30 = document.getElementById('g30');
+for (var q = 0; q < 20; q++){ var p = document.createElement('i'); p.style.setProperty('--d', (.5 + q * .034).toFixed(3) + 's'); g30.appendChild(p); }
+
+/* O campo de luz do clique 0, na mesma escala dos dois lados: cada ponto vale 20 mensagens.
+   90 mil mensagens = 4.500 pontos (150 x 30). 80 mensagens = 4 pontos. Enche junto com o contador. */
+var COLS = 150, LINS = 30, PIT = 7, FX = 136, FY = 524, DUR = 2000;
+var P = [], rnd = V.prng(90), c, r, i;
+for (r = 0; r < LINS; r++) for (c = 0; c < COLS; c++)
+  P.push({ x: FX + 3.5 + c * PIT, y: FY + 3.5 + r * PIT, th: (c + 2 + rnd() * 12) / (COLS + 14), a: 0, ph: rnd() * 6.2832, sp: .6 + rnd() * .9, bb: .7 + rnd() * .3 });
+for (i = 0; i < 4; i++)
+  P.push({ x: 1404 + 3.5 + (i % 2) * PIT, y: FY + 3.5 + Math.floor(i / 2) * PIT, th: .12 + i * .1, a: 0, ph: rnd() * 6.2832, sp: .6 + rnd() * .9, bb: 1 });
+var t0 = -1, cheio = false, vis = 0, alvoVis = 0, LOTES = [], NL = 12;
+while (LOTES.length < NL) LOTES.push([]);
+V.fundo({ desenha: function(ctx, t, dt, F, m){
+  vis += (alvoVis - vis) * (1 - Math.exp(-dt * 4.5));
+  if (vis < .01) return;
+  var p = cheio ? 1 : (t0 < 0 ? 0 : Math.min(1, Math.max(0, (performance.now() - t0) / DUR))), prog = 1 - Math.pow(1 - p, 4);
+  var cor = getComputedStyle(document.documentElement).getPropertyValue('--lz').trim() || '182,207,234', k = m.k, e = 1 - Math.exp(-dt * 9), n, l;
+  for (n = 0; n < P.length; n++){ var d = P[n];
+    d.a += ((prog >= d.th ? 1 : 0) - d.a) * e;
+    if (d.a < .03) continue;
+    var al = d.a * vis * d.bb * (.8 + .2 * Math.sin(t * 1.3 * d.sp + d.ph)); if (al < .03) continue;
+    LOTES[Math.min(NL - 1, Math.floor(al * NL))].push(d.x * k + m.ox, d.y * k + m.oy); }
+  var rp = 2.25 * k;
+  for (l = 0; l < NL; l++){ var arr = LOTES[l]; if (!arr.length) continue;
+    ctx.fillStyle = 'rgba(' + cor + ',' + Math.min(.96, (l + .7) / NL).toFixed(3) + ')'; ctx.beginPath();
+    for (n = 0; n < arr.length; n += 2){ ctx.moveTo(arr[n] + rp, arr[n + 1]); ctx.arc(arr[n], arr[n + 1], rp, 0, 6.2832); }
+    ctx.fill(); arr.length = 0; }
+}});
+
+var n1 = document.getElementById('n1'), n2 = document.getElementById('n2');
+V.cena({ beats: 3, on: function(n, prev){
+  var segue = prev === n - 1;
+  document.body.classList.toggle('direto', !segue);
+  V.para(n1); V.para(n2);
+  alvoVis = n === 0 ? 1 : 0;
+  if (n === 0 && prev < 0){
+    cheio = false; t0 = -1; P.forEach(function(d){ d.a = 0; }); n1.textContent = '0'; n2.textContent = '0';
+    V.depois(800, function(){ t0 = performance.now(); V.conta(n1, 90, { dur: DUR }); V.conta(n2, 80, { dur: DUR * .6 }); });
+  } else { cheio = true; n1.textContent = '90'; n2.textContent = '80'; if (n === 0) P.forEach(function(d){ d.a = 1; }); }
+}});
+</script>
+</body></html>

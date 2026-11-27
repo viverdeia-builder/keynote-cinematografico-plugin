@@ -1,0 +1,124 @@
+<!doctype html><html lang="pt-BR" data-era="dia"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A prova · Palestra exemplo</title><link rel="stylesheet" href="assets/kit.css"><style>
+  /* clique 0: a pergunta no centro, os três selos e as 540 reuniões em pontos (354 + 186) */
+  .tt{left:0;width:1920px;top:116px;text-align:center}
+  .tt .h-xl{font-size:152px}
+  .sl{left:0;width:1920px;top:460px;display:flex;justify-content:center;gap:22px}
+  .sl .chip{height:90px;padding:0 44px;font-size:41px;font-weight:500;letter-spacing:-.022em;color:var(--tinta2)}
+  .sl .chip b{font-weight:640;color:#fff;margin-right:-.02em}
+
+  /* clique 1: duas barras de vidro na altura de cada número (13,6 px por ponto percentual) */
+  .col{top:140px;width:580px;height:600px}
+  .col.a{left:180px}
+  .col.b{left:1160px}
+  .col .bar{position:absolute;left:0;right:0;bottom:0;height:0;overflow:hidden;border-radius:38px 38px 14px 14px;transition:height .45s var(--fluido)}
+  .col.on .bar{height:var(--h);transition:height 1.5s var(--entra) var(--d,0s)}
+  .col.a .bar{background:radial-gradient(90% 34% at 50% 0%,rgba(203,220,238,.30),rgba(203,220,238,0) 100%),linear-gradient(180deg,rgba(92,155,234,.70) 0%,rgba(46,111,196,.44) 52%,rgba(30,74,140,.26) 100%);
+    box-shadow:inset 0 0 0 1px rgba(159,190,223,.36),inset 0 1.5px 0 rgba(232,241,251,.6),0 44px 90px -30px rgba(1,5,12,.75),0 0 110px -20px rgba(92,155,234,.6)}
+  .col.b .bar{background:linear-gradient(180deg,rgba(159,190,223,.13),rgba(159,190,223,.04));box-shadow:inset 0 0 0 1.5px rgba(159,190,223,.3),inset 0 1.5px 0 rgba(214,228,243,.22)}
+  .col .in{position:absolute;left:0;right:0;top:0;height:var(--h);display:flex;flex-direction:column;align-items:center;padding-top:36px}
+  .col .numero{font-size:196px;line-height:.9;white-space:nowrap}
+  .col.b .numero{background:linear-gradient(180deg,rgba(203,220,238,.66),rgba(159,190,223,.46));-webkit-background-clip:text;background-clip:text}
+  .col .lg{margin-top:8px;font-size:41px;line-height:1.1;font-weight:560;letter-spacing:-.026em;color:#fff;white-space:nowrap}
+  .col.b .lg{font-weight:500;color:var(--tinta3)}
+
+  /* a diferença: um degrau de pontos entre o topo de uma barra e o topo da outra */
+  .dg{left:0;top:0;width:1920px;height:1080px}
+  .dg i{position:absolute}
+  .dg .h{height:8px;width:180px;background:radial-gradient(circle,rgba(203,220,238,.82) 0,rgba(203,220,238,.82) 3.1px,transparent 3.9px) 0 0/18px 8px repeat-x}
+  .dg .v{width:8px;height:36px;left:956px;background:radial-gradient(circle,rgba(203,220,238,.82) 0,rgba(203,220,238,.82) 3.1px,transparent 3.9px) 0 0/8px 18px repeat-y}
+  .dg .h.um{left:789px;top:136px}
+  .dg .v.um{top:149px}
+  .dg .v.dois{top:289px;height:18px}
+  .dg .h.dois{left:951px;top:312px}
+  .pt15{left:0;width:1920px;top:192px;display:flex;justify-content:center}
+  .pt15 .chip{height:92px;padding:0 40px;gap:14px;font-size:42px;font-weight:500;letter-spacing:-.022em}
+  .pt15 .chip b{font-size:56px;font-weight:640;letter-spacing:-.04em;color:#fff}
+  .fe{left:0;width:1920px;top:768px;text-align:center}
+
+  body.direto .palco *{--d:0s !important}
+</style></head>
+<body>
+<div class="palco">
+  <div class="luz deriva" data-in="0" data-out="1" style="left:360px;top:420px;width:1200px;height:620px;--o:.3;--t:22s"></div>
+  <div class="luz deriva" data-in="1" style="left:60px;top:60px;width:820px;height:820px;--o:.34;--t:20s;--dx:-22px"></div>
+
+  <!-- 0 · a pergunta -->
+  <div class="tt" data-out="1"><div class="h-xl pal" data-in="0" data-out="1" style="--d:.15s">Como eu sei<br><span class="it cor">que foi ela?</span></div></div>
+  <div class="sl">
+    <span class="chip rv" data-in="0" data-out="1" style="--d:.9s">cinco dias</span>
+    <span class="chip rv" data-in="0" data-out="1" style="--d:1.15s"><b>540</b> reuniões</span>
+    <span class="chip rv" data-in="0" data-out="1" style="--d:1.4s">dois grupos</span>
+  </div>
+
+  <!-- 1 · os dois números -->
+  <div class="col a" data-in="1" style="--h:600px;--d:.25s">
+    <div class="bar"><div class="in"><div class="numero" id="na">44,1%</div><div class="lg">com a régua inteira</div></div></div>
+  </div>
+  <div class="col b" data-in="1" style="--h:424px;--d:.45s">
+    <div class="bar"><div class="in"><div class="numero" id="nb">31,2%</div><div class="lg">só o mínimo</div></div></div>
+  </div>
+  <div class="dg rv so-fade" data-in="1" style="--d:1.5s"><i class="h um"></i><i class="v um"></i><i class="v dois"></i><i class="h dois"></i></div>
+  <div class="pt15 rv pousa" data-in="1" style="--d:1.7s"><span class="chip cheio"><b>13</b> pontos</span></div>
+  <div class="fe h-m pal" data-in="1" style="--d:2s">Número vence opinião.</div>
+</div>
+<script src="assets/kit.js"></script>
+<script>
+/* As 540 reuniões do teste, um ponto por reunião: 354 no grupo da régua inteira e 186 no grupo do mínimo.
+   Nascem como uma grade só e partem em dois blocos. No clique 1 cada grupo desce pra dentro da sua barra
+   e ficam acesas só as reuniões que aconteceram: 156 de 354 (44,1%) e 58 de 186 (31,2%). */
+var PIT = 18, LIN = 6, Y0 = 677, NA = 354, NB = 186, CA = NA / LIN;
+var MC = 36, MP = 14, MY = 712, LA = Math.ceil(NA / MC), LB = Math.ceil(NB / MC);
+var ACA = Math.round(NA * .441), ACB = Math.round(NB * .312);
+var D = [], rnd = V.prng(540), modo = 'fora', apaga = false, raio = 4.1, i;
+for (i = 0; i < NA + NB; i++){
+  var b = i >= NA, j = b ? i - NA : i;
+  D.push({ b: b, j: j, c: Math.floor(j / LIN), r: j % LIN, x: 960 + (rnd() - .5) * 2300, y: 660 + (rnd() - .5) * 1100, a: 0, sp: .7 + rnd() * .7, ph: rnd() * 6.2832 });
+}
+function alvo(d){
+  if (modo === 'junto') return [159 + (d.b ? CA + d.c : d.c) * PIT, Y0 + d.r * PIT, 1];
+  if (modo === 'dois') return [(d.b ? 1271 : 109) + d.c * PIT, Y0 + d.r * PIT, 1];
+  if (modo === 'barras') return [(d.b ? 1205 : 225) + (d.j % MC) * MP, MY - ((d.b ? LB : LA) - 1 - Math.floor(d.j / MC)) * MP, (!apaga || d.j < (d.b ? ACB : ACA)) ? 1 : .2];
+  return [d.x, d.y, 0];
+}
+var LOTES = [], NL = 12; while (LOTES.length < NL) LOTES.push([]);
+V.fundo({ desenha: function(ctx, t, dt, F, m){
+  var cor = getComputedStyle(document.documentElement).getPropertyValue('--lz').trim() || '182,207,234', k = m.k, n, l;
+  raio += ((modo === 'barras' ? 3.3 : 4.1) - raio) * (1 - Math.exp(-dt * 3));
+  for (n = 0; n < D.length; n++){
+    var d = D[n], q = alvo(d), e = 1 - Math.exp(-dt * 3.4 * d.sp);
+    d.x += (q[0] - d.x) * e; d.y += (q[1] - d.y) * e; d.a += (q[2] - d.a) * (1 - Math.exp(-dt * (q[2] ? 2.4 : 5)));
+    var al = d.a * (.72 + .28 * Math.sin(t * 1.5 * d.sp + d.ph)); if (al < .03) continue;
+    var s = F.p2s(d.x, d.y);
+    LOTES[Math.min(NL - 1, Math.floor(al * NL))].push(s[0], s[1]);
+  }
+  for (l = 0; l < NL; l++){ var arr = LOTES[l]; if (!arr.length) continue;
+    var a = (l + .6) / NL, rh = raio * 1.95 * k, rp = raio * k;
+    ctx.fillStyle = 'rgba(' + cor + ',' + (a * .16).toFixed(3) + ')'; ctx.beginPath();
+    for (n = 0; n < arr.length; n += 2){ ctx.moveTo(arr[n] + rh, arr[n + 1]); ctx.arc(arr[n], arr[n + 1], rh, 0, 6.2832); } ctx.fill();
+    ctx.fillStyle = 'rgba(' + cor + ',' + Math.min(.96, a).toFixed(3) + ')'; ctx.beginPath();
+    for (n = 0; n < arr.length; n += 2){ ctx.moveTo(arr[n] + rp, arr[n + 1]); ctx.arc(arr[n], arr[n + 1], rp, 0, 6.2832); } ctx.fill();
+    arr.length = 0; }
+}});
+
+var na = document.getElementById('na'), nb = document.getElementById('nb');
+V.cena({ beats: 2, on: function(n, prev){
+  var segue = prev === n - 1;
+  document.body.classList.toggle('direto', !segue);
+  V.para(na); V.para(nb);
+  if (n === 0){
+    na.textContent = '0,0%'; nb.textContent = '0,0%'; apaga = false;
+    if (prev < 0){ modo = 'junto'; V.depois(1800, function(){ modo = 'dois'; }); } else modo = 'dois';
+  } else {
+    modo = 'barras';
+    if (segue){ apaga = false; na.textContent = '0,0%'; nb.textContent = '0,0%';
+      V.depois(500, function(){ V.conta(na, 44.1, { dur: 1600, casas: 1, suf: '%' }); });
+      V.depois(700, function(){ V.conta(nb, 31.2, { dur: 1500, casas: 1, suf: '%' }); });
+      V.depois(1300, function(){ apaga = true; }); }
+    else { apaga = true; raio = 3.3;
+      D.forEach(function(d){ var q = alvo(d); d.x = q[0]; d.y = q[1]; d.a = q[2]; });
+      V.conta(na, 44.1, { dur: 0, casas: 1, suf: '%' }); V.conta(nb, 31.2, { dur: 0, casas: 1, suf: '%' }); }
+  }
+}});
+</script>
+</body></html>

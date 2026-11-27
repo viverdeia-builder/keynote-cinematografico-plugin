@@ -1,0 +1,188 @@
+<!doctype html><html lang="pt-BR" data-era="dia"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quatro regras da casa · Palestra exemplo</title><link rel="stylesheet" href="assets/kit.css"><style>
+  body.direto .palco *{--d:0s !important;--d2:0s !important}
+
+  /* o contador 01 a 04: nasce embaixo da cartela e sobe pro canto, onde marca a regra da vez */
+  .cnt{left:140px;top:72px;display:flex;gap:14px;transform-origin:0 0;opacity:0;transition:transform 1.25s var(--entra),opacity .5s var(--fluido)}
+  .cnt.on{opacity:1;transition:transform 1.25s var(--entra),opacity .9s var(--fluido) var(--d,0s)}
+  body[data-b="0"] .cnt{transform:translate3d(595px,678px,0) scale(1.4)}
+  .cnt span{width:70px;font-family:var(--mono);font-size:21px;line-height:1;font-weight:500;letter-spacing:.16em;color:rgba(159,190,223,.56);transition:color .6s var(--fluido)}
+  .cnt span::after{content:'';display:block;margin-top:12px;height:5px;border-radius:3px;background:rgba(159,190,223,.2);transition:background .6s var(--fluido)}
+  .cnt span.ok{color:rgba(203,220,238,.72)}
+  .cnt span.ok::after{background:rgba(159,190,223,.44)}
+  .cnt span.at{color:#fff}
+  .cnt span.at::after{background:linear-gradient(90deg,var(--ice),#fff)}
+
+  /* 0 · a cartela */
+  .k0{left:0;width:1920px;top:258px;text-align:center}
+  .t0{left:0;width:1920px;top:308px;text-align:center;font-size:124px;line-height:1.08;font-weight:720;letter-spacing:-.046em;color:var(--tinta);white-space:nowrap}
+  .s0{left:0;width:1920px;top:628px;text-align:center;font-size:50px;line-height:1.1;font-weight:500;letter-spacing:-.026em;color:var(--tinta2)}
+
+  /* títulos das regras */
+  .rt{font-weight:700;letter-spacing:-.042em;color:var(--tinta);white-space:nowrap}
+
+  /* 1 · a placa: a foto de verdade, grande, à direita */
+  .n1{left:144px;top:246px}
+  .t1{left:140px;top:292px;font-size:112px;line-height:1.02}
+  .l1{left:142px;top:668px;width:600px;font-size:40px;line-height:1.24;font-weight:450;letter-spacing:-.02em;color:var(--tinta2)}
+  .ph{left:840px;top:152px;width:940px;height:705px;--d:.4s}
+
+  /* 2 · o Excel: a planilha em vidro perde a cor e leva o risco de fora de uso */
+  .sh{left:140px;top:204px;width:820px;height:588px;padding:28px;--r:34px}
+  .sh .fx{display:flex;gap:10px;height:54px}
+  .sh .fx span{position:relative;border-radius:12px;background:var(--peca);box-shadow:inset 0 0 0 1px var(--pecab)}
+  .sh .fx .rf{width:112px}
+  .sh .fx .in{flex:1}
+  .sh .fx i{position:absolute;left:20px;top:21px;height:12px;border-radius:6px;background:rgba(159,190,223,.34)}
+  .sh .gd{margin-top:16px;display:grid;grid-template-columns:54px repeat(5,1fr);grid-auto-rows:46px;gap:6px}
+  .sh .gd > div{position:relative;border-radius:9px}
+  .sh .h{background:rgba(159,190,223,.11)}
+  .sh .h i{position:absolute;left:50%;top:50%;width:14px;height:8px;margin:-4px 0 0 -7px;border-radius:4px;background:rgba(159,190,223,.4)}
+  .sh .c{background:rgba(159,190,223,.045);box-shadow:inset 0 0 0 1px rgba(159,190,223,.10)}
+  .sh .c i{position:absolute;left:14px;top:50%;height:10px;margin-top:-5px;border-radius:5px;background:rgba(203,220,238,.46)}
+  .sh .c.nu i{left:auto;right:14px}
+  .sh .c.db i{left:9px;height:24px;margin-top:-12px;border-radius:6px}
+  .sh .c i.az{background:linear-gradient(90deg,rgb(var(--dado2)),rgb(var(--dado)))}
+  .sh .c.sel{box-shadow:inset 0 0 0 3px rgb(var(--dado));background:rgba(var(--dado),.14)}
+  .sh .fx,.sh .gd{transition:opacity .3s,filter .3s}
+  .sh.on .fx,.sh.on .gd{opacity:.66;filter:saturate(0);transition:opacity 1.2s var(--fluido) var(--d2,0s),filter 1.2s var(--fluido) var(--d2,0s)}
+  .sh .risco{position:absolute;left:-26px;top:606px;width:1070px;height:5px;margin-top:-2.5px;border-radius:3px;background:rgb(var(--coral));box-shadow:0 0 24px rgba(var(--coral),.55);
+    transform-origin:0 50%;transform:rotate(-35.64deg) scaleX(0);transition:transform .25s}
+  .sh.on .risco{transform:rotate(-35.64deg) scaleX(1);transition:transform 1s var(--entra) calc(var(--d2,0s) + .3s)}
+  .n2{left:1044px;top:226px}
+  .t2{left:1040px;top:272px;font-size:98px;line-height:1.04}
+  .f2{left:1042px;font-size:44px;line-height:1.1;font-weight:450;letter-spacing:-.024em;color:var(--tinta2);white-space:nowrap}
+  .f2d{left:1040px;top:664px;height:112px;padding:0 40px;--r:30px;display:flex;align-items:center;font-size:43px;font-weight:620;letter-spacing:-.028em;white-space:nowrap}
+
+  /* 3 · o hackathon: dez gargalos numa lista; os três primeiros acendem */
+  .n3{left:144px;top:246px}
+  .t3{left:140px;top:292px;font-size:106px;line-height:1.04}
+  .f3{left:142px;font-size:46px;line-height:1.1;font-weight:450;letter-spacing:-.026em;color:var(--tinta2);white-space:nowrap}
+  .f3 b{font-weight:680;color:#fff}
+  .lst{left:1080px;top:150px;width:700px;padding:26px 28px;--r:34px;display:flex;flex-direction:column;gap:8px}
+  .lst .r{display:flex;align-items:center;gap:18px;height:58px;opacity:0;transform:translate3d(20px,0,0);transition:opacity .3s,transform .3s}
+  .lst.on .r{opacity:1;transform:none;transition:opacity .6s var(--fluido) var(--d,0s),transform .9s var(--entra) var(--d,0s)}
+  .lst .n{flex:none;width:50px;font-family:var(--mono);font-size:26px;font-weight:500;letter-spacing:.1em;color:rgba(159,190,223,.62);transition:color .4s}
+  .lst .tk{position:relative;flex:1;height:58px;border-radius:17px;background:var(--peca);box-shadow:inset 0 0 0 1px var(--pecab);transition:background .4s,box-shadow .4s}
+  .lst .tk i{position:absolute;left:20px;top:21px;height:16px;border-radius:8px;background:rgba(159,190,223,.28);transition:background .4s}
+  .lst .px{position:absolute;right:9px;top:9px;height:40px;padding:0 16px 0 20px;border-radius:999px;display:flex;align-items:center;font-family:var(--mono);font-size:24px;font-weight:600;letter-spacing:.18em;color:var(--navy);
+    background:linear-gradient(135deg,#fff,var(--frost));box-shadow:0 8px 16px -6px rgba(1,5,12,.6);opacity:0;transform:translate3d(10px,0,0);transition:opacity .3s,transform .3s}
+  .lst.on .top .n{color:#fff;transition:color .7s var(--fluido) var(--d2,0s)}
+  .lst.on .top .tk{background:linear-gradient(180deg,rgba(62,124,204,.62),rgba(36,84,156,.74));
+    box-shadow:inset 0 0 0 1px rgba(159,190,223,.36),inset 0 1px 0 rgba(232,241,251,.34),0 0 44px -12px rgba(92,155,234,.7);transition:background .8s var(--fluido) var(--d2,0s),box-shadow .8s var(--fluido) var(--d2,0s)}
+  .lst.on .top .tk i{background:rgba(232,241,251,.92);transition:background .8s var(--fluido) var(--d2,0s)}
+  .lst.on .top .px{opacity:1;transform:none;transition:opacity .6s var(--fluido) calc(var(--d2,0s) + .25s),transform .9s var(--entra) calc(var(--d2,0s) + .25s)}
+
+  /* 4 · a vaga: o cartão da vaga com a prova conferida */
+  .n4{left:0;width:1920px;top:204px;text-align:center}
+  .t4{left:0;width:1920px;top:250px;text-align:center;font-size:122px;line-height:1.1}
+  .vg{left:330px;top:462px;width:1260px;height:240px;--r:40px}
+  .vg > *{position:absolute}
+  .vg .gota{left:44px;top:66px;width:108px;height:108px}
+  .vg .vk{left:184px;top:70px;font-family:var(--mono);font-size:28px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--frost);white-space:nowrap}
+  .vg .ln{left:184px;height:15px;border-radius:8px;background:rgba(159,190,223,.26)}
+  .vg .pv{left:520px;top:38px;width:702px;height:164px;--r:28px;transition:background .5s,box-shadow .5s}
+  .vg .pv > *{position:absolute}
+  .vg .pl{left:38px;top:38px;font-size:38px;line-height:1;font-weight:620;letter-spacing:-.028em;color:var(--tinta);white-space:nowrap}
+  .vg .pv i{left:38px;height:13px;border-radius:7px;background:rgba(159,190,223,.26)}
+  .vg .ck{right:34px;top:34px;width:96px;height:96px;border-radius:28px;display:flex;align-items:center;justify-content:center;color:#fff;
+    background:rgba(159,190,223,.06);box-shadow:inset 0 0 0 2.5px rgba(159,190,223,.34);transition:background .3s,box-shadow .3s}
+  .vg .ck span{display:flex;width:58%;height:58%;opacity:0;transform:scale(.86);transition:opacity .3s,transform .3s}
+  .vg .ck svg{width:100%;height:100%}
+  .vg .ck svg path{stroke-width:3.2}
+  .vg.on .pv{background:rgba(92,155,234,.13);box-shadow:inset 0 0 0 1px rgba(159,190,223,.3);transition:background .8s var(--fluido) var(--d2,0s),box-shadow .8s var(--fluido) var(--d2,0s)}
+  .vg.on .ck{background:linear-gradient(180deg,#4A8BE0,#2A63B4);box-shadow:inset 0 0 0 1px rgba(203,220,238,.4),inset 0 1px 0 rgba(232,241,251,.5),0 0 50px -8px rgba(92,155,234,.75),0 14px 26px -10px rgba(1,5,12,.6);
+    transition:background .6s var(--fluido) var(--d2,0s),box-shadow .6s var(--fluido) var(--d2,0s)}
+  .vg.on .ck span{opacity:1;transform:none;transition:opacity .5s var(--fluido) calc(var(--d2,0s) + .15s),transform .8s var(--entra) calc(var(--d2,0s) + .15s)}
+  .f4{left:0;width:1920px;top:772px;text-align:center;font-size:44px;line-height:1.2;font-weight:450;letter-spacing:-.024em;color:var(--tinta2)}
+</style></head>
+<body>
+<div class="palco">
+  <div class="luz deriva" data-in="0" data-out="1" style="left:420px;top:150px;width:1080px;height:760px;--o:.26;--t:22s"></div>
+  <div class="luz deriva" data-in="1" data-out="4" style="left:-160px;top:420px;width:900px;height:700px;--o:.2;--t:24s"></div>
+  <div class="luz deriva" data-in="4" style="left:460px;top:300px;width:1000px;height:600px;--o:.24;--t:21s;--dx:-24px"></div>
+
+  <div class="cnt" data-in="0" id="cnt" style="--d:1.7s"><span data-at="1">01</span><span data-at="2">02</span><span data-at="3">03</span><span data-at="4">04</span></div>
+
+  <!-- 0 · a cartela -->
+  <div class="k0 kick rv so-fade" data-in="0" data-out="1" style="--d:.15s">antes das ferramentas · a cultura</div>
+  <div class="t0 pal" data-in="0" data-out="1" style="--d:.35s">Ferramenta não muda time.<br><span class="it cor">Hábito muda.</span></div>
+  <div class="s0 rv" data-in="0" data-out="1" style="--d:1.35s">Quatro regras da casa.</div>
+
+  <!-- 1 · a placa -->
+  <div class="n1 reg-n rv so-fade" data-in="1" data-out="2" style="--d:.2s">01</div>
+  <div class="t1 rt pal" data-in="1" data-out="2" style="--d:.3s">Pergunte<br>primeiro<br><span class="it cor">pra IA.</span></div>
+  <div class="l1 rv" data-in="1" data-out="2" style="--d:1.1s">No papel, na porta do escritório.</div>
+  <div class="ph moldura rv assenta" data-in="1" data-out="2"><img src="assets/fotos/foto-placa.jpg" alt=""></div>
+
+  <!-- 2 · o Excel -->
+  <div class="sh vd rv de-lado" data-in="2" data-out="3" style="--d:.2s;--d2:1.4s">
+    <div class="fx"><span class="rf"><i style="width:44px"></i></span><span class="in"><i style="width:210px"></i></span></div>
+    <div class="gd" id="gd"></div>
+    <div class="risco"></div>
+  </div>
+  <div class="n2 reg-n rv so-fade" data-in="2" data-out="3" style="--d:.3s">02</div>
+  <div class="t2 rt pal" data-in="2" data-out="3" style="--d:.4s">A gente proibiu<br><span class="it cor">o Excel.</span></div>
+  <div class="f2 rv" data-in="2" data-out="3" style="top:524px;--d:1.2s">Não porque ele é ruim.</div>
+  <div class="f2 rv" data-in="2" data-out="3" style="top:582px;--d:1.6s">Porque ele é confortável.</div>
+  <div class="f2d vd tinto rv" data-in="2" data-out="3" style="--d:2.1s">Direcionar é tirar a saída fácil.</div>
+
+  <!-- 3 · o hackathon -->
+  <div class="n3 reg-n rv so-fade" data-in="3" data-out="4" style="--d:.2s">03</div>
+  <div class="t3 rt pal" data-in="3" data-out="4" style="--d:.3s">Um dia inteiro<br><span class="it cor">de hackathon.</span></div>
+  <div class="f3 rv" data-in="3" data-out="4" style="top:572px;--d:1s">Dez gargalos da empresa numa lista.</div>
+  <div class="f3 rv" data-in="3" data-out="4" style="top:640px;--d:1.4s">Um dia. Só com IA.</div>
+  <div class="f3 rv" data-in="3" data-out="4" style="top:708px;--d:1.8s">Os três primeiros levam <b>PIX.</b></div>
+  <div class="lst vd rv da-direita" data-in="3" data-out="4" id="lst" style="--d:.3s"></div>
+
+  <!-- 4 · a vaga -->
+  <div class="n4 reg-n rv so-fade" data-in="4" style="--d:.15s">04</div>
+  <div class="t4 rt pal" data-in="4" style="--d:.25s">Vaga só abre <span class="it cor">com prova.</span></div>
+  <div class="vg vd rv assenta" data-in="4" style="--d:.7s;--d2:1.9s">
+    <div class="gota" data-ico="usuario"></div>
+    <div class="vk">vaga aberta</div>
+    <div class="ln" style="top:122px;width:250px"></div>
+    <div class="ln" style="top:152px;width:170px;opacity:.6"></div>
+    <div class="pv peca">
+      <div class="pl">prova de que a IA não faz</div>
+      <i style="top:98px;width:410px"></i>
+      <i style="top:124px;width:300px;opacity:.6"></i>
+      <div class="ck"><span data-ico="check"></span></div>
+    </div>
+  </div>
+  <div class="f4 rv" data-in="4" style="--d:1.2s">O gestor prova por escrito que a IA não faz aquele trabalho.</div>
+</div>
+<script src="assets/kit.js"></script>
+<script>
+function novo(tag, cls){ var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+
+/* a planilha: 8 linhas por 5 colunas, sem texto. Coluna 1 é nome, 2 a 4 são valores, 5 é barra de dado */
+var gd = document.getElementById('gd'), rnd = V.prng(1987);
+for (var r = 0; r < 9; r++) for (var c = 0; c < 6; c++){
+  var cel = novo('div'), b = novo('i');
+  if (r === 0 || c === 0){ cel.className = 'h'; if (r === 0 && c === 0) b = null; }
+  else if (c === 1){ cel.className = 'c'; b.style.width = Math.round(38 + rnd() * 44) + '%'; }
+  else if (c === 5){ cel.className = 'c db'; b.className = 'az'; b.style.width = Math.round(16 + rnd() * 72) + '%'; }
+  else { cel.className = 'c nu'; b.style.width = Math.round(24 + rnd() * 30) + '%'; if (r === 4 && c === 3){ cel.className += ' sel'; b.className = 'az'; } }
+  if (b) cel.appendChild(b); gd.appendChild(cel);
+}
+
+/* a lista do hackathon: dez gargalos, sem texto. Os três primeiros levam o selo */
+var lst = document.getElementById('lst'), LG = [74, 58, 66, 82, 49, 70, 43, 62, 77, 54];
+LG.forEach(function(w, i){
+  var row = novo('div', 'r' + (i < 3 ? ' top' : '')), n = novo('span', 'n'), tk = novo('div', 'tk'), bar = novo('i');
+  n.textContent = (i < 9 ? '0' : '') + (i + 1); bar.style.width = (i < 3 ? w * .78 : w) + '%';
+  row.style.setProperty('--d', (.55 + i * .07).toFixed(2) + 's');
+  if (i < 3) row.style.setProperty('--d2', (2.2 + i * .16).toFixed(2) + 's');
+  tk.appendChild(bar);
+  if (i < 3){ var px = novo('span', 'px'); px.textContent = 'PIX'; tk.appendChild(px); }
+  row.appendChild(n); row.appendChild(tk); lst.appendChild(row);
+});
+
+var marcas = [].slice.call(document.querySelectorAll('#cnt span'));
+V.cena({ beats: 5, on: function(n, prev){
+  document.body.classList.toggle('direto', prev !== n - 1);
+  marcas.forEach(function(m, i){ m.classList.toggle('ok', i + 1 < n); });
+}});
+</script>
+</body></html>

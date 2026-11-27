@@ -1,0 +1,76 @@
+# A régua de novembro de 2026 · o que foi reprovado e o que passou
+
+Lições de novembro de 2026, em sete decks reais (eventos de cliente, aulas, masterclass e palestra de bastidores). Cada item foi uma reprovação dita em palavras pelo dono do deck. Vale pra qualquer apresentador da casa. Ler junto com o SKILL.md, antes de desenhar a primeira tela.
+
+O gabarito vivo é `exemplo/` (uma palestra exemplo fictícia, 26 cenas, com o design aprovado da casa; os números e nomes são inventados, as fotos são lugares marcados para a sua foto). Na dúvida entre duas soluções, faça como o exemplo faz.
+
+## 1. Sempre com movimento
+
+- Deck de palco nasce no formato com movimento: corpo de luz de partículas nas telas-chave e câmera viajando entre as telas. Versão "contida" (só texto entrando sobre fundo) foi reprovada na véspera e custou um dia de retrabalho.
+- Nunca mandar PDF como primeira amostra. Mostrar a apresentação viva, rodando. PDF só no fim, pra arquivo.
+- Formas do corpo de luz sempre concretas (pessoa, ponte, documento, logo), nunca diagrama abstrato nem desenho fofo.
+
+## 2. Troca de tela é câmera, não cortina
+
+- Movimento de câmera em 3D entre dois planos (mergulho, recuo, deslize, degrau, foco), com um rastro de traços finos gelo dando profundidade. Escolhido pelo sentido da história.
+- PROIBIDO: cortina de luz varrendo a tela, bolhas de vidro, mola com quique, flash, escurecer a tela. Foram chamados de "extremamente infantis".
+- O condutor do exemplo usa DUAS molduras: a cena nova nasce por cima da atual, então a tela nunca fica vazia. O fundo (o "céu") mora no condutor e é contínuo; as cenas são transparentes. Copie o `exemplo/index.html` em vez do `templates/orquestrador.html` (que é a anatomia antiga, de uma moldura só).
+
+## 3. Identidade: navy da casa
+
+- Padrão Viver de IA: navy profundo (#0a1c34 a #060d1a), Geist com destaque em itálico leve e degradê gelo (#CBDCEE a #9FBEDF), sobrancelha em Geist Mono maiúscula espaçada, vidro escuro com fio fino.
+- "Identidade nova" significa variação DENTRO do navy (luz, composição, motivo). Céu claro, fonte serifada e cores quentes (âmbar, rosa, laranja) foram reprovados mesmo com o pedido de identidade nova.
+- Texto claro só sobre fundo escuro. Conferir contraste tela a tela.
+- Palestra pra outra marca (cliente, parceiro, evento de terceiros): veste a cor e a tipografia de quem contrata, mas leva junto o motor de partículas e as trocas de câmera.
+- Fontes locais dentro do deck (`assets/fonts`), não CDN: o deck tem que rodar sem internet no evento.
+
+## 4. Fundo limpo, foto grande
+
+- Fundo liso: o navy com um foco de luz suave e grão fino. Sem textura de linhas, ondas ou curvas de nível em todas as telas.
+- Capa: foto do apresentador fundida no fundo ou dentro de um portal/painel navy, título enorme, no máximo um detalhe de luz. Capa só com título e relevo de pontos foi chamada de "feia demais".
+- Foto de gente grande, de cima a baixo, dissolvendo na borda. Nunca cartão pequeno com sombra.
+- Tela de visão geral ou agenda: forma + nome + duas palavras. A frase fica na fala.
+- Títulos em duas vozes (romano claro + itálico na cor de destaque).
+
+## 5. Foto do apresentador
+
+- Escolher pela expressão e postura (bonito, com autoridade, de frente, sorrindo ou composto), nunca pela conveniência técnica (fundo fácil, alta resolução).
+- Foto de palco no meio de uma fala (boca aberta) não serve pra capa. Braços cruzados e rosto sério também não.
+- Primeiro, reaproveitar fotos de decks que o apresentador já aprovou. Foto de fundo escuro vai dentro de painel navy, sem recorte. Nunca figura de camiseta clara sobre fundo claro.
+- Não confiar no próprio gosto: mostrar a escolhida aplicada e duas alternativas, e pedir a palavra do apresentador antes de espalhar pelo deck.
+
+## 6. Ícone e marca
+
+- Sparkle (brilho de quatro pontas) é PROIBIDO. Também: estrela, varinha, raio mágico, robozinho, cérebro, lâmpada pra representar IA. E ícone genérico de biblioteca de traço fino.
+- Iconografia própria, de forma cheia e com peso. A família pronta está em `exemplo/assets/kit.js`.
+- Marca Viver de IA: sempre o monograma oficial em vetor (`monogram-white.svg`) e a assinatura completa (`lockup-white.svg`) da skill viver-de-ia-design. Nunca redesenhar, nunca meio logo, nunca PNG pequeno no telão. A marca entra na casa e nos agentes da casa; pra "IA" em geral, ícone neutro.
+- Tela que fala de ferramenta mostra o logo de verdade, grande, como ícone de aplicativo, com o nome e duas ou três palavras. Cartão de texto com nome e frase foi reprovado.
+
+## 7. Aula e palestra: caso, método desenhado, prática
+
+- Começar pelo garimpo de casos reais da casa, não por tese. "Encheção de linguiça e teoria" foi reprovado.
+- Cada caso: antes, como funciona, o número, e "é o seu caso se".
+- Só exemplos também não basta: a aula precisa de UM método com nome de passos e um framework DESENHADO por passo (diagrama que se monta clique a clique e que a plateia copia), um trilho dos passos no alto das telas práticas e "o método numa página" pra fotografar. Desenhar o método entra no roteiro desde o começo.
+- Toda aula prática leva um mapa de como a solução se monta: a coisa no centro, as peças em volta ligadas por fios, entrando uma por clique.
+
+## 8. Exercício
+
+- Sem relógio na tela. O tempo o apresentador controla falando.
+- Um exercício (no máximo dois), que produz algo que muda a empresa do aluno, não texto genérico. Tem que servir pra turma heterogênea.
+- Antes de soltar a sala: demonstração visual longa (exemplo preenchido aos poucos, caso real ligado ao exemplo, conversa de exemplo na IA, uma troca por clique).
+- Tela de exercício: passos, "o que você leva", QR e o endereço escrito embaixo do QR.
+
+## 9. Chamada pra ação só com destino conferido
+
+- QR, endereço ou "mande tal palavra" só entra na tela depois de conferido de ponta a ponta: ler o QR de volta, abrir o destino, ver se quem recebe está pronto pra aquela mensagem.
+- Se depende de algo que ainda não existe, isso vai no topo do relatório como risco principal, não numa linha no fim. O destino muda por evento: perguntar a cada evento.
+
+## 10. Telão e controles
+
+- Rótulo, contador e setas só aparecem quando o mouse se mexe; com o mouse parado a tela fica limpa (bom pra gravação).
+- Grade de cenas na tecla `g`, cronômetro de ensaio na `t` (nasce desligado), tela cheia na `f`, retomada no ponto exato após recarregar. Tudo isso já está no condutor do exemplo.
+
+## 11. Publicar
+
+- "Publica" já inclui o endereço definitivo e curto (`evento.seudominio.com`), não só o endereço provisório. Conferir no endereço final: senha, ida e volta das cenas, funcionando sem internet depois de carregar.
+- Antes de entregar: procurar sparkle no código e nas imagens, conferir contraste, olhar screenshots das telas com foto e com número grande.

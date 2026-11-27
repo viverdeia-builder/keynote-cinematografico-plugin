@@ -1,0 +1,249 @@
+<!doctype html><html lang="pt-BR" data-era="noite"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>As cicatrizes · Palestra exemplo</title><link rel="stylesheet" href="assets/kit.css"><style>
+  /* ---------- comum às cinco cicatrizes ---------- */
+  .kn{font-family:var(--mono);font-size:30px;line-height:1;font-weight:500;letter-spacing:.2em;color:var(--ice)}
+  /* o coral do deck mora só aqui: o número (ou o detalhe) que mostra o erro */
+  .nc{display:inline-block;font-weight:250;line-height:.86;letter-spacing:-.06em;font-variant-numeric:lining-nums proportional-nums;white-space:nowrap;
+    background:linear-gradient(180deg,#D98A84 0%,#C46A6A 48%,#AE5454 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .04em .05em;margin:0 -.04em -.05em}
+  .fato{font-size:36px;line-height:1.3;font-weight:450;letter-spacing:-.02em;color:var(--tinta2);text-wrap:balance}
+  .fato b{font-weight:620;color:#fff}
+  /* o conserto: a faixa de vidro que fecha cada cicatriz */
+  .cs{left:0;width:1920px;top:770px;display:flex;justify-content:center}
+  .cs .vd{display:flex;align-items:center;gap:20px;height:88px;padding:0 42px 0 16px;--r:44px;white-space:nowrap}
+  .cs .gota{width:56px;height:56px;flex:none}
+  .cs .ck{font-size:36px;font-weight:500;letter-spacing:-.022em;color:var(--ice)}
+  .cs .ct{font-size:40px;font-weight:620;letter-spacing:-.03em;color:#fff;margin-left:-6px}
+
+  /* o trilho das cinco marcas: no alto durante as cicatrizes; no fim desce e vira o registro */
+  .tr5{left:0;width:1920px;top:58px;display:flex;justify-content:center;gap:12px;opacity:0;transform-origin:50% 50%;transition:opacity .5s var(--fluido),transform 1.3s var(--entra)}
+  .tr5.on{opacity:1;transition:opacity .9s var(--fluido) .1s,transform 1.3s var(--entra)}
+  body[data-b="6"] .tr5{transform:translate3d(0,262px,0) scale(1.6)}
+  .mk{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px;border-radius:999px;font-family:var(--mono);font-size:20px;font-weight:500;letter-spacing:.14em;white-space:nowrap;
+    color:rgba(159,190,223,.44);background:rgba(159,190,223,.045);box-shadow:inset 0 0 0 1px rgba(159,190,223,.1);transition:color .6s var(--fluido),background .6s var(--fluido),box-shadow .6s var(--fluido)}
+  .mk b{font-weight:500;color:inherit}
+  .mk .pc{width:8px;height:8px;border-radius:50%;background:rgb(var(--coral));opacity:0;transition:opacity .5s var(--fluido)}
+  .mk .cq{display:flex;width:0;height:20px;opacity:0;overflow:hidden;color:var(--ice);transition:width .5s var(--fluido),opacity .5s var(--fluido)}
+  .mk .cq svg{width:20px;height:20px;flex:none}
+  .mk.cur{color:#fff;background:rgba(159,190,223,.13);box-shadow:inset 0 0 0 1px rgba(203,220,238,.46)}
+  .mk.cur .pc,.mk.ok .pc{opacity:1}
+  .mk.ok{color:var(--frost);background:rgba(159,190,223,.07);box-shadow:inset 0 0 0 1px rgba(159,190,223,.2)}
+  .mk.ok .cq{width:20px;opacity:1}
+
+  /* ---------- 0 · a cartela ---------- */
+  .ca{left:210px;top:120px;width:1500px;height:800px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity 1s var(--fluido);
+    background:radial-gradient(closest-side,rgba(2,6,14,.66),rgba(2,6,14,.36) 56%,rgba(2,6,14,0) 100%)}
+  .ca.on{opacity:1}
+  .a0{left:0;width:1920px;top:318px;text-align:center}
+  .a1{left:0;width:1920px;top:660px;text-align:center;font-size:50px;line-height:1.2;font-weight:500;letter-spacing:-.028em;color:var(--tinta2)}
+
+  /* ---------- 01 · prometeu e não marcou: a conversa e a agenda vazia ---------- */
+  .k1,.k2,.k3,.k4{left:140px;top:158px}
+  .t1{left:136px;top:194px;white-space:nowrap}
+  .d1a{left:140px;top:352px;color:var(--tinta2)}
+  .d1b{left:1034px;top:352px}
+  .cv,.ag{top:424px;height:300px;--r:40px}
+  .cv{left:136px;width:790px}
+  .ag{left:1030px;width:754px}
+  .cv > *,.ag > *{position:absolute}
+  .cab{left:30px;right:30px;top:26px;height:56px;display:flex;align-items:center;gap:16px}
+  .cab .gota{width:56px;height:56px;flex:none}
+  .cab .nm{font-size:32px;font-weight:600;letter-spacing:-.022em;color:#fff}
+  .cab .app{width:46px;height:46px;margin-left:auto}
+  .cv .bl{right:30px;top:137px;height:100px;padding:0 34px;display:flex;align-items:center;border-radius:36px 36px 10px 36px;font-size:38px;font-weight:500;letter-spacing:-.022em;color:#fff;white-space:nowrap;
+    background:linear-gradient(180deg,#3B7BD0,#2A63B4);box-shadow:inset 0 1px 0 rgba(232,241,251,.3),0 14px 28px -12px rgba(1,5,12,.6)}
+  .ag .hr{left:30px;right:30px;height:52px;display:flex;align-items:center;gap:18px}
+  .ag .hr span{width:74px;font-family:var(--mono);font-size:30px;font-weight:500;letter-spacing:.02em;color:var(--frost)}
+  .ag .hr i{flex:1;height:52px;border-radius:16px;background:rgba(159,190,223,.05);box-shadow:inset 0 0 0 1px rgba(159,190,223,.09)}
+  .ag .hr.vz i{background:rgba(var(--coral),.10);box-shadow:none;border:2.5px dashed rgba(var(--coral),.95)}
+  .f1{left:940px;top:606px;width:90px;height:12px}
+  .f1 i{position:absolute;top:0;width:12px;height:12px;border-radius:50%;background:rgb(var(--lz))}
+
+  /* ---------- 02 · o custo por 12: doze barras, oito apagadas ---------- */
+  .t2{left:136px;top:194px}
+  .n12{right:132px;top:136px;display:flex;align-items:baseline;white-space:nowrap}
+  .n12 .nc{font-size:340px}
+  .n12 .xx{font-size:200px;letter-spacing:-.03em;margin-left:.02em}
+  .b12{left:136px;top:458px;width:1648px;height:160px;display:flex;gap:23.43px;align-items:flex-end}
+  .b12 i{flex:1;height:100%;border-radius:20px 20px 8px 8px;transform:scaleY(0);transform-origin:50% 100%;transition:transform .35s var(--fluido)}
+  .b12.on i{transform:none;transition:transform .9s var(--entra) var(--d,0s)}
+  .b12 i.u{background:linear-gradient(180deg,rgba(92,155,234,.80) 0%,rgba(46,111,196,.48) 60%,rgba(30,74,140,.3) 100%);box-shadow:inset 0 0 0 1px rgba(159,190,223,.36),inset 0 1px 0 rgba(232,241,251,.5),0 0 50px -14px rgba(92,155,234,.6)}
+  .b12 i.z{background:rgba(159,190,223,.05);box-shadow:inset 0 0 0 1.5px rgba(159,190,223,.3)}
+  .br{left:693.1px;top:634px;width:1090.9px;height:18px;border:3px solid rgba(159,190,223,.46);border-top:0;border-radius:0 0 14px 14px}
+  .c2t{left:640px;top:664px;width:1144px;text-align:center}
+  .c2t.fato{font-size:40px}
+
+  /* ---------- 03 · o problema errado: a estante enorme com uma fatia acesa ---------- */
+  .t3{left:136px;top:194px;width:990px;font-size:76px;line-height:1.05;font-weight:700;letter-spacing:-.04em;color:#fff}
+  .n3{left:130px;top:372px}
+  .n3 .nc,.n4 .nc{font-size:250px}
+  .c3t{left:138px;top:606px;width:900px}
+  .est{left:1160px;top:146px;width:624px;height:576px;--r:40px;padding:30px 32px 0}
+  .est .cab{position:static;height:56px}
+  .est .pr{margin-top:17px;height:68px;display:flex;align-items:flex-end;gap:9px}
+  .est .pr i{position:relative;flex:1;height:var(--a,56px);border-radius:5px;background:rgba(159,190,223,.07);box-shadow:inset 0 0 0 1px rgba(159,190,223,.17)}
+  .est .pr i.lz::after{content:'';position:absolute;inset:0;border-radius:5px;opacity:0;transition:opacity .3s var(--fluido);
+    background:linear-gradient(180deg,#EEF4FB 0%,#9FBEDF 55%,#5C9BEA 100%);box-shadow:0 0 22px -2px rgba(159,190,223,.75)}
+  .est.on .pr i.lz::after{opacity:1;transition:opacity .6s var(--fluido) var(--d,0s)}
+  .est .tb{height:5px;margin-top:5px;border-radius:3px;background:rgba(159,190,223,.17)}
+
+  /* ---------- 04 · o aviso que não chegava: o alerta dispara e o fio morre antes de alguém ---------- */
+  .t4{left:136px;top:194px;white-space:nowrap}
+  .t4.h-l{font-size:100px}
+  .sn{left:136px;top:415px;width:170px;height:170px}
+  .sn::after{content:'';position:absolute;inset:0;border-radius:50%;animation:pulsa 2.6s var(--fluido) infinite}
+  @keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(var(--coral),.42)}100%{box-shadow:0 0 0 40px rgba(var(--coral),0)}}
+  .f4{left:338px;top:493px;width:450px;height:14px}
+  .f4 i{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:rgb(203,220,238);animation:some 3.3s linear infinite;animation-delay:calc(var(--q) * -.33s)}
+  @keyframes some{0%{transform:translate3d(0,0,0);opacity:0}6%{opacity:1}46%{opacity:.8}100%{transform:translate3d(436px,0,0);opacity:0}}
+  .n4{left:806px;top:388px}
+  .c4t{left:814px;top:612px;width:640px}
+  .cra{left:1528px;top:352px;width:240px;height:300px;border-radius:30px;border:2.5px dashed rgba(159,190,223,.42);background:rgba(159,190,223,.03)}
+  .cra > *{position:absolute}
+  .cra .fu{left:88px;top:20px;width:60px;height:14px;border-radius:7px;box-shadow:inset 0 0 0 2px rgba(159,190,223,.28)}
+  .cra .av{left:70px;top:64px;width:96px;height:96px;border-radius:50%;border:2.5px dashed rgba(159,190,223,.42)}
+  .cra .l1{left:38px;top:194px;width:160px;height:28px;border-radius:14px;box-shadow:inset 0 0 0 2px rgba(159,190,223,.36)}
+  .cra .l2{left:64px;top:240px;width:108px;height:16px;border-radius:8px;background:rgba(159,190,223,.1)}
+
+  /* ---------- 05 · ligado não é funcionando: a luz acesa e a chave desligada ---------- */
+  .k5{left:0;width:1920px;top:150px;text-align:center}
+  .t5{left:0;width:1920px;top:188px;text-align:center}
+  .t5.h-l{font-size:98px}
+  .pn{left:490px;top:326px;width:940px;height:150px;--r:75px;display:flex;align-items:center;justify-content:space-between;padding:0 32px 0 52px}
+  .pn .st{display:flex;align-items:center;gap:24px;font-size:46px;font-weight:620;letter-spacing:-.03em;color:#fff}
+  .pn .led{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 42% 38%,#FFFFFF 0%,#EEF4FB 40%,#CBDCEE 82%);box-shadow:0 0 0 9px rgba(203,220,238,.13),0 0 34px 8px rgba(203,220,238,.55)}
+  .pn .rc{display:flex;align-items:center;gap:28px;font-size:46px;font-weight:500;letter-spacing:-.03em;color:var(--tinta2)}
+  .chv{position:relative;width:168px;height:88px;border-radius:44px;background:rgba(92,155,234,.3);box-shadow:inset 0 0 0 2px rgba(159,190,223,.6);transition:background .3s var(--fluido),box-shadow .3s var(--fluido)}
+  .pn.on .chv{background:rgba(var(--coral),.13);box-shadow:inset 0 0 0 2px rgba(var(--coral),.75);transition:background .8s var(--fluido) calc(var(--d,0s) + 1s),box-shadow .8s var(--fluido) calc(var(--d,0s) + 1s)}
+  .chv i{position:absolute;left:10px;top:10px;width:68px;height:68px;border-radius:50%;background:linear-gradient(150deg,#FFFFFF,#CBDCEE);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 18px -6px rgba(1,5,12,.7);
+    transform:translate3d(80px,0,0);transition:transform .3s var(--fluido)}
+  .chv i::after{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(150deg,#D08480,#A85050);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);opacity:0;transition:opacity .3s var(--fluido)}
+  .pn.on .chv i::after{opacity:1;transition:opacity .8s var(--fluido) calc(var(--d,0s) + 1s)}
+  .pn.on .chv i{transform:none;transition:transform 1s var(--entra) calc(var(--d,0s) + .9s)}
+  .n5{left:0;width:1920px;top:500px;text-align:center}
+  .n5 .nc{font-size:176px;letter-spacing:-.052em}
+  .c5t{left:0;width:1920px;top:670px;text-align:center}
+
+  /* ---------- 6 · o registro ---------- */
+  .z1{left:0;width:1920px;top:420px;text-align:center}
+  .z2{left:0;width:1920px;top:680px;text-align:center;font-size:48px;line-height:1.2;font-weight:500;letter-spacing:-.028em;color:var(--tinta2)}
+
+  body.direto .palco *{--d:0s !important}
+</style></head>
+<body>
+<div class="palco">
+  <div class="ca" data-in="0" data-out="1"></div>
+  <div class="luz deriva" data-in="1" data-out="6" style="left:980px;top:260px;width:900px;height:620px;--o:.22;--t:23s"></div>
+  <div class="luz deriva" data-in="6" style="left:460px;top:240px;width:1000px;height:600px;--o:.3;--t:21s;--dx:-24px"></div>
+
+  <!-- o trilho -->
+  <div class="tr5" data-in="1">
+    <span class="mk"><i class="pc"></i><b>01</b><em class="cq" data-ico="check"></em></span>
+    <span class="mk"><i class="pc"></i><b>02</b><em class="cq" data-ico="check"></em></span>
+    <span class="mk"><i class="pc"></i><b>03</b><em class="cq" data-ico="check"></em></span>
+    <span class="mk"><i class="pc"></i><b>04</b><em class="cq" data-ico="check"></em></span>
+    <span class="mk"><i class="pc"></i><b>05</b><em class="cq" data-ico="check"></em></span>
+  </div>
+
+  <!-- 0 · a cartela -->
+  <div class="a0 h-xl pal" data-in="0" data-out="1" style="--d:.3s">Agora a parte<br><span class="it cor">que ninguém mostra.</span></div>
+  <div class="a1 pal" data-in="0" data-out="1" style="--d:1.5s">A Ana já errou. Várias vezes.</div>
+
+  <!-- 01 · prometeu e não marcou -->
+  <div class="kn k1 rv so-fade" data-in="1" data-out="2" style="--d:.1s">01</div>
+  <div class="t1 h-l pal" data-in="1" data-out="2" style="--d:.2s">Prometeu e <span class="it cor">não marcou.</span></div>
+  <div class="d1a h-xs rv" data-in="1" data-out="2" style="--d:.8s">Disse:</div>
+  <div class="cv vd rv de-lado" data-in="1" data-out="2" style="--d:.9s">
+    <div class="cab"><div class="gota redonda" data-ico="ia"></div><div class="nm">Ana</div><span class="app"><img src="assets/logos/whatsapp.png" alt=""></span></div>
+    <div class="bl">Segunda, às 11h, o time te chama.</div>
+  </div>
+  <div class="f1 rv so-fade" data-in="1" data-out="2" style="--d:1.5s"><i style="left:0;opacity:.9"></i><i style="left:19px;opacity:.6"></i><i style="left:38px;opacity:.36"></i><i style="left:57px;opacity:.18"></i><i style="left:76px;opacity:.07"></i></div>
+  <div class="ag vd rv da-direita" data-in="1" data-out="2" style="--d:1.2s">
+    <div class="cab"><div class="gota" data-ico="agenda"></div><div class="nm">segunda</div></div>
+    <div class="hr" style="top:100px"><span></span><i></i></div>
+    <div class="hr vz" style="top:162px"><span>11h</span><i></i></div>
+    <div class="hr" style="top:224px"><span></span><i></i></div>
+  </div>
+  <div class="d1b h-xs rv" data-in="1" data-out="2" style="--d:1.7s">Não marcou nada.</div>
+  <div class="cs rv sobe" data-in="1" data-out="2" style="--d:2s"><div class="vd"><div class="gota redonda" data-ico="check"></div><span class="ck">o conserto:</span><span class="ct">toda promessa é conferida antes de sair</span></div></div>
+
+  <!-- 02 · o custo multiplicou por 12 -->
+  <div class="kn k2 rv so-fade" data-in="2" data-out="3" style="--d:.1s">02</div>
+  <div class="t2 h-l pal" data-in="2" data-out="3" style="--d:.2s">O custo multiplicou<br><span class="it cor">por 12.</span></div>
+  <div class="n12 rv assenta" data-in="2" data-out="3" style="--d:.5s"><span class="nc" id="e12">12</span><span class="nc xx">x</span></div>
+  <div class="b12" id="b12" data-in="2" data-out="3"></div>
+  <div class="br rv so-fade" data-in="2" data-out="3" style="--d:1.7s"></div>
+  <div class="c2t fato rv" data-in="2" data-out="3" style="--d:1.8s"><b>70%</b> do custo era ela acordando pra quase nunca mandar nada.</div>
+  <div class="cs rv sobe" data-in="2" data-out="3" style="--d:2.1s"><div class="vd"><div class="gota redonda" data-ico="check"></div><span class="ck">o conserto:</span><span class="ct">nada roda sem critério de quando parar</span></div></div>
+
+  <!-- 03 · resolvi o problema errado, com competência -->
+  <div class="kn k3 rv so-fade" data-in="3" data-out="4" style="--d:.1s">03</div>
+  <div class="t3 pal" data-in="3" data-out="4" style="--d:.2s">Resolvi o problema errado, <span class="it cor nw">com competência.</span></div>
+  <div class="n3 rv assenta" data-in="3" data-out="4" style="--d:.7s"><span class="nc" id="e18">18%</span></div>
+  <div class="c3t fato rv" data-in="3" data-out="4" style="--d:1.1s">das conversas usavam a <b class="nw">base de conhecimento</b> que eu passei meses engordando</div>
+  <div class="est vd rv da-direita" id="est" data-in="3" data-out="4" style="--d:.5s">
+    <div class="cab"><div class="gota" data-ico="livro"></div><div class="nm">base de conhecimento</div></div>
+  </div>
+  <div class="cs rv sobe" data-in="3" data-out="4" style="--d:2s"><div class="vd"><div class="gota redonda" data-ico="check"></div><span class="ck">o conserto:</span><span class="ct">condução antes de conteúdo</span></div></div>
+
+  <!-- 04 · o aviso não chegava em ninguém -->
+  <div class="kn k4 rv so-fade" data-in="4" data-out="5" style="--d:.1s">04</div>
+  <div class="t4 h-l pal" data-in="4" data-out="5" style="--d:.2s">O aviso <span class="it cor">não chegava em ninguém.</span></div>
+  <div class="sn gota alerta redonda rv assenta" data-in="4" data-out="5" style="--d:.7s" data-ico="sino"></div>
+  <div class="f4 rv so-fade" data-in="4" data-out="5" style="--d:1s"><i style="--q:0"></i><i style="--q:1"></i><i style="--q:2"></i><i style="--q:3"></i><i style="--q:4"></i><i style="--q:5"></i><i style="--q:6"></i><i style="--q:7"></i><i style="--q:8"></i><i style="--q:9"></i></div>
+  <div class="n4 rv assenta" data-in="4" data-out="5" style="--d:1.1s"><span class="nc" id="e80">80%</span></div>
+  <div class="c4t fato rv" data-in="4" data-out="5" style="--d:1.4s">dos alertas de cliente esperando venciam <b class="nw">sem resposta</b></div>
+  <div class="cra rv so-fade" data-in="4" data-out="5" style="--d:1.5s"><i class="fu"></i><i class="av"></i><i class="l1"></i><i class="l2"></i></div>
+  <div class="cs rv sobe" data-in="4" data-out="5" style="--d:2.1s"><div class="vd"><div class="gota redonda" data-ico="check"></div><span class="ck">o conserto:</span><span class="ct">todo alerta tem dono com nome</span></div></div>
+
+  <!-- 05 · ligado não é funcionando -->
+  <div class="kn k5 rv so-fade" data-in="5" data-out="6" style="--d:.1s">05</div>
+  <div class="t5 h-l pal" data-in="5" data-out="6" style="--d:.2s">Ligado <span class="it cor">não é funcionando.</span></div>
+  <div class="pn vd rv assenta" data-in="5" data-out="6" style="--d:.6s">
+    <div class="st"><i class="led"></i>ligado</div>
+    <div class="rc">recados<div class="chv"><i></i></div></div>
+  </div>
+  <div class="n5 rv assenta" data-in="5" data-out="6" style="--d:1.2s"><span class="nc">3 dias</span></div>
+  <div class="c5t fato rv" data-in="5" data-out="6" style="--d:1.6s">com os recados desligados. Ninguém viu. <b>Quase cinco mil mensagens não saíram.</b></div>
+  <div class="cs rv sobe" data-in="5" data-out="6" style="--d:2.1s"><div class="vd"><div class="gota redonda" data-ico="check"></div><span class="ck">o conserto:</span><span class="ct">ela avisa o time toda vez que religa</span></div></div>
+
+  <!-- 6 · o registro -->
+  <div class="z1 h-l pal" data-in="6" style="--d:.7s">Agente bom é agente<br><span class="it cor">com cicatriz registrada.</span></div>
+  <div class="z2 pal" data-in="6" style="--d:1.7s">Eu sei exatamente onde a minha operação vaza.</div>
+</div>
+<script src="assets/kit.js"></script>
+<script>
+var q, el;
+/* 02 · doze barras: o custo de antes vezes 12. Oito (67%, o mais perto de 70% que cabe em doze) apagadas */
+var b12 = document.getElementById('b12');
+for (q = 0; q < 12; q++){ el = document.createElement('i'); el.className = q < 4 ? 'u' : 'z'; el.style.setProperty('--d', (.7 + q * .055).toFixed(3) + 's'); b12.appendChild(el); }
+
+/* 03 · a estante: cem volumes em cinco prateleiras, dezoito acesos (18%) */
+var est = document.getElementById('est'), rnd = V.prng(18), n = 0, s, v;
+for (s = 0; s < 5; s++){
+  var pr = document.createElement('div'); pr.className = 'pr';
+  for (v = 0; v < 20; v++, n++){ el = document.createElement('i'); el.style.setProperty('--a', Math.round(48 + rnd() * 20) + 'px');
+    if (n < 18){ el.className = 'lz'; el.style.setProperty('--d', (1.5 + n * .05).toFixed(2) + 's'); }
+    pr.appendChild(el); }
+  var tb = document.createElement('div'); tb.className = 'tb';
+  est.appendChild(pr); est.appendChild(tb);
+}
+
+/* o trilho e os contadores */
+var MK = [].slice.call(document.querySelectorAll('.mk'));
+var CONTA = [
+  { el: document.getElementById('e12'), b: 2, alvo: 12, de: 1, suf: '', atraso: 800 },
+  { el: document.getElementById('e18'), b: 3, alvo: 18, de: 0, suf: '%', atraso: 1000 },
+  { el: document.getElementById('e80'), b: 4, alvo: 80, de: 0, suf: '%', atraso: 1400 }
+];
+V.cena({ beats: 7, on: function(b, prev){
+  var segue = prev === b - 1;
+  document.body.classList.toggle('direto', !segue);
+  MK.forEach(function(m, i){ m.classList.toggle('cur', i + 1 === b); m.classList.toggle('ok', i + 1 < b); });
+  CONTA.forEach(function(c){
+    V.para(c.el);
+    if (c.b === b && segue){ c.el.textContent = c.de + c.suf; V.depois(c.atraso, function(){ V.conta(c.el, c.alvo, { de: c.de, dur: 1200, suf: c.suf }); }); }
+    else c.el.textContent = c.alvo + c.suf;
+  });
+}});
+</script>
+</body></html>
