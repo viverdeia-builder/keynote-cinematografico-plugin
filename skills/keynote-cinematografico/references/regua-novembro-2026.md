@@ -74,3 +74,21 @@ O gabarito vivo é `exemplo/` (uma palestra exemplo fictícia, 26 cenas, com o d
 
 - "Publica" já inclui o endereço definitivo e curto (`evento.seudominio.com`), não só o endereço provisório. Conferir no endereço final: senha, ida e volta das cenas, funcionando sem internet depois de carregar.
 - Antes de entregar: procurar sparkle no código e nas imagens, conferir contraste, olhar screenshots das telas com foto e com número grande.
+
+## 12. Palestra pra empresário: ensina, não conta a história da casa (dezembro de 2026)
+
+Lição de dezembro de 2026, na véspera de um palco grande de empresários: "tem que ser um conteúdo não da nossa história e não falando da gente e sim um conteúdo que ensina a pessoa, de forma prática, que gera insights"; "o cara tira um monte de bloco de notas e leva pra executar na empresa dele".
+
+- A história da empresa e do apresentador cabe em três batidas de credencial no começo da fala dele (de onde saiu, o que fez, o número de hoje). O resto é conteúdo pra executar. Quatorze minutos de história antes do primeiro "como fazer" foram reprovados.
+- Quem mostra soluções monta uma fila de casos no molde de quatro cliques: **a dor · a solução · como eu fiz · o resultado**, com um trilho no alto mostrando o passo.
+  - A dor: a frase do dono, enorme, e um desenho concreto dela.
+  - A solução: a coisa funcionando (conversa no celular, janela de sistema).
+  - Como eu fiz: uma fila de 3 a 6 peças ligadas por um fio de luz, com o logo de verdade de cada ferramenta e de duas a quatro palavras do que a peça faz. Nada técnico.
+  - O resultado: um número gigante, a etiqueta do lado da conta ("vende mais" ou "gasta menos") e a faixa "é o seu caso se".
+- "Como eu fiz" só onde foi o apresentador que fez. Senão, "como foi feito" ou "como fizeram".
+- O apresentador tem de parecer bom de negócio, não técnico: dor de negócio primeiro, no máximo três logos de construção por tela, nenhum termo de programador.
+- Quem fala de estratégia e cultura organiza o bloco pelas perguntas do empresário (por onde começar, o que é prioridade, quem faz, como começar, a cultura, o que não fazer), com o trilho das perguntas no alto, uma passagem por pergunta e uma tela "pra anotar" fechando cada uma.
+- Exemplo do tamanho da sala. Exemplo de lojinha em sala de CEO foi reprovado.
+- Dois apresentadores: cada um com o seu bloco inteiro, não blocos alternados.
+- No fim, mini pitch curto: o que a plateia viu "já existe pronto" (pelo nome que tem no catálogo), o produto inteiro em telas reais com destaque pro que é copiar e adaptar, e o QR com o endereço escrito.
+- A revisão crítica independente lê o roteiro contra as fontes e contra o site no dia. Aceitar quando ela disser "muita história" ou "exemplo pequeno pra essa sala". O que ela costuma pegar: número de site que mudou de um dia pro outro, sinal apresentado como efeito, logo de ferramenta que a fonte não confirma, foto antiga de produto que desmente a tela, e frase sobre contratação sem "não é pra demitir" na própria tela.
