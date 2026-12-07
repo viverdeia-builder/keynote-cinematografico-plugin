@@ -35,7 +35,7 @@
      Cinco céus empilhados (um por hora), o sol e as estrelas. A hora certa acende; a troca leva ~2s.
      As estrelas só existem de madrugada (e somem com a aurora). */
   V.HORAS = ['noite', 'aurora', 'manha', 'dia', 'pleno'];
-  var ESTRELA_AL = { noite: .72, aurora: .42, manha: .28, dia: .2, pleno: .2 };
+  var ESTRELA_AL = { noite: .26, aurora: .1, manha: 0, dia: 0, pleno: 0 };   /* poucas estrelas, só nas aberturas de noite (reprovação de 07/12/2026: estrelas em excesso) */
   V.hora = function(h){ if (V.HORAS.indexOf(h) < 0) return; document.documentElement.dataset.era = h;
     if (V.embed){ try { if (parent !== window && parent.V && parent.V.hora) parent.V.hora(h); } catch(e){} }
     if (V._ceu){ V._ceu.querySelectorAll('.c').forEach(function(c){ c.classList.toggle('on', c.dataset.h === h); }); V._estAlvo = ESTRELA_AL[h]; } };
@@ -50,7 +50,7 @@
     V._ceu = c;
     /* estrelas: determinísticas, piscando devagar, com uma deriva quase parada */
     var x = cv.getContext('2d'), rnd = V.prng(2022), E = [], al = 0, W, H, d = Math.min(1.5, devicePixelRatio || 1);
-    for (var i = 0; i < 520; i++){ var m = rnd(); E.push({ x: rnd(), y: Math.pow(rnd(), 1.35) * .92, r: m < .9 ? .5 + rnd() * .8 : 1.2 + rnd() * 1.1, f: rnd() * 6.28, s: .4 + rnd() * 1.4, q: m > .97 }); }
+    for (var i = 0; i < 110; i++){ var m = rnd(); E.push({ x: rnd(), y: Math.pow(rnd(), 1.35) * .92, r: .45 + rnd() * .6, f: rnd() * 6.28, s: .3 + rnd() * .8, q: false }); }
     function medir(){ W = innerWidth; H = innerHeight; cv.width = Math.round(W * d); cv.height = Math.round(H * d); x.setTransform(d, 0, 0, d, 0, 0); }
     medir(); addEventListener('resize', medir);
     var last = performance.now(), t = 0;

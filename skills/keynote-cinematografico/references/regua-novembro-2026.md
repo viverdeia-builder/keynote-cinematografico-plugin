@@ -92,3 +92,17 @@ Lição de dezembro de 2026, na véspera de um palco grande de empresários: "te
 - Dois apresentadores: cada um com o seu bloco inteiro, não blocos alternados.
 - No fim, mini pitch curto: o que a plateia viu "já existe pronto" (pelo nome que tem no catálogo), o produto inteiro em telas reais com destaque pro que é copiar e adaptar, e o QR com o endereço escrito.
 - A revisão crítica independente lê o roteiro contra as fontes e contra o site no dia. Aceitar quando ela disser "muita história" ou "exemplo pequeno pra essa sala". O que ela costuma pegar: número de site que mudou de um dia pro outro, sinal apresentado como efeito, logo de ferramenta que a fonte não confirma, foto antiga de produto que desmente a tela, e frase sobre contratação sem "não é pra demitir" na própria tela.
+
+## 13. Tela técnica não é tela cheia (dezembro de 2026)
+
+Lição de dezembro de 2026, numa aula técnica cheia de fluxograma e quadro comparativo: "gostei mas dá um upgrade no design, ta muito poluído, preciso de uma evolução no design na apresentação toda... e essas estrelas no fundo acho que podem estar em excesso e atrapalhando também". O conteúdo passou; o excesso, não.
+
+- Um herói por tela. Vidro só nele; o resto é texto solto, separado por espaço. Exceção: quando o cartão é o conteúdo (agenda, passos, dias da semana), uma fileira de cartões iguais.
+- Rótulo de item até 3 palavras; descrição até 6, e só quando a fala não dá conta. Quadro comparativo: logo de verdade + nome no cabeçalho, uma marca (sim, com limite, não) e no máximo 2 palavras por célula, sem grade; a coluna do assunto da aula com um vidro leve, o único da tela.
+- Nada abaixo de 26px. Linha de fonte no pé da tela sai e fica no roteiro.
+- Sobrancelha em letra de máquina só onde abre parte. Rótulo mono maiúsculo dentro de diagrama ou tabela vira texto normal ou some.
+- Pontilhado ligando tudo a tudo foi o maior ruído. Fluxo só onde o fluxo é a mensagem, com um caminho de pontos discreto ou um traço de 1px. Partículas de fundo pela metade.
+- Diagrama que se monta clique a clique: o item da vez aceso, os anteriores a ~45%. No clique da frase final, o desenho baixa e a frase vira o herói.
+- Estrelas: 520 em todas as horas do céu foram reprovadas. No kit do exemplo agora são 110, fracas, só nas telas de noite e aurora; nas outras horas o céu é liso.
+- Trilho de método no alto: números ligados por um traço, com o nome só no passo da vez. Cinco pílulas com nome eram ruído.
+- Antes de mostrar, montar uma folha com a última etapa de cada tela e olhar o deck inteiro de uma vez. Tela que parece planilha volta.
