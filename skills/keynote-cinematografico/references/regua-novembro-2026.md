@@ -106,3 +106,11 @@ Lição de dezembro de 2026, numa aula técnica cheia de fluxograma e quadro com
 - Estrelas: 520 em todas as horas do céu foram reprovadas. No kit do exemplo agora são 110, fracas, só nas telas de noite e aurora; nas outras horas o céu é liso.
 - Trilho de método no alto: números ligados por um traço, com o nome só no passo da vez. Cinco pílulas com nome eram ruído.
 - Antes de mostrar, montar uma folha com a última etapa de cada tela e olhar o deck inteiro de uma vez. Tela que parece planilha volta.
+
+## 14. Fecho com prova e a palavra "segurança" (dezembro de 2026)
+
+Lição de dezembro de 2026, numa palestra pra gestores de tecnologia, na antevéspera do evento.
+
+- A tela "Segunda-feira, três coisas" (três conselhos pra plateia aplicar na volta) foi reprovada: "eu quero tirar esse tipo de conteúdo genérico da apresentação... não gosto, muito raso". Conselho solto, lista de "o que fazer amanhã" e recomendação que serviria em qualquer palestra não entram. O fecho amarra cada lição a um caso que a plateia acabou de ver aberto, com o número dele ("de cada caso, uma regra").
+- No mesmo retorno veio o pedido de mais fundo no que é da casa: quem é a fonte citada (uma linha de "quem é" antes do dado), o processo inteiro com cada sistema que participa, a tecnologia por trás do produto. Raso é o que não vem de dentro.
+- Palavra: o que limita e protege uma solução de IA se chama "segurança" ou "guardrails". "Freios" e "travas" não entram em tela nem em fala ("vamos trocar sempre os termos 'travas' 'freios' por segurança ou guardrails, sempre"). Antes de entregar, procurar "frei" e "trav" no texto das telas e do roteiro.
