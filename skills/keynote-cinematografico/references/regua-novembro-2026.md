@@ -114,3 +114,16 @@ Lição de dezembro de 2026, numa palestra pra gestores de tecnologia, na antev�
 - A tela "Segunda-feira, três coisas" (três conselhos pra plateia aplicar na volta) foi reprovada: "eu quero tirar esse tipo de conteúdo genérico da apresentação... não gosto, muito raso". Conselho solto, lista de "o que fazer amanhã" e recomendação que serviria em qualquer palestra não entram. O fecho amarra cada lição a um caso que a plateia acabou de ver aberto, com o número dele ("de cada caso, uma regra").
 - No mesmo retorno veio o pedido de mais fundo no que é da casa: quem é a fonte citada (uma linha de "quem é" antes do dado), o processo inteiro com cada sistema que participa, a tecnologia por trás do produto. Raso é o que não vem de dentro.
 - Palavra: o que limita e protege uma solução de IA se chama "segurança" ou "guardrails". "Freios" e "travas" não entram em tela nem em fala ("vamos trocar sempre os termos 'travas' 'freios' por segurança ou guardrails, sempre"). Antes de entregar, procurar "frei" e "trav" no texto das telas e do roteiro.
+
+## 15. Capricho é desenho, não texto (dezembro de 2026)
+
+Reprovação de 14/12/2026, num deck pra vídeo em 16:9, depois de duas rodadas que só arrumaram o quadro e aumentaram os elementos: "cade aquele CAPRICHO? tanto no design quando na copy quanto a lógica total... lembra de sempre trazer as coisas de forma bem visual. tenta ilustrar, de forma premium, minimalista, impecável... mas evita ficar colocando muito texto... lembra de implementar animações e transições criativas". As telas ainda eram frase comprida com desenho pequeno, caixa de números e subtítulo repetindo o título.
+
+- Cada clique tem um desenho herói que conta a ideia sozinho. O texto é legenda: título de até umas seis palavras, rótulos de uma a três. Subtítulo que repete o título sai.
+- Número vira imagem: campo de pontos na proporção, barra na escala certa, curva que se desenha. Não vira tabela nem caixa de texto.
+- Todo clique tem movimento coreografado (desenhar, ligar, contar, um pulso de luz que percorre o caminho), não só aparecer.
+- A troca de tela muda com a história, sempre em câmera: dar a volta por fora quando muda de assunto, inclinar e mergulhar quando entra numa máquina, viagem longa antes de uma demonstração ao vivo, assentar no fim. Uma troca só repetida o deck inteiro conta como falta de capricho.
+- A capa precisa de uma ideia, não só título e foto. A que entrou: o nome do programa em letra gigante, e uma das letras se abre numa janela de vidro com o apresentador dentro enquanto as vizinhas se afastam.
+- Tela de "ao vivo" leva o desenho da própria coisa que vai ser aberta (o mesmo traço usado antes no deck), não um enfeite genérico.
+- Foto do apresentador em tela cheia sai do original em resolução alta; recorte pequeno ampliado fica borrado no telão e na gravação.
+- Pegadinha de conferência: opacidade fixa na regra base de um elemento que entra por clique (por exemplo `.x{opacity:.6}` junto de `.rv`) vence o estado escondido, e o elemento aparece borrado em todos os cliques. A opacidade parcial vai no filho (`.x img{opacity:.6}`). Fotografar cada clique com a animação já terminada pra pegar isso.
