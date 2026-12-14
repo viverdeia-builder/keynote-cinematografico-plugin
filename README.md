@@ -1,6 +1,6 @@
 # keynote-cinematografico
 
-Versão do time, aberta: qualquer pessoa da Viver de IA instala direto pelo link, sem convite. Uso interno da Viver de IA.
+Versão do time, aberta: qualquer pessoa instala direto pelo link, sem convite.
 Sem nenhum dado real: os números, nomes e fotos do exemplo são fictícios ou lugares marcados para os seus.
 
 Plugin do time Viver de IA para criar apresentações de palco no formato cinematográfico da casa (web 3D): cenas HTML standalone com motor de partículas em canvas, beats dirigidos por `window.__b(n)`, orquestrador com transições de câmera 3D e gate de senha opcional. Zero build e zero dependência externa: fontes, fotos e logos moram dentro do deck, que roda sem internet.
